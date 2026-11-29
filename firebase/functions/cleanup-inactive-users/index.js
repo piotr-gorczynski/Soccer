@@ -6,6 +6,7 @@ admin.initializeApp();
 
 exports.cleanupInactiveUsers = functions
   .region('us-central1')
+  .runWith({ timeoutSeconds: 540 })
   .pubsub
   .schedule("every 24 hours")
   .timeZone('Europe/Warsaw')

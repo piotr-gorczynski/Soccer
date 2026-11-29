@@ -1,5 +1,9 @@
 # Incomplete anonymous account cleanup
 
+The function has an explicit 540-second timeout. The default 60 seconds interrupted
+the production scan before it reached all users. This provides more execution time;
+it does not change eligibility or eliminate the need to optimize larger scans.
+
 The daily `cleanupInactiveUsers` job additionally handles accounts whose Auth
 provider list is empty (and which have no email/phone), without a nonblank nickname,
 after strictly more than 30 days without known activity. Terms acceptance and FCM
