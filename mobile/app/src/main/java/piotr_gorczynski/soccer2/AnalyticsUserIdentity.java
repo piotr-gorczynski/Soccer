@@ -14,13 +14,14 @@ final class AnalyticsUserIdentity {
     private AnalyticsUserIdentity() {}
 
     static void sync(Context context) {
-        syncCrashlytics();
+        syncCrashlytics(context);
         FirebaseAnalytics analytics = null;
         try {
-            analytics = FirebaseAnalytics.getInstance(context);
-            if (analytics == null) return;
-            boolean allowed = ConsentUtils.hasUmpConsent(context)
+            boolean allowed = GlobalAgePolicy.allowsOptionalCollection(context)
+                    && ConsentUtils.hasUmpConsent(context)
                     && ConsentUtils.isAnalyticsAllowed(context);
+            analytics = AnalyticsRuntime.forConsent(context, allowed);
+            if (analytics == null) return;
             apply(analytics, FirebaseAuth.getInstance().getUid(), allowed);
         } catch (RuntimeException error) {
             if (analytics != null) analytics.setUserId(null);
@@ -28,13 +29,14 @@ final class AnalyticsUserIdentity {
         }
     }
 
-    private static void syncCrashlytics() {
+    private static void syncCrashlytics(Context context) {
         FirebaseCrashlytics crashlytics = null;
         try {
             crashlytics = FirebaseCrashlytics.getInstance();
             if (crashlytics == null) return;
             applyCrashlytics(crashlytics, FirebaseAuth.getInstance().getUid(),
-                    crashlytics.isCrashlyticsCollectionEnabled());
+                    crashlytics.isCrashlyticsCollectionEnabled()
+                            && GlobalAgePolicy.allowsOptionalCollection(context));
         } catch (RuntimeException error) {
             if (crashlytics != null) crashlytics.setUserId("");
             Log.w("TAG_Soccer", "Could not synchronize Crashlytics account identity");

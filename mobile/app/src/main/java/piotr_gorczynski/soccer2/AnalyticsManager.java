@@ -204,7 +204,24 @@ public class AnalyticsManager {
         }
         
         try {
-            this.firebaseAnalytics = FirebaseAnalytics.getInstance(context);
+            this.crashlytics = FirebaseCrashlytics.getInstance();
+            refreshAnalytics();
+            Log.d(TAG, "AnalyticsManager initialized successfully");
+        } catch (Exception e) {
+            Log.e(TAG, "AnalyticsManager: Failed to initialize Firebase services", e);
+            this.firebaseAnalytics = null;
+            this.crashlytics = null;
+        }
+    }
+
+    void refreshAnalytics() {
+        Context context = analyticsContext;
+        if (context == null) return;
+        try {
+            FirebaseAnalytics next = AnalyticsRuntime.forEvents(context);
+            if (next == firebaseAnalytics) return;
+            firebaseAnalytics = next;
+            if (next == null) return;
             // Build metadata is available before login, including for automatic events.
             Bundle defaults = new Bundle();
             defaults.putString("app_variant", BuildConfig.FLAVOR_market);
@@ -216,14 +233,11 @@ public class AnalyticsManager {
             firebaseAnalytics.setUserProperty("app_environment", BuildConfig.FLAVOR_environment);
             firebaseAnalytics.setUserProperty("app_build_type", BuildConfig.BUILD_TYPE);
             firebaseAnalytics.setUserProperty("app_version", BuildConfig.VERSION_NAME);
-            this.crashlytics = FirebaseCrashlytics.getInstance();
-            Log.d(TAG, "AnalyticsManager initialized successfully");
         } catch (Exception e) {
             Log.e(TAG, "AnalyticsManager: Failed to initialize Firebase services", e);
             // This should not happen, but in case of any initialization issues
             // we'll set them to null to prevent NPE later
             this.firebaseAnalytics = null;
-            this.crashlytics = null;
         }
     }
     

@@ -65,6 +65,9 @@ public class MenuAdNavigationTest {
     private MockedStatic<UserMessagingPlatform> ump;
 
     @Before public void setup() throws Exception {
+        PlayAgeAccess.allow();
+        GlobalAgePolicy.declare(androidx.test.core.app.ApplicationProvider.getApplicationContext(),
+                GlobalAgePolicy.Band.ADULT);
         auth = mock(FirebaseAuth.class);
         when(auth.getUid()).thenReturn("owner");
         when(auth.getCurrentUser()).thenReturn(mock(FirebaseUser.class));
@@ -196,6 +199,18 @@ public class MenuAdNavigationTest {
         set("mInterstitialAd", ad);
         m.invoke(menu, (Runnable) runs::incrementAndGet, prefs, 1);
         assertEquals(2, runs.get());
+        verify(ad, never()).show(any());
+    }
+
+    @Test public void teenCannotSeeCachedAdDespitePreviouslyObtainedConsent() throws Exception {
+        org.junit.Assume.assumeTrue(GlobalAgePolicy.applies());
+        GlobalAgePolicy.declare(menu, GlobalAgePolicy.Band.TEEN);
+        AtomicInteger runs = new AtomicInteger();
+        Method method = MenuActivity.class.getDeclaredMethod("processAdLogic", Runnable.class,
+                SharedPreferences.class, int.class);
+        method.setAccessible(true);
+        method.invoke(menu, (Runnable) runs::incrementAndGet, prefs, 1);
+        assertEquals(1, runs.get());
         verify(ad, never()).show(any());
     }
 

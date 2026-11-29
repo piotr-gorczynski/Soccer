@@ -1,0 +1,12 @@
+{
+  "dateRanges": [{ "startDate": "7daysAgo", "endDate": "yesterday" }],
+  "dimensions": [{ "name": "date" }, { "name": "appVersion" }, { "name": "eventName" }],
+  "metrics": [{ "name": "eventCount" }, { "name": "totalUsers" }],
+  "dimensionFilter": {
+    "filter": {
+      "fieldName": "streamId",
+      "stringFilter": { "matchType": "EXACT", "value": "15866019828" }
+    }
+  },
+  "limit": 10000
+}

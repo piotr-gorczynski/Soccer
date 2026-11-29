@@ -201,7 +201,8 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
         CheckBoxPreference adsConsentPref = findPreference("ads_consent");
         if (adsConsentPref != null) {
-            adsConsentPref.setEnabled(backendAvailable);
+            adsConsentPref.setEnabled(backendAvailable
+                    && GlobalAgePolicy.allowsOptionalCollection(requireContext()));
             updateAdsConsentCheckbox(adsConsentPref);
             Log.d(
                     "TAG_Soccer",

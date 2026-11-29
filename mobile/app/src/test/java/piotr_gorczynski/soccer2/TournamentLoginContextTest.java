@@ -38,6 +38,8 @@ public class TournamentLoginContextTest {
 
     @Before public void setup() {
         app=(TestApp)RuntimeEnvironment.getApplication();
+        PlayAgeAccess.allow();
+        GlobalAgePolicy.declare(app, GlobalAgePolicy.Band.ADULT);
         app.getSharedPreferences(LanguageManager.PREFS_FILE,0).edit().clear().commit();
         auth=mock(FirebaseAuth.class);firebase=mockStatic(FirebaseAuth.class);
         firebase.when(FirebaseAuth::getInstance).thenReturn(auth);

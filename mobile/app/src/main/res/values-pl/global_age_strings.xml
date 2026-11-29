@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="global_age_title">Twoja grupa wiekowa</string>
+    <string name="global_age_explanation">Wybierz grupę wiekową, aby kontynuować. Gridline Soccer jest przeznaczone dla graczy od 13 lat. Gracze w wieku 13–17 lat grają bez reklam i opcjonalnej analityki.</string>
+    <string name="global_age_under_13">Poniżej 13 lat</string>
+    <string name="global_age_teen">13–17 lat</string>
+    <string name="global_age_adult">18 lat lub więcej</string>
+    <string name="global_age_continue">Dalej</string>
+    <string name="global_age_close">Zamknij</string>
+    <string name="global_age_unavailable">Gridline Soccer jest dostępne dla graczy od 13 lat.</string>
+    <string name="global_age_checking">Sprawdzanie informacji o wieku w Google Play…</string>
+    <string name="global_age_verify">Otwórz Google Play, aby zweryfikować wiek lub udostępnić informacje o wieku. Następnie wróć tutaj i spróbuj ponownie.</string>
+    <string name="global_age_parent">Przed kontynuowaniem rodzic lub opiekun musi sprawdzić zgodę na aplikację w Google Play lub Family Link.</string>
+    <string name="global_age_error">Nie udało się sprawdzić informacji o wieku. Sprawdź połączenie, zaktualizuj Google Play i spróbuj ponownie.</string>
+    <string name="global_age_retry">Spróbuj ponownie</string>
+    <string name="global_age_open_play">Otwórz Google Play</string>
+</resources>

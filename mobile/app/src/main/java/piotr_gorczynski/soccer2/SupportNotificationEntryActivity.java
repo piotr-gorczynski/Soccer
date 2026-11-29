@@ -8,6 +8,11 @@ import com.google.firebase.auth.FirebaseAuth;
 public class SupportNotificationEntryActivity extends BaseActivity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (!GlobalAgePolicy.canEnter(this)) {
+            startActivity(new Intent(this, GlobalAgeActivity.class));
+            finish();
+            return;
+        }
         String ticket = getIntent().getStringExtra(SupportConversationActivity.TICKET_ID);
         if (FirebaseAuth.getInstance().getUid() == null || !SupportUpdates.validTicket(ticket)) {
             startActivity(new Intent(this, MenuActivity.class));

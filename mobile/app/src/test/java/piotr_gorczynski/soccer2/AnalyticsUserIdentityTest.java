@@ -15,6 +15,11 @@ import static org.mockito.Mockito.*;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk=34, application=android.app.Application.class)
 public class AnalyticsUserIdentityTest {
+    @org.junit.Before public void approvePlayAccess() throws Exception {
+        PlayAgeAccess.allow();
+        var field=AnalyticsRuntime.class.getDeclaredField("globalInstance");
+        field.setAccessible(true);field.set(null,null);
+    }
     @Test public void crashlyticsUsesSameIdentityAndClearsOnLogoutOrDisabledCollection() {
         FirebaseCrashlytics sdk=mock(FirebaseCrashlytics.class);
         AnalyticsUserIdentity.applyCrashlytics(sdk,"first-account",true);
@@ -30,7 +35,8 @@ public class AnalyticsUserIdentityTest {
     }
 
     @Test public void analyticsDenialDoesNotSuppressEnabledCrashDiagnosticsIdentity() {
-        Context context=mock(Context.class);
+        Context context=androidx.test.core.app.ApplicationProvider.getApplicationContext();
+        GlobalAgePolicy.declare(context, GlobalAgePolicy.Band.ADULT);
         FirebaseAnalytics analyticsSdk=mock(FirebaseAnalytics.class);
         FirebaseCrashlytics crashSdk=mock(FirebaseCrashlytics.class);
         FirebaseAuth auth=mock(FirebaseAuth.class);
@@ -43,6 +49,8 @@ public class AnalyticsUserIdentityTest {
             analytics.when(()->FirebaseAnalytics.getInstance(context)).thenReturn(analyticsSdk);
             crash.when(FirebaseCrashlytics::getInstance).thenReturn(crashSdk);
             authentication.when(FirebaseAuth::getInstance).thenReturn(auth);
+            // A previously initialized adult SDK must have its identity cleared on denial.
+            AnalyticsRuntime.forConsent(context, true);
             AnalyticsUserIdentity.sync(context);
             verify(analyticsSdk).setUserId(null);
             verify(crashSdk).setUserId(AnalyticsUserIdentity.forUid("anonymous-account"));
@@ -73,7 +81,8 @@ public class AnalyticsUserIdentityTest {
     }
 
     @Test public void restoresAuthIdentityAndClearsItWhenConsentIsUnresolved() {
-        Context context=mock(Context.class);
+        Context context=androidx.test.core.app.ApplicationProvider.getApplicationContext();
+        GlobalAgePolicy.declare(context, GlobalAgePolicy.Band.ADULT);
         FirebaseAnalytics sdk=mock(FirebaseAnalytics.class);
         FirebaseAuth auth=mock(FirebaseAuth.class);
         when(auth.getUid()).thenReturn("restored-anonymous-account");

@@ -1,0 +1,11 @@
+<en-GB>
+Added age-group checks and Google Play Age Signals support.
+Players aged 13–17 play without ads or optional analytics. Access is restricted for players under 13.
+Improved guidance when Google Play verification or parental review is needed.
+</en-GB>
+
+<pl-PL>
+Dodano sprawdzanie grupy wiekowej i obsługę Google Play Age Signals.
+Gracze w wieku 13–17 lat grają bez reklam i opcjonalnej analityki. Dostęp dla osób poniżej 13 lat jest zablokowany.
+Dodano wskazówki, gdy potrzebna jest weryfikacja w Google Play lub zatwierdzenie przez rodzica.
+</pl-PL>

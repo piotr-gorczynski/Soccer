@@ -22,6 +22,19 @@ import androidx.core.view.WindowInsetsControllerCompat;
 public class BaseActivity extends AppCompatActivity {
     private View insetContent;
 
+    @Override protected void onResume() {
+        super.onResume();
+        // Restored activities and notification destinations must not bypass a cold-start check.
+        // Menu and the notification entry have their own early-return guards.
+        if (!(this instanceof GlobalAgeActivity) && !(this instanceof LanguageSelectionActivity)
+                && !(this instanceof MenuActivity) && !(this instanceof SupportNotificationEntryActivity)
+                && !GlobalAgePolicy.canEnter(this)) {
+            ConsentUtils.updateFirebaseAnalyticsConsent(this);
+            startActivity(new android.content.Intent(this, GlobalAgeActivity.class));
+            finish();
+        }
+    }
+
     @Override
     public void onContentChanged() {
         super.onContentChanged();

@@ -22,7 +22,12 @@ async function expireUser({ uid, observed, now, firestore, rtdb }) {
   if (recoverable) {
     if (missingTarget) return false;
     const restored = await rtdb.ref(`status/${uid}`).transaction(current => {
-      if (!current || current.accountDeleted || current.state !== 'offline'
+      // The first callback may see an empty local cache, even when the server
+      // has a record. Returning undefined would abort before contacting it.
+      // A null proposal lets RTDB compare/retry with the authoritative value;
+      // an actually absent server record remains absent (never resurrected).
+      if (current === null) return null;
+      if (current.accountDeleted || current.state !== 'offline'
           || current.last_heartbeat !== 0 || current.offline_reason !== 'missing_push_target'
           || current.offline_marked_at !== observed.offline_marked_at
           || current.last_activity_at !== observed.last_activity_at) return;
@@ -31,11 +36,12 @@ async function expireUser({ uid, observed, now, firestore, rtdb }) {
       delete next.offline_marked_at;
       return next;
     });
-    return restored.committed;
+    return restored.committed && restored.snapshot.exists();
   }
   if (!missingTarget && observed.state !== 'online') return false;
 
   const result = await rtdb.ref(`status/${uid}`).transaction(current => {
+    if (current === null) return null;
     // A foreground return/heartbeat since the scan wins over this stale result.
     if (!stale(current, now) || current.last_heartbeat !== observed.last_heartbeat
         || current.state !== observed.state) return;
@@ -49,7 +55,7 @@ async function expireUser({ uid, observed, now, firestore, rtdb }) {
       offline_marked_at: now
     };
   });
-  return result.committed;
+  return result.committed && result.snapshot.exists();
 }
 
 module.exports = { expireUser, stale };

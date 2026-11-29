@@ -26,7 +26,9 @@ import static org.robolectric.Shadows.shadowOf;
 public class SupportNotificationTest {
     private Context app;
     @Before public void reset() {
+        PlayAgeAccess.allow();
         app=ApplicationProvider.getApplicationContext();
+        GlobalAgePolicy.declare(app, GlobalAgePolicy.Band.ADULT);
         app.getSharedPreferences("support_push_versions",0).edit().clear().commit();
         app.getSharedPreferences(LanguageManager.PREFS_FILE,0).edit()
                 .putString(LanguageManager.PREF_LANGUAGE_CODE,"en").commit();

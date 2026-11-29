@@ -19,6 +19,7 @@ public class ConsentUtils {
      * or UMP consent status for US state regulations.
      */
     public static boolean isPersonalisedAllowed(Context ctx) {
+        if (!GlobalAgePolicy.allowsOptionalCollection(ctx)) return false;
         // First, check IAB TCF strings (for EEA regulations)
         SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(ctx);
         String purposes = sp.getString("IABTCF_PurposeConsents", "");
@@ -45,6 +46,7 @@ public class ConsentUtils {
      * or UMP consent status for US state regulations.
      */
     public static boolean isAnalyticsAllowed(Context ctx) {
+        if (!GlobalAgePolicy.allowsOptionalCollection(ctx)) return false;
         // First, check IAB TCF strings (for EEA regulations)
         SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(ctx);
         String purposes = sp.getString("IABTCF_PurposeConsents", "");
@@ -96,6 +98,22 @@ public class ConsentUtils {
      * intentional: setConsent only updates the specified types.
      */
     public static void updateFirebaseAnalyticsConsent(Context ctx) {
+        if (GlobalAgePolicy.applies() && !GlobalAgePolicy.allowsOptionalCollection(ctx)) {
+            FirebaseAnalytics sdk = AnalyticsRuntime.forConsent(ctx, false);
+            if (sdk == null) {
+                AnalyticsUserIdentity.sync(ctx);
+                return;
+            }
+            sdk.setAnalyticsCollectionEnabled(false);
+            sdk.setUserId(null);
+            sdk.setConsent(Map.of(
+                    FirebaseAnalytics.ConsentType.ANALYTICS_STORAGE, FirebaseAnalytics.ConsentStatus.DENIED,
+                    FirebaseAnalytics.ConsentType.AD_STORAGE, FirebaseAnalytics.ConsentStatus.DENIED,
+                    FirebaseAnalytics.ConsentType.AD_USER_DATA, FirebaseAnalytics.ConsentStatus.DENIED,
+                    FirebaseAnalytics.ConsentType.AD_PERSONALIZATION, FirebaseAnalytics.ConsentStatus.DENIED));
+            AnalyticsUserIdentity.sync(ctx);
+            return;
+        }
         // A refreshed REQUIRED/UNKNOWN state must not reuse stale purpose choices.
         boolean consentResolved = hasUmpConsent(ctx);
         boolean analyticsAllowed = consentResolved && isAnalyticsAllowed(ctx);
@@ -105,7 +123,11 @@ public class ConsentUtils {
               ", ad_storage=" + adsPersonalizationAllowed +
               "; ad_user_data/ad_personalization managed by UMP (requires AdMob Consent Mode)");
 
-        FirebaseAnalytics firebaseAnalytics = FirebaseAnalytics.getInstance(ctx);
+        FirebaseAnalytics firebaseAnalytics = AnalyticsRuntime.forConsent(ctx, analyticsAllowed);
+        if (firebaseAnalytics == null) {
+            AnalyticsUserIdentity.sync(ctx);
+            return;
+        }
         
         // Do not override UMP's advertiser consent with the legacy storage policy.
         Map<FirebaseAnalytics.ConsentType, FirebaseAnalytics.ConsentStatus> consentMap = Map.of(
@@ -116,8 +138,11 @@ public class ConsentUtils {
         );
 
         firebaseAnalytics.setConsent(consentMap);
+        if (GlobalAgePolicy.applies()) firebaseAnalytics.setAnalyticsCollectionEnabled(analyticsAllowed);
         // Consent may change without an auth transition, including withdrawal.
         AnalyticsUserIdentity.sync(ctx);
+        if (ctx.getApplicationContext() instanceof SoccerApp app && app.getAnalyticsManager() != null)
+            app.getAnalyticsManager().refreshAnalytics();
         
         Log.d("TAG_Soccer", "Firebase Analytics consent updated successfully");
     }

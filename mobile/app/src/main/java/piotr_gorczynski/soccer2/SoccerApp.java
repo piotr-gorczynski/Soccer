@@ -90,6 +90,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
     private boolean appInForeground;
     private Activity currentActivity;
     private boolean tournamentNotificationChecked = false;
+    private long ageCheckBackgroundAt;
     private final PrizeReminderHelper prizeReminderHelper = new PrizeReminderHelper();
 
     void checkPrizeReminderAfterWindowFocus(Activity activity) {
@@ -127,6 +128,13 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
     public void onCreate() {
         super.onCreate();
 
+        // Apply local privacy restrictions before app events or identity synchronization.
+        if (GlobalAgePolicy.applies()) {
+            FacebookSdk.setAutoLogAppEventsEnabled(false);
+            FacebookSdk.setAdvertiserIDCollectionEnabled(false);
+            ConsentUtils.updateFirebaseAnalyticsConsent(this);
+        }
+
         // Migrate old preference values to new ones (must run before any UI is shown)
         // V1: Migration from old android_level values (1, 10, 30) to (0.1, 3, 10)
         // V2: Migration from v1 Easy (0.1) to v2 Easy (0)
@@ -157,7 +165,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
                 FacebookSdk.setClientToken(clientToken);
                 FacebookSdk.setApplicationId(getString(appIdRes));
                 FacebookSdk.fullyInitialize();
-                AppEventsLogger.activateApp(this);
+                if (!GlobalAgePolicy.applies()) AppEventsLogger.activateApp(this);
                 
                 // Log build configuration info for Facebook debugging
                 String buildType = BuildConfig.DEBUG ? "DEBUG" : "RELEASE";
@@ -493,6 +501,11 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
 
     /* ------------ APP RETURNS TO FOREGROUND --------------------------- */
     @Override public void onStart(@NonNull LifecycleOwner owner) {
+        if (GlobalAgePolicy.applies() && ageCheckBackgroundAt != 0
+                && SystemClock.elapsedRealtime() - ageCheckBackgroundAt >= TimeUnit.MINUTES.toMillis(15)) {
+            PlayAgeAccess.reset();
+            ConsentUtils.updateFirebaseAnalyticsConsent(this);
+        }
         Log.d("TAG_Soccer", getClass().getSimpleName() + ".onStart: APP RETURNS TO FOREGROUND");
 
         appInForeground = true;
@@ -516,6 +529,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
 
     /* ------------ APP GOES TO BACKGROUND ------------------------------ */
     @Override public void onStop(@NonNull LifecycleOwner owner) {
+        ageCheckBackgroundAt = SystemClock.elapsedRealtime();
         Log.d("TAG_Soccer", getClass().getSimpleName() + ".onStop: APP GOES TO BACKGROUND");
         appInForeground = false;
         if (userStatusDbRef == null) return;             // ← ADD
@@ -838,7 +852,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
     private boolean adsInitializationScheduled;
 
     public boolean canRequestAds() {
-        return startupConsentFinished
+        return GlobalAgePolicy.allowsOptionalCollection(this) && startupConsentFinished
                 && UserMessagingPlatform.getConsentInformation(this).canRequestAds();
     }
 
@@ -913,6 +927,11 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
     }
 
     public void requestConsent(Activity activity) {
+        if (!GlobalAgePolicy.allowsOptionalCollection(this)) {
+            ConsentUtils.updateFirebaseAnalyticsConsent(this);
+            if (GlobalAgePolicy.canEnter(this)) finishStartupConsent(activity);
+            return;
+        }
         if (!isStartupConsentWindowReady(activity)) {
             Log.d(TAG, getClass().getSimpleName() + ".requestConsent: activity is not ready; deferring");
             return;
@@ -958,6 +977,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
     }
 
     public void showAdsConsentForm(Activity activity) {
+        if (!GlobalAgePolicy.allowsOptionalCollection(this)) return;
         Log.d(
                 "TAG_Soccer",
                 getClass().getSimpleName() + ".showAdsConsentForm: showing privacy options"

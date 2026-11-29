@@ -1,0 +1,7 @@
+<en-GB>
+Maintenance release. Existing tournament entry, gameplay and prize-payment rules remain unchanged.
+</en-GB>
+
+<bn-BD>
+অ্যাপ রক্ষণাবেক্ষণের আপডেট। টুর্নামেন্টে যোগদান, খেলা ও পুরস্কার প্রদানের বিদ্যমান নিয়ম অপরিবর্তিত রয়েছে।
+</bn-BD>

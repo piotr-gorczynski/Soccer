@@ -634,6 +634,11 @@ public class MenuActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (!GlobalAgePolicy.canEnter(this)) {
+            startActivity(new Intent(this, GlobalAgeActivity.class));
+            finish();
+            return;
+        }
         recordWindowLifecycle("resumed");
         termsScreenOpen = false;
         nicknameScreenOpen = false;
@@ -1310,6 +1315,8 @@ public class MenuActivity extends BaseActivity {
     }
 
     private boolean hasAdsConsent() {
+        // Also guard cached ads; a previously obtained UMP status is not an age decision.
+        if (!GlobalAgePolicy.allowsOptionalCollection(this)) return false;
         ConsentInformation ci = UserMessagingPlatform.getConsentInformation(this);
         @ConsentInformation.ConsentStatus int status = ci.getConsentStatus();
         return status == ConsentInformation.ConsentStatus.OBTAINED

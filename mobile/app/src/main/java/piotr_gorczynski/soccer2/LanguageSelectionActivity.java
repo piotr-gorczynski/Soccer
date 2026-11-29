@@ -98,7 +98,8 @@ public class LanguageSelectionActivity extends BaseActivity {
     }
 
     private void proceedToMainActivity() {
-        Intent intent = new Intent(this, MenuActivity.class);
+        Intent intent = new Intent(this, GlobalAgePolicy.canEnter(this)
+                ? MenuActivity.class : GlobalAgeActivity.class);
         startActivity(intent);
         finish();
     }
