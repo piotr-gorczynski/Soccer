@@ -55,6 +55,7 @@ steps:
         mkdir -p /workspace/firebase/functions/expire-presence
         cp /workspace/soccer/firebase/functions/expire-presence/package.json /workspace/firebase/functions/expire-presence/
         cp /workspace/soccer/firebase/functions/expire-presence/index.js /workspace/firebase/functions/expire-presence/
+        cp /workspace/soccer/firebase/functions/expire-presence/presence.js /workspace/firebase/functions/expire-presence/
 
   # Step 4: Install dependencies
   - name: 'node:18-slim'
