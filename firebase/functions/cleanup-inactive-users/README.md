@@ -1,0 +1,26 @@
+# Incomplete anonymous account cleanup
+
+The daily `cleanupInactiveUsers` job additionally handles accounts whose Auth
+provider list is empty (and which have no email/phone), without a nonblank nickname,
+after strictly more than 30 days without known activity. Terms acceptance and FCM
+availability do not affect this specific rule.
+
+Activity is the latest of Auth creation/sign-in/token refresh, RTDB heartbeat or
+preserved `last_activity_at`, per-variant last-seen timestamps and Terms acceptance.
+`offline_marked_at` is a backend decision, not user activity. Unknown activity and
+online/deleted accounts are excluded. Recent incomplete accounts cannot fall
+through to the legacy sign-in-only cleanup path.
+
+Existing invitation, match, tournament participation and friendship checks remain;
+payments, support tickets and outgoing friendships also block this new deletion
+path. Auth/profile/activity are re-read after those checks before using the existing
+account-deletion handler. Read errors skip deletion. These final reads reduce races
+but do not make Auth/Firestore/RTDB deletion one atomic operation.
+
+The existing Auth-deletion handler retains/minimizes historical and legal profile
+records. Other account cleanup rules are unchanged.
+
+Tests: `node --test firebase/functions/cleanup-inactive-users/incomplete-anonymous.test.js`
+
+Deploy using trigger 500 with matching source branch and `_ENVIRONMENT`; its YAML
+must include `incomplete-anonymous.js`. Unit tests do not perform real deletions.

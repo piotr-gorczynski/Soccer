@@ -1,5 +1,6 @@
 const functions = require("firebase-functions");
 const admin = require("firebase-admin");
+const { cleanupIncompleteAnonymous } = require('./incomplete-anonymous');
 
 admin.initializeApp();
 
@@ -19,12 +20,33 @@ exports.cleanupInactiveUsers = functions
     let deletedCount = 0;
     const deletedUsers = [];
 
-    console.log(`🧹 Starting cleanup of inactive users without terms acceptance...`);
+    console.log(`🧹 Starting cleanup of inactive users and incomplete anonymous accounts...`);
 
     do {
       const listUsersResult = await auth.listUsers(1000, nextPageToken);
       
       for (const user of listUsersResult.users) {
+        try {
+          const result = await cleanupIncompleteAnonymous({
+            user, auth, db, rtdb, now,
+            canDelete: uid => checkUserCanBeDeleted(db, uid, null, null),
+            deleteAccount: uid => deleteUserAccount(auth, db, rtdb, uid, null, null)
+          });
+          if (result.handled) {
+            if (result.outcome === 'deleted') deletedCount++;
+            console.log('[cleanupInactiveUsers] Incomplete anonymous account', {
+              uid: user.uid, outcome: result.outcome
+            });
+            continue;
+          }
+        } catch (error) {
+          // Missing/unreadable activity or relationship data must never fall
+          // through to the legacy last-sign-in-only deletion path.
+          console.error('[cleanupInactiveUsers] Incomplete account check failed', {
+            uid: user.uid, reason: error.code || 'check_failed'
+          });
+          continue;
+        }
         // Check if user has been inactive for more than 1 month
         const lastSignInTime = user.metadata.lastSignInTime 
           ? new Date(user.metadata.lastSignInTime).getTime()
@@ -138,7 +160,7 @@ exports.cleanupInactiveUsers = functions
     } while (nextPageToken);
 
     // Log summary
-    console.log(`✅ Cleanup complete. Deleted ${deletedCount} inactive users without terms acceptance.`);
+    console.log(`✅ Cleanup complete. Deleted ${deletedCount} inactive users.`);
     
     if (deletedUsers.length > 0) {
       console.log(`📋 Deleted users summary:`);
