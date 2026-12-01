@@ -64,4 +64,7 @@ function handler(db, messaging, FieldValue, logger) {
     return null;
   };
 }
-module.exports = { handler };
+function isOutboundCreation(snapshot) {
+  return ['post_payout_feedback', 'tournament_reminder'].includes(snapshot.get('type'));
+}
+module.exports = { handler, isOutboundCreation };

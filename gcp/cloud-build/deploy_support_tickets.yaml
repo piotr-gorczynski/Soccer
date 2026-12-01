@@ -62,7 +62,9 @@ steps:
           firebase/functions/support-tickets/conversation.test.js \
           tools/support-tickets/support-tickets.test.js \
           firebase/functions/support-tickets/notifications.test.js \
-          tools/support-tickets/post-payout-feedback.test.js
+          tools/support-tickets/post-payout-feedback.test.js \
+          tools/send-tournament-notification/send-tournament-message.test.js \
+          tools/send-tournament-notification/send-tournament-notification.test.js
 
   - name: 'node:22-slim'
     id: 'install-dependencies'
