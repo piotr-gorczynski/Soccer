@@ -1,0 +1,8 @@
+{
+  "name": "send-tournament-notification-tool",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test send-tournament-notification.test.js send-tournament-message.test.js" },
+  "dependencies": { "firebase-admin": "14.3.0" }
+}

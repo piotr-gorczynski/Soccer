@@ -3,6 +3,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { handler } = require('./notifications');
 
+test('creation routes only supported outbound types to existing push handler', () => {
+  const { isOutboundCreation } = require('./notifications');
+  for (const type of ['tournament_reminder', 'post_payout_feedback'])
+    assert.equal(isOutboundCreation({ get: () => type }), true);
+  for (const type of [undefined, 'support', 'moderation'])
+    assert.equal(isOutboundCreation({ get: () => type }), false);
+});
+
 function fixture(user = { fcmToken: 'secret-token' }) {
   const records = new Map(), sends = [], logs = [];
   const snapshot = data => ({ exists: data != null, get: key => data?.[key] });
@@ -45,6 +53,18 @@ test('new outbound feedback conversation reuses generic push with idempotent rep
   await f.run(f.change(after, {}), f.context);
   assert.equal(f.sends.length, 1);
   assert.equal(f.sends[0].data.destination, 'help_centre');
+  assert(!JSON.stringify(f.sends[0]).includes('private reply'));
+});
+
+test('tournament reminder creation uses generic new-mail push and deduplicates replay', async () => {
+  const f = fixture();
+  const after = { ...f.after, type: 'tournament_reminder', tournamentId: 'cup', status: 'resolved' };
+  await f.run(f.change(after, {}), f.context);
+  await f.run(f.change(after, {}), f.context);
+  assert.equal(f.sends.length, 1);
+  assert.equal(f.sends[0].data.type, 'support_ticket_updated');
+  assert.equal(f.sends[0].data.destination, 'help_centre');
+  assert.equal(f.sends[0].data.tournamentId, 'cup');
   assert(!JSON.stringify(f.sends[0]).includes('private reply'));
 });
 test('payout and general replies use the same notification path', async () => {
