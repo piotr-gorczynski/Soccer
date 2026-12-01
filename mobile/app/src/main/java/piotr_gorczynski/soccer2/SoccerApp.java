@@ -88,6 +88,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
     private AnalyticsManager analyticsManager;
     private RemoteConfigHelper remoteConfigHelper;
     private boolean appInForeground;
+    private long presenceLifecycleVersion;
     private Activity currentActivity;
     private boolean tournamentNotificationChecked = false;
     private long ageCheckBackgroundAt;
@@ -370,6 +371,8 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
 
     public void saveFcmInstallationId(@NonNull String uid, @NonNull String installationId) {
         if (!uid.equals(FirebaseAuth.getInstance().getUid())) return;
+        // A logout/login of the same UID also creates a different presence ref.
+        final DatabaseReference presenceAtSave = userStatusDbRef;
 
         SharedPreferences prefs =
                 getSharedPreferences(LanguageManager.PREFS_FILE, MODE_PRIVATE);
@@ -384,13 +387,41 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
                 .document(uid)
                 .set(updates, SetOptions.merge())
                 .addOnSuccessListener(v -> {
+                    if (!uid.equals(FirebaseAuth.getInstance().getUid())
+                            || userStatusDbRef != presenceAtSave || fcmCleanup.current() != null) return;
                     prefs.edit().putString(FCM_INSTALLATION_ID_PREF, installationId).apply();
                     Log.d(TAG, "SoccerApp.saveFcmInstallationId: FID saved");
+                    restorePresenceAfterFcmRegistration(uid, presenceAtSave);
                 })
                 .addOnFailureListener(error -> Log.e(
                         TAG,
                         "SoccerApp.saveFcmInstallationId: Failed to save FID",
                         error));
+    }
+
+    private void restorePresenceAfterFcmRegistration(String uid, DatabaseReference presenceRef) {
+        if (presenceRef == null || !uid.equals(presenceRef.getKey())) return;
+        FirebaseDatabase database = FirebaseDatabase.getInstance();
+        ensureConnectionListener();
+        database.goOnline();
+        // Read visibility after the FCM profile write succeeds, not when it starts.
+        // Same-client RTDB writes from subsequent onStart/onStop stay ordered.
+        Map<String, Object> restored = new HashMap<>(appInForeground ? buildOnline() : buildAway());
+        final long lifecycleAtRestore = presenceLifecycleVersion;
+        restored.put("offline_reason", null);
+        restored.put("offline_marked_at", null);
+        if (appInForeground) cancelHeartbeat();
+        else scheduleHeartbeat();
+        presenceRef.updateChildren(restored)
+                .addOnSuccessListener(unused -> {
+                    if (!uid.equals(FirebaseAuth.getInstance().getUid())
+                            || userStatusDbRef != presenceRef || fcmCleanup.current() != null) return;
+                    Log.d(TAG, "SoccerApp.saveFcmInstallationId: Presence restored after FCM registration");
+                    // A foreground return while the write was pending must win.
+                    if (!appInForeground && presenceLifecycleVersion == lifecycleAtRestore) database.goOffline();
+                })
+                .addOnFailureListener(error -> Log.w(TAG,
+                        "SoccerApp.saveFcmInstallationId: Presence restore failed", error));
     }
 
     public void clearFcmRegistration(@NonNull String uid) {
@@ -501,6 +532,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
 
     /* ------------ APP RETURNS TO FOREGROUND --------------------------- */
     @Override public void onStart(@NonNull LifecycleOwner owner) {
+        presenceLifecycleVersion++;
         if (GlobalAgePolicy.applies() && ageCheckBackgroundAt != 0
                 && SystemClock.elapsedRealtime() - ageCheckBackgroundAt >= TimeUnit.MINUTES.toMillis(15)) {
             PlayAgeAccess.reset();
@@ -529,6 +561,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
 
     /* ------------ APP GOES TO BACKGROUND ------------------------------ */
     @Override public void onStop(@NonNull LifecycleOwner owner) {
+        presenceLifecycleVersion++;
         ageCheckBackgroundAt = SystemClock.elapsedRealtime();
         Log.d("TAG_Soccer", getClass().getSimpleName() + ".onStop: APP GOES TO BACKGROUND");
         appInForeground = false;
