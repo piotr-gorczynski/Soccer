@@ -5,8 +5,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.util.Log;
+import android.view.WindowManager;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.annotation.NonNull;
 
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
@@ -39,6 +44,7 @@ public class TournamentNotificationHelper {
      * This should be called when the app returns to foreground.
      */
     public static void checkForTournamentNotifications(Activity activity) {
+        if (!canShowDialog(activity)) return;
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
             Log.d(TAG, "TournamentNotificationHelper.checkForTournamentNotifications: No user logged in");
@@ -54,7 +60,8 @@ public class TournamentNotificationHelper {
         db.collection("tournaments")
                 .whereEqualTo("status", "running")
                 .get()
-                .addOnSuccessListener(querySnapshot -> {
+                .addOnSuccessListener(activity, querySnapshot -> {
+                    if (!canShowDialog(activity)) return;
                     if (querySnapshot.isEmpty()) {
                         Log.d(TAG, "TournamentNotificationHelper: No running tournaments found");
                         return;
@@ -67,7 +74,7 @@ public class TournamentNotificationHelper {
                         checkAndShowNotification(activity, tournamentDoc, uid);
                     }
                 })
-                .addOnFailureListener(e -> {
+                .addOnFailureListener(activity, e -> {
                     Log.e(TAG, "TournamentNotificationHelper: Failed to fetch running tournaments", e);
                 });
     }
@@ -120,15 +127,16 @@ public class TournamentNotificationHelper {
                 .collection("participants")
                 .document(uid)
                 .get()
-                .addOnSuccessListener(participantDoc -> {
-                    if (participantDoc.exists()) {
+                .addOnSuccessListener(activity, participantDoc -> {
+                    FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+                    if (participantDoc.exists() && currentUser != null && uid.equals(currentUser.getUid())) {
                         Log.d(TAG, "TournamentNotificationHelper: User is participant in tournament " + tournamentId + ", showing notification");
                         showTournamentStartedDialog(activity, tournamentId, tournamentName != null ? tournamentName : "Unknown");
                     } else {
                         Log.d(TAG, "TournamentNotificationHelper: User is not a participant in tournament " + tournamentId);
                     }
                 })
-                .addOnFailureListener(e -> {
+                .addOnFailureListener(activity, e -> {
                     Log.e(TAG, "TournamentNotificationHelper: Failed to check participation for tournament " + tournamentId, e);
                 });
     }
@@ -136,26 +144,52 @@ public class TournamentNotificationHelper {
     /**
      * Show the tournament started dialog.
      */
-    private static void showTournamentStartedDialog(Activity activity, String tournamentId, String tournamentName) {
-        // Mark as shown immediately to avoid duplicate dialogs
-        markNotificationShown(activity, tournamentId);
-
+    static void showTournamentStartedDialog(Activity activity, String tournamentId, String tournamentName) {
         activity.runOnUiThread(() -> {
+            // Recheck here, not before posting: the request may outlive its screen.
+            if (!canShowDialog(activity) || hasShownNotification(activity, tournamentId)) return;
             String message = activity.getString(R.string.tournament_started_dialog_message, tournamentName);
 
-            new AlertDialog.Builder(activity)
+            AlertDialog dialog = new AlertDialog.Builder(activity)
                     .setMessage(message)
-                    .setPositiveButton(R.string.yes, (dialog, which) -> {
+                    .setPositiveButton(R.string.yes, (clickedDialog, which) -> {
                         Log.d(TAG, "TournamentNotificationHelper: User accepted to open tournament lobby for " + tournamentId);
                         openTournamentLobby(activity, tournamentId, tournamentName);
                     })
-                    .setNegativeButton(R.string.no, (dialog, which) -> {
+                    .setNegativeButton(R.string.no, (clickedDialog, which) -> {
                         Log.d(TAG, "TournamentNotificationHelper: User declined to open tournament lobby for " + tournamentId);
-                        dialog.dismiss();
+                        clickedDialog.dismiss();
                     })
                     .setCancelable(true)
-                    .show();
+                    .create();
+            try {
+                dialog.show();
+            } catch (WindowManager.BadTokenException e) {
+                // Window tokens can be revoked even after lifecycle checks.
+                // Leave unmarked so a later foreground check can retry.
+                Log.d(TAG, "Tournament start dialog skipped: activity window unavailable");
+                return;
+            }
+            markNotificationShown(activity, tournamentId);
+            Lifecycle lifecycle = ((LifecycleOwner) activity).getLifecycle();
+            DefaultLifecycleObserver observer = new DefaultLifecycleObserver() {
+                @Override public void onStop(@NonNull LifecycleOwner owner) {
+                    dialog.dismiss();
+                    owner.getLifecycle().removeObserver(this);
+                }
+            };
+            lifecycle.addObserver(observer);
+            dialog.setOnDismissListener(ignored -> lifecycle.removeObserver(observer));
         });
+    }
+
+    private static boolean canShowDialog(Activity activity) {
+        return activity != null && !activity.isFinishing() && !activity.isDestroyed()
+                && activity instanceof LifecycleOwner
+                && ((LifecycleOwner) activity).getLifecycle().getCurrentState()
+                        .isAtLeast(Lifecycle.State.RESUMED)
+                && activity.getWindow() != null
+                && activity.getWindow().getDecorView().isAttachedToWindow();
     }
 
     /**

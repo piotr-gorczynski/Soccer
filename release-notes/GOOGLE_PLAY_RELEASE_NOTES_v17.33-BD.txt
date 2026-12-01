@@ -1,0 +1,9 @@
+<en-GB>
+Improved restoration of Online and Last seen status after push registration is renewed.
+Fixed a crash when the tournament-start message arrived after leaving a screen.
+</en-GB>
+
+<bn-BD>
+পুশ নোটিফিকেশনের নিবন্ধন নতুন করে সম্পন্ন হলে Online ও Last seen স্ট্যাটাস সঠিকভাবে ফিরে আসার ব্যবস্থা উন্নত করা হয়েছে।
+স্ক্রিন থেকে বেরিয়ে যাওয়ার পর টুর্নামেন্ট শুরুর বার্তা দেখাতে গিয়ে অ্যাপ বন্ধ হয়ে যাওয়ার সমস্যা সমাধান করা হয়েছে।
+</bn-BD>
