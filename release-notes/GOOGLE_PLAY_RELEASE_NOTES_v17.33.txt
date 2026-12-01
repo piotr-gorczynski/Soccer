@@ -1,0 +1,11 @@
+<en-GB>
+Added age-group checks and Google Play Age Signals support. Players aged 13–17 play without ads or optional analytics; access is restricted for players under 13.
+Improved restoration of Online and Last seen status after push registration is renewed.
+Fixed a crash when the tournament-start message arrived after leaving a screen.
+</en-GB>
+
+<pl-PL>
+Dodano sprawdzanie grupy wiekowej i obsługę Google Play Age Signals. Gracze w wieku 13–17 lat grają bez reklam i opcjonalnej analityki; dostęp dla osób poniżej 13 lat jest zablokowany.
+Poprawiono przywracanie statusów Online i Last seen po odnowieniu rejestracji powiadomień.
+Naprawiono awarię podczas wyświetlania komunikatu o starcie turnieju po opuszczeniu ekranu.
+</pl-PL>
