@@ -1,5 +1,9 @@
 # Read-only PROD analytics CLI
 
+Campaign baselines and reporting rules for **Global and Bangladesh** are recorded
+in [CAMPAIGN_MONITORING.md](CAMPAIGN_MONITORING.md). Global was reactivated on
+4 December 2026; keep post-reactivation results separate from history and BD.
+
 From the repository root in PowerShell:
 
 ```powershell

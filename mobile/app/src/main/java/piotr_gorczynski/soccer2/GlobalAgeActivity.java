@@ -25,9 +25,11 @@ public class GlobalAgeActivity extends BaseActivity {
             continueToMenu();
             return;
         }
+        // Never expose a previous declaration while a fresh Play check is pending.
+        showChecking();
         model = new ViewModelProvider(this).get(PlayAgeViewModel.class);
         model.result().observe(this, decision -> {
-            if (decision == null) { showStatus(R.string.global_age_checking, false, false); return; }
+            if (decision == null) { showChecking(); return; }
             switch (decision.outcome()) {
                 case ALLOWED, LOCAL_DECLARATION -> {
                     teenOnly = decision.teenOnly();
@@ -98,6 +100,14 @@ public class GlobalAgeActivity extends BaseActivity {
         close.setOnClickListener(v -> finishAffinity());
         content.addView(close);
         display(content);
+    }
+
+    private void showChecking() {
+        // Reuse the normal localized loading UI, without the age-group heading
+        // or declaration controls. Access remains blocked until Play completes.
+        setContentView(R.layout.view_game_loading_overlay);
+        findViewById(R.id.game_loading_overlay).setBackgroundColor(getColor(R.color.colorWhite));
+        ((TextView) findViewById(R.id.game_loading_message)).setText(R.string.menu_loading_message);
     }
 
     private LinearLayout container() {
