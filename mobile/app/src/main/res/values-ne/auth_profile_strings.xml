@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_profile_deleted">यो खाता मेटाइएको छ। अर्को खाताबाट लगइन गर्नुहोस्।</string>
+</resources>

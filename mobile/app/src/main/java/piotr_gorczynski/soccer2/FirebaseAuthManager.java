@@ -73,6 +73,34 @@ public class FirebaseAuthManager {
         callback.onLoginSuccess();
     }
 
+    /** Called only after a successful server profile read, before any profile writes. */
+    boolean rejectDeletedProfile(com.google.firebase.firestore.DocumentSnapshot profile, String uid,
+                                 String method, LoginCallback callback) {
+        // A late response from an earlier login must not affect a newer session.
+        FirebaseUser current = firebaseAuth.getCurrentUser();
+        if (current == null || !uid.equals(current.getUid())) {
+            callback.onLoginFailure(context.getString(R.string.authentication_failed));
+            return true;
+        }
+        if (!profile.exists() || !Boolean.TRUE.equals(profile.get("accountDeleted"))) return false;
+        if (context.getApplicationContext() instanceof SoccerApp app) {
+            app.stopPresenceAfterAccountDeletion();
+        }
+        firebaseAuth.signOut();
+        if (PendingLoginSuccess.attempt(context, uid) != null) PendingLoginSuccess.clear(context);
+        SharedPreferences prefs = context.getSharedPreferences(LanguageManager.PREFS_FILE, Context.MODE_PRIVATE);
+        if (uid.equals(prefs.getString("uid", null))) {
+            prefs.edit().remove("uid").remove("email").remove("nickname").remove("method")
+                    .remove("facebookId").remove("facebookName").remove("facebookPhotoUrl")
+                    .remove("fcmToken").remove(SoccerApp.FCM_INSTALLATION_ID_PREF).apply();
+        }
+        // Do not restore/delete the server tombstone or alter another account.
+        notifyLoginFailure(callback, context.getString(R.string.login_profile_deleted), method,
+                "profile_read", new com.google.firebase.auth.FirebaseAuthException(
+                        "ERROR_PROFILE_DELETED", "Deleted profile"));
+        return true;
+    }
+
     public interface LoginCallback {
         void onLoginSuccess();
 
@@ -131,6 +159,7 @@ public class FirebaseAuthManager {
                     FirebaseFirestore db = FirebaseFirestore.getInstance();
                     db.collection("users").document(uid).get(Source.SERVER)
                             .addOnSuccessListener(doc -> {
+                                if (rejectDeletedProfile(doc, uid, providerId, callback)) return;
                                 String existingNick = doc.getString("nickname");
                                 Map<String, Object> data = new HashMap<>();
                                 if (email != null) data.put("email", email);
@@ -379,6 +408,7 @@ public class FirebaseAuthManager {
                         FirebaseFirestore db = FirebaseFirestore.getInstance();
                         db.collection("users").document(uid).get(Source.SERVER)
                                 .addOnSuccessListener(doc -> {
+                                    if (rejectDeletedProfile(doc, uid, providerId, callback)) return;
                                     String existingNick = doc.getString("nickname");
                                     Map<String, Object> data = new HashMap<>();
                                     if (email != null) data.put("email", email);
@@ -448,6 +478,7 @@ public class FirebaseAuthManager {
                         FirebaseFirestore db = FirebaseFirestore.getInstance();
                         db.collection("users").document(uid).get(Source.SERVER)
                                 .addOnSuccessListener(doc -> {
+                                    if (rejectDeletedProfile(doc, uid, providerId, callback)) return;
                                     String existingNick = doc.getString("nickname");
                                     Map<String, Object> data = new HashMap<>();
                                     if (email != null) data.put("email", email);
@@ -572,6 +603,7 @@ public class FirebaseAuthManager {
                                 // existing nickname and prompt the user unnecessarily.
                                 NicknameProfileLoader.load(db.collection("users").document(uid))
                                         .addOnSuccessListener(doc -> {
+                                            if (rejectDeletedProfile(doc, uid, "email", callback)) return;
                                             String nickname = doc.getString("nickname");
                                             // Always record the login method as email when using this path
                                             Map<String, Object> data = new HashMap<>();
@@ -738,6 +770,7 @@ public class FirebaseAuthManager {
                             // Check if user document already exists
                             db.collection("users").document(uid).get(Source.SERVER)
                                     .addOnSuccessListener(doc -> {
+                                        if (rejectDeletedProfile(doc, uid, "anonymous", callback)) return;
                                         Map<String, Object> data = new HashMap<>();
                                         data.put("method", "anonymous");
                                         String langCode = LanguageManager.getCurrentLanguageCode(context);

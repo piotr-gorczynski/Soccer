@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "technicalExportDays": 14,
+  "maximumTechnicalExportDays": 30,
+  "scopes": ["mobile/build", ".audit"],
+  "excludedDirectories": ["node_modules", ".git", "secrets", "intermediates", "generated", "retention-audit"],
+  "technicalPatterns": [
+    "^580-(prod|test|dev)-(run|status|functions)\\.json$",
+    "^support-trigger-inspect\\.json$",
+    "^bq_tables[^/]*\\.json$",
+    "^campaign[0-9]+_(metadata|tables)\\.json$"
+  ],
+  "technicalPaths": [".audit/functions.json", ".audit/scheduler.json"],
+  "mixedPatterns": ["backend", "notification.*logs", "duplicate-check", "invite-logs", "cleanup.*before", "participant", "fcm"],
+  "customerDataPatterns": ["(^|[-_])(bq|ga4?|ads|events)([-_.]|$)", "campaign.*(summary|details|paths|journeys|diagnostic|output)", "acquisition", "campaign-preparation", "campaign-.*bigquery"],
+  "captureExtensions": [".png", ".jpg", ".xml"],
+  "reviewExtensions": [".json", ".jsonl", ".log", ".txt", ".zip", ".md"],
+  "notes": [
+    "14 days is an internal operational limit, not a Google-mandated number; never extend covered information beyond 30 days.",
+    "Remove task-specific technical copies when no longer needed; on access revocation/disconnection review and remove covered information immediately.",
+    "File-name classification is triage, not a legal determination. Mixed and customer-data candidates require content review before deletion.",
+    "Do not automatically delete application data, source code, credentials, Git history, cloud data or Codex stores.",
+    "Legacy collection time is estimated conservatively from earliest filesystem creation/modification time; it does not prove original API collection time.",
+    "This policy is not scheduled or enforced in the background. The scanner is read-only and the removal command requires a reviewed plan."
+  ]
+}

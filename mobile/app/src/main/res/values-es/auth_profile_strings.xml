@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_profile_deleted">Esta cuenta se ha eliminado. Inicia sesión con otra cuenta.</string>
+</resources>

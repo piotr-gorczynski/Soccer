@@ -1,8 +1,8 @@
 {
-  "name": "🎅 Santa's Showdown Cup",
+  "name": "🎆 Midnight Madness Cup",
   "maxParticipants": 10,
-  "registrationDeadline": "2026-12-05T22:59:00Z",
-  "matchesDeadline": "2026-12-19T22:59:00Z",
+  "registrationDeadline": "2026-12-19T22:59:00Z",
+  "matchesDeadline": "2027-01-02T22:59:00Z",
   "regulation": "kMkYf7Y7WEPNEXcJbj6E",
   "visibleInFlavours": ["global"]
 }

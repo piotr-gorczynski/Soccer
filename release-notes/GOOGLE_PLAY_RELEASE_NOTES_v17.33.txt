@@ -9,3 +9,99 @@ Dodano sprawdzanie grupy wiekowej i obsługę Google Play Age Signals. Gracze w 
 Poprawiono przywracanie statusów Online i Last seen po odnowieniu rejestracji powiadomień.
 Naprawiono awarię podczas wyświetlania komunikatu o starcie turnieju po opuszczeniu ekranu.
 </pl-PL>
+
+<de-DE>
+Altersgruppenprüfung und Unterstützung für Google Play Age Signals hinzugefügt. 13- bis 17-Jährige spielen ohne Werbung oder optionale Analysen; unter 13 Jahren ist der Zugang gesperrt.
+Online und Zuletzt gesehen werden nach erneuter Push-Registrierung zuverlässiger wiederhergestellt.
+Absturz behoben, wenn die Turnierstart-Meldung nach Verlassen eines Bildschirms angezeigt wurde.
+</de-DE>
+
+<fr-FR>
+Ajout du contrôle de l'âge et de Google Play Age Signals. Les 13–17 ans jouent sans publicité ni analyses facultatives ; l'accès est bloqué avant 13 ans.
+Rétablissement amélioré des statuts En ligne et Dernière connexion après le renouvellement des notifications push.
+Correction d'un plantage lorsque le message de début du tournoi s'affichait après avoir quitté un écran.
+</fr-FR>
+
+<es-ES>
+Añadidas comprobaciones de edad y compatibilidad con Google Play Age Signals. De 13 a 17 años se juega sin anuncios ni análisis opcionales; el acceso está bloqueado para menores de 13 años.
+Mejorada la recuperación de En línea y Última conexión al renovar el registro de notificaciones push.
+Corregido un cierre inesperado al mostrar el aviso de inicio del torneo tras salir de una pantalla.
+</es-ES>
+
+<ur>
+عمر کی جانچ اور Google Play Age Signals کی معاونت شامل کی گئی۔ ۱۳–۱۷ سال کے کھلاڑی اشتہارات اور اختیاری تجزیات کے بغیر کھیلتے ہیں؛ ۱۳ سال سے کم عمر کے لیے رسائی بند ہے۔
+پش رجسٹریشن کی تجدید کے بعد آن لائن اور آخری بار موجودگی کی حالت بہتر طور پر بحال ہوتی ہے۔
+اسکرین چھوڑنے کے بعد ٹورنامنٹ شروع ہونے کا پیغام دکھانے پر ایپ بند ہونے کا مسئلہ حل کیا گیا۔
+</ur>
+
+<bn-BD>
+বয়স যাচাই ও Google Play Age Signals-এর সমর্থন যোগ করা হয়েছে। ১৩–১৭ বছর বয়সীরা বিজ্ঞাপন ও ঐচ্ছিক অ্যানালিটিক্স ছাড়া খেলতে পারবেন; ১৩ বছরের কম বয়সীদের প্রবেশ বন্ধ।
+পুশ নিবন্ধন নতুন করে সম্পন্ন হলে Online ও Last seen স্ট্যাটাস ফিরে আসার ব্যবস্থা উন্নত করা হয়েছে।
+স্ক্রিন থেকে বেরিয়ে যাওয়ার পর টুর্নামেন্ট শুরুর বার্তা দেখাতে গিয়ে অ্যাপ বন্ধ হওয়ার সমস্যা সমাধান করা হয়েছে।
+</bn-BD>
+
+<ne-NP>
+उमेर जाँच र Google Play Age Signals को सुविधा थपियो। १३–१७ वर्षका खेलाडीले विज्ञापन वा ऐच्छिक विश्लेषणबिना खेल्न सक्छन्; १३ वर्षमुनिका लागि पहुँच बन्द छ।
+पुश दर्ता नवीकरण भएपछि अनलाइन र पछिल्लो उपस्थितिको स्थिति पुनर्स्थापना सुधारियो।
+स्क्रिन छोडेपछि प्रतियोगिता सुरु भएको सन्देश देखाउँदा एप बन्द हुने समस्या समाधान गरियो।
+</ne-NP>
+
+<hi-IN>
+उम्र की जाँच और Google Play Age Signals का समर्थन जोड़ा गया। 13–17 वर्ष के खिलाड़ी विज्ञापनों या वैकल्पिक विश्लेषण के बिना खेलते हैं; 13 वर्ष से कम उम्र वालों की पहुँच बंद है।
+पुश पंजीकरण नवीनीकरण के बाद ऑनलाइन और अंतिम बार सक्रिय स्थिति की बहाली सुधारी गई।
+स्क्रीन छोड़ने के बाद टूर्नामेंट शुरू होने का संदेश दिखाते समय ऐप बंद होने की समस्या ठीक की गई।
+</hi-IN>
+
+<am>
+የዕድሜ ማረጋገጫ እና Google Play Age Signals ድጋፍ ታክሏል። ከ13–17 ዓመት ያሉ ተጫዋቾች ያለ ማስታወቂያ እና አማራጭ ትንታኔ ይጫወታሉ፤ ከ13 ዓመት በታች መግባት አይቻልም።
+የፑሽ ምዝገባ ከታደሰ በኋላ የመስመር ላይ እና የመጨረሻ እንቅስቃሴ ሁኔታ እንደገና መታየት ተሻሽሏል።
+ከማያ ገጹ ከወጡ በኋላ የውድድር መጀመሪያ መልዕክት ሲታይ መተግበሪያው የሚቋረጥበት ችግር ተስተካክሏል።
+</am>
+
+<ar>
+أُضيف التحقق من الفئة العمرية ودعم Google Play Age Signals. يلعب من تتراوح أعمارهم بين 13 و17 عامًا دون إعلانات أو تحليلات اختيارية؛ ويُمنع الدخول لمن هم دون 13 عامًا.
+تحسين استعادة حالتي الاتصال وآخر ظهور بعد تجديد تسجيل الإشعارات الفورية.
+إصلاح تعطل التطبيق عند ظهور رسالة بدء البطولة بعد مغادرة الشاشة.
+</ar>
+
+<my-MM>
+အသက်စစ်ဆေးမှုနှင့် Google Play Age Signals ပံ့ပိုးမှု ထည့်သွင်းထားသည်။ အသက် ၁၃–၁၇ နှစ်အတွက် ကြော်ငြာနှင့် ရွေးချယ်နိုင်သော အချက်အလက်ဆန်းစစ်မှု မရှိပါ။ ၁၃ နှစ်အောက် ဝင်ခွင့်မပြုပါ။
+ပုရှ်အသိပေးချက် မှတ်ပုံတင်မှု ပြန်လုပ်ပြီးနောက် Online နှင့် Last seen အခြေအနေ ပြန်ပေါ်မှုကို မြှင့်တင်ထားသည်။
+မျက်နှာပြင်မှ ထွက်ပြီးနောက် ပြိုင်ပွဲစတင်ကြောင်း စာပြရာတွင် အက်ပ်ပိတ်သွားသည့် ပြဿနာကို ပြင်ဆင်ထားသည်။
+</my-MM>
+
+<km-KH>
+បន្ថែមការពិនិត្យអាយុ និង Google Play Age Signals។ អ្នកអាយុ 13–17 ឆ្នាំលេងដោយគ្មានការផ្សាយពាណិជ្ជកម្ម ឬការវិភាគជាជម្រើស។ អ្នកក្រោម 13 ឆ្នាំមិនអាចចូលបានទេ។
+កែលម្អការស្ដារស្ថានភាព Online និង Last seen បន្ទាប់ពីចុះឈ្មោះការជូនដំណឹង push ឡើងវិញ។
+ជួសជុលបញ្ហាកម្មវិធីគាំង ពេលបង្ហាញសារចាប់ផ្ដើមការប្រកួត បន្ទាប់ពីចាកចេញពីអេក្រង់។
+</km-KH>
+
+<lo-LA>
+ເພີ່ມການກວດອາຍຸ ແລະ Google Play Age Signals. ຜູ້ອາຍຸ 13–17 ປີຫຼິ້ນໂດຍບໍ່ມີໂຄສະນາ ຫຼືການວິເຄາະແບບເລືອກໄດ້; ຜູ້ຕ່ຳກວ່າ 13 ປີເຂົ້າບໍ່ໄດ້.
+ປັບປຸງການຄືນສະຖານະ Online ແລະ Last seen ຫຼັງລົງທະບຽນແຈ້ງເຕືອນ push ໃໝ່.
+ແກ້ໄຂແອັບປິດເອງເມື່ອສະແດງຂໍ້ຄວາມເລີ່ມການແຂ່ງຂັນຫຼັງອອກຈາກໜ້າຈໍ.
+</lo-LA>
+
+<mn-MN>
+Насны шалгалт болон Google Play Age Signals дэмжлэг нэмэгдэв. 13–17 насныхан зар сурталчилгаа, сонголтот аналитикгүй тоглоно; 13-аас доош насныхан нэвтрэх боломжгүй.
+Түлхэх мэдэгдлийн бүртгэл шинэчлэгдсэний дараа онлайн болон сүүлд идэвхтэй байсан төлөвийг сэргээх ажиллагааг сайжруулав.
+Дэлгэцээс гарсны дараа тэмцээн эхэлсэн тухай мэдэгдэл харуулах үед апп хаагддаг алдааг засав.
+</mn-MN>
+
+<fa-IR>
+بررسی سن و پشتیبانی از Google Play Age Signals اضافه شد. بازیکنان ۱۳ تا ۱۷ سال بدون تبلیغات یا تحلیل اختیاری بازی می‌کنند؛ دسترسی افراد زیر ۱۳ سال مسدود است.
+بازیابی وضعیت آنلاین و آخرین حضور پس از تجدید ثبت اعلان‌های پوش بهبود یافت.
+مشکل بسته‌شدن برنامه هنگام نمایش پیام آغاز مسابقات پس از خروج از صفحه برطرف شد.
+</fa-IR>
+
+<si-LK>
+වයස් පරීක්ෂාව සහ Google Play Age Signals සහාය එක් කර ඇත. වයස 13–17 ක්‍රීඩකයන්ට දැන්වීම් හෝ විකල්ප විශ්ලේෂණ නොමැත; වයස 13ට අඩු අයට පිවිසිය නොහැක.
+පුෂ් දැනුම්දීම් ලියාපදිංචිය අලුත් කළ පසු Online සහ Last seen තත්ත්ව යළි පිහිටුවීම වැඩිදියුණු කර ඇත.
+තිරයෙන් ඉවත් වූ පසු තරගාවලිය ඇරඹීමේ පණිවිඩය පෙන්වීමේදී යෙදුම වැසී යන දෝෂය නිවැරදි කර ඇත.
+</si-LK>
+
+<sw>
+Tumeongeza ukaguzi wa umri na usaidizi wa Google Play Age Signals. Wenye miaka 13–17 hucheza bila matangazo au uchanganuzi wa hiari; walio chini ya miaka 13 hawawezi kuingia.
+Tumeboresha urejeshaji wa hali ya mtandaoni na muda wa mwisho kuonekana baada ya kusajili upya arifa za push.
+Tumerekebisha hitilafu iliyofunga programu wakati ujumbe wa kuanza kwa mashindano ulipoonyeshwa baada ya kuondoka kwenye skrini.
+</sw>
