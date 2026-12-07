@@ -1,0 +1,107 @@
+<en-GB>
+🌍 Completed missing interface translations.
+✨ Fixed a brief age-screen flash when returning to the app.
+🔐 Added a clear message when signing in to a deleted account.
+</en-GB>
+
+<pl-PL>
+🌍 Uzupełniono brakujące tłumaczenia interfejsu.
+✨ Usunięto krótkie mignięcie ekranu wieku podczas powrotu do aplikacji.
+🔐 Dodano czytelny komunikat przy logowaniu do usuniętego konta.
+</pl-PL>
+
+<de-DE>
+🌍 Fehlende Übersetzungen der Benutzeroberfläche ergänzt.
+✨ Kurzes Aufblitzen des Altersbildschirms bei der Rückkehr zur App behoben.
+🔐 Klarer Hinweis bei der Anmeldung mit einem gelöschten Konto hinzugefügt.
+</de-DE>
+
+<fr-FR>
+🌍 Ajout des traductions manquantes de l’interface.
+✨ Correction du bref affichage de l’écran d’âge au retour dans l’application.
+🔐 Message clair lors de la connexion à un compte supprimé.
+</fr-FR>
+
+<es-ES>
+🌍 Completadas las traducciones que faltaban en la interfaz.
+✨ Corregida la aparición momentánea de la pantalla de edad al volver a la aplicación.
+🔐 Añadido un mensaje claro al iniciar sesión en una cuenta eliminada.
+</es-ES>
+
+<ur>
+🌍 انٹرفیس کے نامکمل تراجم مکمل کیے گئے۔
+✨ ایپ میں واپس آنے پر عمر کی اسکرین کے لمحہ بھر دکھائی دینے کا مسئلہ حل کیا گیا۔
+🔐 حذف شدہ اکاؤنٹ میں لاگ ان کرنے پر واضح پیغام شامل کیا گیا۔
+</ur>
+
+<bn-BD>
+🌍 ইন্টারফেসের অনুপস্থিত অনুবাদগুলো যোগ করা হয়েছে।
+✨ অ্যাপে ফিরে আসার সময় বয়সের স্ক্রিন ক্ষণিকের জন্য দেখানোর সমস্যা ঠিক করা হয়েছে।
+🔐 মুছে ফেলা অ্যাকাউন্টে লগইন করলে এখন স্পষ্ট বার্তা দেখানো হবে।
+</bn-BD>
+
+<ne-NP>
+🌍 इन्टरफेसका छुटेका अनुवादहरू थपिए।
+✨ एपमा फर्किँदा उमेरको स्क्रिन क्षणभर देखिने समस्या समाधान गरियो।
+🔐 मेटाइएको खातामा लगइन गर्दा स्पष्ट सन्देश थपियो।
+</ne-NP>
+
+<hi-IN>
+🌍 इंटरफ़ेस के छूटे हुए अनुवाद पूरे किए गए।
+✨ ऐप में वापस आने पर उम्र की स्क्रीन पल भर दिखने की समस्या ठीक की गई।
+🔐 हटाए गए खाते में लॉगिन करने पर स्पष्ट संदेश जोड़ा गया।
+</hi-IN>
+
+<am>
+🌍 የበይነገጹ ያልተተረጎሙ ጽሑፎች ተተርጉመዋል።
+✨ ወደ መተግበሪያው ሲመለሱ የዕድሜ ማያ ገጽ ለአፍታ የሚታይበት ችግር ተስተካክሏል።
+🔐 ወደ ተሰረዘ መለያ ሲገቡ ግልጽ መልዕክት ታክሏል።
+</am>
+
+<ar>
+🌍 استُكملت ترجمات الواجهة الناقصة.
+✨ أُصلح ظهور شاشة العمر للحظة عند العودة إلى التطبيق.
+🔐 أُضيفت رسالة واضحة عند تسجيل الدخول إلى حساب محذوف.
+</ar>
+
+<my-MM>
+🌍 မျက်နှာပြင်ရှိ လိုအပ်နေသော ဘာသာပြန်များကို ဖြည့်စွက်ထားသည်။
+✨ အက်ပ်သို့ ပြန်ဝင်ချိန်တွင် အသက်မေးသည့် မျက်နှာပြင် ခဏပေါ်လာသည့် ပြဿနာကို ဖြေရှင်းထားသည်။
+🔐 ဖျက်ထားသော အကောင့်သို့ ဝင်ရောက်ပါက ရှင်းလင်းသော စာသားကို ပြသပေးသည်။
+</my-MM>
+
+<km-KH>
+🌍 បានបំពេញការបកប្រែដែលខ្វះក្នុងចំណុចប្រទាក់។
+✨ បានកែបញ្ហាអេក្រង់អាយុបង្ហាញមួយភ្លែតពេលត្រឡប់មកកម្មវិធី។
+🔐 បានបន្ថែមសារច្បាស់លាស់ពេលចូលគណនីដែលបានលុប។
+</km-KH>
+
+<lo-LA>
+🌍 ເພີ່ມຄຳແປທີ່ຂາດຫາຍໃນໜ້າຈໍ.
+✨ ແກ້ໄຂໜ້າຈໍອາຍຸທີ່ປາກົດຊົ່ວຄາວເມື່ອກັບເຂົ້າແອັບ.
+🔐 ເພີ່ມຂໍ້ຄວາມທີ່ຊັດເຈນເມື່ອເຂົ້າລະບົບດ້ວຍບັນຊີທີ່ຖືກລຶບ.
+</lo-LA>
+
+<mn-MN>
+🌍 Интерфэйсийн дутуу орчуулгуудыг нөхөв.
+✨ Апп руу буцаж ороход насны дэлгэц түр харагддаг алдааг засав.
+🔐 Устгасан бүртгэлээр нэвтрэхэд ойлгомжтой мэдэгдэл харуулдаг болов.
+</mn-MN>
+
+<fa-IR>
+🌍 ترجمه‌های ناقص رابط کاربری تکمیل شد.
+✨ مشکل نمایش لحظه‌ای صفحه سن هنگام بازگشت به برنامه برطرف شد.
+🔐 پیام روشنی برای ورود به حساب حذف‌شده اضافه شد.
+</fa-IR>
+
+<si-LK>
+🌍 අතුරුමුහුණතේ අඩු වූ පරිවර්තන සම්පූර්ණ කර ඇත.
+✨ යෙදුමට නැවත පැමිණෙන විට වයස් තිරය මොහොතකට පෙනීම නිවැරදි කර ඇත.
+🔐 මකා දැමූ ගිණුමකට පිවිසීමේදී පැහැදිලි පණිවිඩයක් එක් කර ඇත.
+</si-LK>
+
+<sw>
+🌍 Tumekamilisha tafsiri zilizokosekana kwenye kiolesura.
+✨ Tumerekebisha skrini ya umri kuonekana kwa muda mfupi unaporudi kwenye programu.
+🔐 Tumeongeza ujumbe wazi unapoingia kwenye akaunti iliyofutwa.
+</sw>

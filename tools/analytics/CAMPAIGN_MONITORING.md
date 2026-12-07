@@ -1,0 +1,200 @@
+# PROD acquisition campaign monitoring
+
+## Current baseline — owner changes on 6 December 2026
+
+This section supersedes the older active-campaign table below. Verified read-only
+in Google Ads account 615-948-1090 on 2026-12-06. Settings were not modified.
+
+| Field | Global active campaign | Bangladesh active campaign |
+| --- | --- | --- |
+| Current name | Gridline Soccer Global Installs | Gridline Soccer Bangladesh Installs |
+| Previous name | Soccer2 promo 1 | Not independently established in this check |
+| Existing campaign ID | 21693285723 (same ID after rename) | 24360439893 |
+| Package / environment | piotr_gorczynski.soccer2 / PROD | piotr_gorczynski.soccer2.bd / PROD |
+| Daily budget | 1 PLN | 1 PLN (reduced from 6 PLN) |
+| Bidding | Maximize conversions for installs | Maximize conversions for installs |
+| Target CPI | None; optional target CPI unchecked | None; optional target CPI unchecked |
+| Acquisition approach | Install volume / All users | Install volume / All users |
+| Geography | All countries/territories subject to exclusions; Bangladesh explicitly excluded | Bangladesh only |
+| Current status | Enabled; Eligible (Learning) | Enabled; Eligible (Learning) |
+| Reactivation | 4 December 2026, retained historical milestone | 6 December 2026, 18:01:37 CET |
+
+Total active configured daily budget: **2 PLN/day**. This is the sum of daily
+budgets, not a claim that each calendar day's billed spend must equal 2 PLN.
+
+### Exact Change history timestamps
+
+Times below are Google Ads account time: **CET (UTC+01:00)**, matching
+Europe/Warsaw on these dates. All recorded changes used Web client (manual).
+
+| Timestamp CET | Timestamp UTC | Campaign | Verified change |
+| --- | --- | --- | --- |
+| 2026-12-06 18:01:14 | 2026-12-06 17:01:14Z | Bangladesh 24360439893 | Daily budget decreased from 6 PLN to 1 PLN |
+| 2026-12-06 18:01:37 | 2026-12-06 17:01:37Z | Bangladesh 24360439893 | Paused → active |
+| 2026-12-06 18:06:38 | 2026-12-06 17:06:38Z | Bangladesh 24360439893 | Bid strategy Target CPA → Maximize conversions; previous target 0.30 PLN; optimization goal changed to install conversion volume without target CPI |
+| 2026-12-06 18:07:46 | 2026-12-06 17:07:46Z | Global 21693285723 | Campaign and budget names Soccer2 promo 1 → Gridline Soccer Global Installs; existing campaign ID retained |
+
+The Global strategy was already Maximize conversions for installs with no target
+CPI when verified on 4 December (see historical section). Do not invent a new
+Global bidding-change timestamp on 6 December. Its rename is confirmed, while
+6 December is the owner's chosen **comparison** baseline for both campaigns.
+The exact Bangladesh rename timestamp was not visible in the history retrieved;
+its current name is verified, but a precise rename time remains unverified.
+
+### Paused quality-acquisition pilot — preserve separately
+
+`Gridline Soccer BD - Tournament Players`, campaign **24579296399**, is still
+paused: its campaign UI explicitly says the simulator is unavailable because the
+campaign is paused. Retained configured budget is 5 PLN/day, excluded from the
+active 2 PLN/day total. Do not delete, reactivate, rename or combine this pilot's
+history with campaign 24360439893. Its install-volume / first_win quality-event
+experiment remains a separate historical comparator. Existing exports, including
+the 4 December report, remain historical snapshots with their original data
+windows and attribution limitations; don't overwrite them with today's totals.
+
+### Comparison windows and next assessment
+
+- Use **6 December 2026** as the new bidding-strategy comparison baseline.
+  Treat 6 December as a transition day. For exact BD post-strategy analysis, start
+  at 18:06:38 CET; its first minutes after reactivation used the previous strategy.
+  Daily-only reports must label 6 December mixed, not a complete new-strategy day.
+- Keep pre-6 December results separate. Global's 4–5 December reactivation period
+  is historical; Global's rename does not reset its campaign ID or attribution.
+- Next weekly comparative assessment: **13 December 2026**, using 6–12 December
+  daily results (transition day labeled), plus partial 13 December separately if
+  useful. State freshness, conversion lag, limited budget and Learning status.
+- For a 6 December first_open cohort, calendar-day D1 is 7 December and D7 is
+  13 December. D7 on assessment day is incomplete until that day and processing
+  finish; do not report the entire week's D7 as mature. Later cohorts mature later.
+- Report Global and Bangladesh separately: attributed installs, spend, CPI,
+  first_win, login_success, tournament_join_success, measurable D1/D7 retention,
+  country, app version and AdMob revenue where available. Continue the detailed
+  measurement/consent/attribution safeguards below. Secondary events belong in
+  All conversions segmented by action; do not mistake total Conversions for wins.
+- This task changes documentation only. The assessment date is recorded here;
+  no automatic schedule or campaign change was created.
+
+## Historical baseline: Global reactivation — 4 December 2026
+
+The owner manually reactivated the existing Global campaign on 2026-12-04
+(Europe/Warsaw). The exact reactivation time has not been supplied. Treat this
+date as a partial transition day; use Change history to resolve the timestamp
+before claiming exact post-reactivation attribution. Do not mix earlier results
+into the new period. This is a reactivation, not a new campaign creation.
+
+| Field | Global | Bangladesh |
+| --- | --- | --- |
+| Campaign | Soccer2 promo 1 | Gridline Soccer BD - Tournament Players |
+| Campaign ID | 21693285723 | 24579296399 |
+| Android package | piotr_gorczynski.soccer2 | piotr_gorczynski.soccer2.bd |
+| Backend | PROD | PROD |
+| Monitoring period | From 2026-12-04 reactivation | Separate pilot from 2026-11-30 |
+| Daily budget | 1 PLN, verified 2026-12-04 | Last authorized baseline: 5 PLN; recheck on reporting |
+| Acquisition approach | Install volume / All users | Install volume / Users likely to perform an in-app action; first_win quality action |
+| Geography | All countries/territories subject to exclusions; Bangladesh explicitly excluded | Bangladesh |
+
+Global's purpose is continuous, low-cost acquisition outside Bangladesh. Report
+the two campaigns separately, including separate totals and acquisition cohorts.
+Do not modify campaign status, budgets, bidding, targeting, conversion goals or
+imports without explicit owner approval.
+
+## Read-only Google Ads verification — 2026-12-04
+
+Verified in the signed-in Google Ads UI:
+
+- Global campaign Enabled / Eligible, budget PLN1.00/day.
+- Bangladesh appears explicitly under **Excluded locations**, among 10 exclusions.
+  Recheck this in every future campaign analysis. Distinguish Ads geographic
+  delivery from GA4 country; a Global app user in Bangladesh does not by itself
+  prove advertising leakage.
+- Languages: All languages. Bidding: Install volume / All users; maximize
+  conversions for installs, optional target CPI unchecked.
+- Selected installation action: `Soccer 2 (Android) installs 2024-09-13T07:02:18.036`,
+  Google Play. In All conversions it is enabled, Primary, One, 30-day click window,
+  included in account-level goals. Tracking status: Awaiting conversions.
+- Global Firebase `First open` is enabled, Secondary, One, 30-day click window,
+  excluded from account-level goals; Awaiting conversions.
+- Across all 25 listed account conversion actions, no Global `first_win`,
+  `first_game_completed`, `login_success` or `tournament_join_success` action was
+  present. The similarly named BD actions are not Global measurements. Report
+  these Global events through GA4/BigQuery; Ads-attributed action measurement is
+  currently a gap. Do not import them or change account goals automatically.
+- Global `ad_impression` Firebase action exists, Primary but not in account-level
+  goals, tracking status Awaiting conversions. Its Ads conversion value is not a
+  verified AdMob revenue report and must not be used as one.
+- Historical install attribution exists, but this does not verify attribution
+  after today's reactivation. Historical totals viewed in the UI were deliberately
+  not recorded as new-period performance. Await fresh, mature attributed installs
+  and compare their campaign/action identity, date and package. Tracking status
+  alone is insufficient to declare attribution either broken or healthy.
+
+No campaign settings, conversion actions or targeting were changed during this
+verification. No scheduled monitoring job was created.
+
+## Required sections in every future campaign analysis
+
+### Authorized conversion import — 4 December 2026
+
+After the initial verification above, the owner explicitly authorized matching
+Global's secondary measurements to BD. Imported exactly three Firebase actions
+for `piotr_gorczynski.soccer2` (without `.bd`):
+
+| Event | Category | Optimization | Count | Click window | Account-level goals |
+| --- | --- | --- | --- | --- | --- |
+| first_win | Engagement | Secondary | Every | 90 days | No |
+| login_success | Engagement | Secondary | Every | 90 days | No |
+| tournament_join_success | Sign-up | Secondary | Every | 90 days | No |
+
+Verified all three persisted in All conversions; account action count increased
+from 25 to 28. Each newly imported action shows Awaiting conversions and zero
+attributed conversions at verification. The import selector listed Global
+first_win as Inactive, login_success and tournament_join_success as Active.
+Import success does not prove new attributed events are arriving. Record this
+import date separately from campaign reactivation; do not assume historical
+Ads conversions will be backfilled. Compare using All conversions segmented by
+conversion action and app, not the aggregate Conversions column. Every counts
+events, not unique converters, especially for repeated logins and multiple
+tournament joins. No campaign bidding, budget, geographic targeting or existing
+account-default goal settings were changed. No app/backend deployment is needed.
+
+The earlier missing-import finding is historical and is superseded by this entry.
+
+1. **Google Ads, per campaign:** spend (PLN), attributed installs, CPI, daily
+   results, campaign/conversion-action identity, geography, date range and data
+   freshness. Keep 4 December reactivation as historical; use the 6 December
+   comparison baseline and transition-day rules above for the current comparison.
+   Do not substitute GA4 first_open for attributed installs or double-count
+   Google Play installs and Firebase first_open as separate acquired users.
+2. **GA4 and BigQuery, per app package/verified stream:** first_open,
+   first_game_completed, first_win, login_success, tournament_join_success,
+   country, version and acquisition source. BD stream is 15866019828; resolve
+   Global's actual stream from authoritative metadata/package before querying.
+   Never implement Global as simply "not the BD stream". Separate organic,
+   unattributed, paid and known test traffic where supported by evidence.
+3. **Retention:** cohort on first_open after reactivation; D1/D7 = observed
+   returning identified installations / measurable identified installations in
+   the mature cohort. Report the identity coverage and cohort size. Missing
+   user_pseudo_id/consent means unmeasurable, not zero retention. For a 4 December
+   calendar-day cohort, D1 is 5 December and D7 is 11 December; allow processing
+   delay and report incomplete cohorts as pending. Do not claim these figures
+   on reactivation day. Explain calendar-day versus rolling-window definitions.
+4. **AdMob:** report Global revenue and currency from the actual AdMob app/report
+   when accessible. Separately label GA4 publisherAdRevenue/ad_impression values
+   as analytics estimates; verify linkage, units and currency before comparison.
+   Separate total Global app revenue from revenue attributable to the new cohort;
+   do not calculate campaign ROAS from all existing users' revenue.
+5. **Integrity:** confirm Bangladesh exclusion; inspect Ads conversion tracking
+   status, new attributed installs and campaign identifiers in analytics. Report
+   attribution gaps explicitly. GA4 raw events are not Ads-attributed conversions.
+   Check for crashes, sign-up failures, app_remove and onboarding drop-offs using
+   matching date windows, without treating app_remove / first_open as a cohort
+   uninstall rate.
+
+Global age/consent protections can disable optional analytics and ads (including
+for ages 13–17). Explain this coverage limitation when comparing flavours; never
+infer an individual player's age from missing analytics or revenue.
+
+Each analysis must state query time, account/property timezone, latest available
+BigQuery table, provisional days, attribution lag and missing access/data. Preserve
+only necessary aggregates or privacy-safe exports under the existing retention
+policy; do not put credentials, raw UID, FCM tokens or personal player data here.

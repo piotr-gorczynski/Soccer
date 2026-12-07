@@ -1,0 +1,9 @@
+<en-GB>
+🌍 Completed missing interface translations.
+🔐 Added a clear message when signing in to a deleted account.
+</en-GB>
+
+<bn-BD>
+🌍 ইন্টারফেসের অনুপস্থিত অনুবাদগুলো যোগ করা হয়েছে।
+🔐 মুছে ফেলা অ্যাকাউন্টে লগইন করলে এখন স্পষ্ট বার্তা দেখানো হবে।
+</bn-BD>

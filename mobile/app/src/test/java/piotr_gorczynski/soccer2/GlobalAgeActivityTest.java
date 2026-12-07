@@ -51,6 +51,30 @@ public class GlobalAgeActivityTest {
         }
     }
 
+    @Test public void pendingRecheckShowsOnlyNeutralLoadingThenResumesMenu() {
+        GlobalAgePolicy.declare(context, GlobalAgePolicy.Band.ADULT);
+        var pending = new com.google.android.gms.tasks.TaskCompletionSource<
+                com.google.android.play.agesignals.ApplicableAgeFeaturesResult>();
+        doReturn(pending.getTask()).when(play).getApplicableAgeFeatures(any());
+        try (MockedStatic<ConsentUtils> consent = mockStatic(ConsentUtils.class);
+             var controller = Robolectric.buildActivity(GlobalAgeActivity.class).setup()) {
+            GlobalAgeActivity activity = controller.get();
+            View root = activity.findViewById(android.R.id.content);
+            assertNotNull(activity.findViewById(R.id.game_loading_overlay));
+            assertEquals(context.getString(R.string.menu_loading_message),
+                    ((android.widget.TextView) activity.findViewById(R.id.game_loading_message)).getText());
+            assertNull(find(root, RadioGroup.class));
+            assertNull(find(root, Button.class));
+            assertFalse(PlayAgeAccess.approved());
+            assertNull(shadowOf(activity).getNextStartedActivity());
+            pending.setResult(com.google.android.play.agesignals.ApplicableAgeFeaturesResult
+                    .builder().setFeatures(java.util.Set.of()).build());
+            shadowOf(android.os.Looper.getMainLooper()).idle();
+            assertEquals(MenuActivity.class.getName(), shadowOf(activity).getNextStartedActivity()
+                    .getComponent().getClassName());
+        }
+    }
+
     @Test public void teenDeclarationContinuesToMenuAndPersistsChoice() {
         try (MockedStatic<ConsentUtils> consent = mockStatic(ConsentUtils.class);
              var controller = Robolectric.buildActivity(GlobalAgeActivity.class).setup()) {

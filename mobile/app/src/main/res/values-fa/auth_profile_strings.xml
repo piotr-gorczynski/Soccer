@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_profile_deleted">این حساب حذف شده است. با حساب دیگری وارد شوید.</string>
+</resources>
