@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_profile_deleted">This account has been deleted. Sign in with another account.</string>
+</resources>
