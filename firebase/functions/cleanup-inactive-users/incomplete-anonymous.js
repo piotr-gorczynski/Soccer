@@ -27,6 +27,41 @@ function lastActivityMillis(user, profile = {}, status = {}) {
   return Math.max(0, ...values.map(millis).filter(value => Number.isFinite(value) && value > 0));
 }
 
+// Used by the legacy named/registered-account path as well. A failed read must
+// propagate: falling back to lastSignInTime could delete a returning player.
+async function readCleanupActivity({ auth, db, rtdb, uid, now }) {
+  const [user, userDoc, presence] = await Promise.all([
+    auth.getUser(uid), db.collection('users').doc(uid).get(), rtdb.ref(`status/${uid}`).get()
+  ]);
+  const profile = userDoc.exists ? userDoc.data() : {};
+  const status = presence.val() || {};
+  const lastActivity = lastActivityMillis(user, profile, status);
+  return { user, userDoc, status, lastActivity,
+    inactive: profile.accountDeleted !== true && status.accountDeleted !== true
+      && status.state !== 'online' && lastActivity > 0 && now - lastActivity > THIRTY_DAYS_MS };
+}
+
+async function markInactiveOffline({ rtdb, uid, observed }) {
+  if (observed.state === 'offline') return { changed: false, reason: 'already_offline' };
+  if (!observed.state || observed.state === 'online' || observed.accountDeleted) {
+    return { changed: false, reason: 'state_changed_or_missing' };
+  }
+  const result = await rtdb.ref(`status/${uid}`).transaction(current => {
+    // A cold transaction cache may initially be null. Let the server retry;
+    // an actually absent record stays absent and is never recreated.
+    if (current === null) return null;
+    if (current.state === 'offline' || current.state === 'online' || current.accountDeleted
+        || current.state !== observed.state || current.last_heartbeat !== observed.last_heartbeat
+        || current.last_activity_at !== observed.last_activity_at) return;
+    return { ...current, state: 'offline', last_heartbeat: 0,
+      last_activity_at: Math.max(Number(current.last_activity_at) || 0,
+        Number(current.last_heartbeat) || 0) };
+  }, undefined, false);
+  return result.committed && result.snapshot.val()?.state === 'offline'
+    ? { changed: true, reason: 'marked_offline' }
+    : { changed: false, reason: 'state_changed_or_missing' };
+}
+
 function eligible(user, profile, status, now) {
   const lastActivity = lastActivityMillis(user, profile, status);
   return anonymous(user) && !hasNickname(profile) && profile?.accountDeleted !== true
@@ -67,5 +102,5 @@ async function cleanupIncompleteAnonymous({ user, auth, db, rtdb, now, canDelete
   return { handled: true, outcome: 'deleted' };
 }
 
-module.exports = { THIRTY_DAYS_MS, anonymous, hasNickname, lastActivityMillis, eligible,
+module.exports = { THIRTY_DAYS_MS, anonymous, hasNickname, lastActivityMillis, readCleanupActivity, markInactiveOffline, eligible,
   hasAdditionalLinks, cleanupIncompleteAnonymous };
