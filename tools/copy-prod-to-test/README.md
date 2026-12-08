@@ -2,6 +2,34 @@
 
 This script copies data from the PROD Firebase database to the TEST Firebase database.
 
+## Progress and stalled-operation diagnostics
+
+Every 15 seconds the CLI reports completed operations, pending operations, and the oldest tracked operation with elapsed wait time. Firestore reads, batch commits, Auth cloning and RTDB copying are tracked. Timing uses a monotonic clock. A gap above 60 seconds between progress timer callbacks (for example computer sleep or process suspension) prints `[RESUMED]` and gives pending operations a fresh recovery window. This does not skip or retry writes. An operation still pending after 180 seconds with regular timer callbacks causes immediate process exit with code 2: the copy is incomplete and is not rolled back. This terminates the client; an already submitted remote operation may still finish. Do not start overlapping copy processes.
+
+Concurrent per-document flushes share bounded commits (up to 50 writes), avoiding one commit per document. A summary containing failed copies now returns exit code 1 instead of printing an unconditional successful completion. No prior stall root cause is asserted by these diagnostics.
+
+## Firestore writer clock resilience (2026-12-07)
+
+Copy and recursive clearing use serialized WriteBatch commits of at most 50 operations instead of BulkWriter. This avoids the SDK wall-clock limiter error `Request time should not be before the last token refill time` after a backwards system-clock adjustment. Transient commit failures use bounded retries; permanent errors remain failures. No SDK internals, system clock or installed dependency files are modified.
+
+If a previous run stopped during clearing, the destination is incomplete and its Auth may already be empty. Rerun the same `--clear-database` command from the start; there is no automatic rollback. The source remains read-only. Complete PROD → TEST before starting TEST → DEV.
+
+## Safe Auth cleanup (2026-12-07)
+
+With `--clear-target` or `--clear-database`, Auth is cleared **before** Firestore/RTDB changes using Admin SDK `deleteUsers()` batches. This intentionally does not emit individual Auth `onDelete` events, preventing `onAccountDeleted` from turning imported profiles into deleted-account tombstones. An Auth cleanup error or partial failure aborts the run; there is no fallback to `deleteUser()`.
+
+Without either clear flag, the script overlays source data; it does not clear the destination. `--dry-run` performs no writes or deletions. The source environment is read-only.
+
+This change does not undo earlier damaged copies or cancel already queued deletion events. Wait for old copy/deletion jobs to finish. Rebuild TEST from PROD first, check the affected profile and Auth state, and only then rebuild DEV from corrected TEST. Do not copy the already damaged TEST snapshot to DEV.
+
+For a complete replacement of destination Firestore (including extra collections), use `--clear-database`. Only the configured RTDB paths are copied. Do not use the target apps or run concurrent copy jobs during the operation. Copying is not an atomic snapshot, and other deployed database triggers/scheduled jobs can still run.
+
+Tests (from repository root):
+
+```powershell
+node --test tools/firebase-copy/*.test.js tools/copy-prod-to-test/copy-prod-to-test.test.js tools/copy-test-to-dev/copy-test-to-dev.test.js
+```
+
 ## What it does
 
 The script copies data from the following sources:

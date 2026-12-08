@@ -1,3 +1,4 @@
+const { operation, startProgress } = require('../firebase-copy/progress');
 // tools/copy-prod-to-test/copy-prod-to-test.js
 const fs = require('fs');
 const path = require('path');
@@ -76,12 +77,12 @@ async function deleteDocumentRecursive(docRef, bulkWriter) {
   let subcollectionsCount = 0;
   
   // Get all subcollections (works for both existing and phantom documents)
-  const subcollections = await docRef.listCollections();
+  const subcollections = await operation('Firestore docRef.listCollections', () => docRef.listCollections());
   subcollectionsCount += subcollections.length;
 
   // Process all subcollections
   for (const subcollection of subcollections) {
-    const subcollectionDocs = await subcollection.listDocuments();
+    const subcollectionDocs = await operation('Firestore subcollection.listDocuments', () => subcollection.listDocuments());
 
     for (const doc of subcollectionDocs) {
       const result = await deleteDocumentRecursive(doc, bulkWriter);
@@ -105,17 +106,17 @@ async function copyDocumentRecursive(sourceDocRef, targetDocRef, bulkWriter) {
   let copiedDocs = 0;
   let subcollectionsCount = 0;
   // Copy the document data
-  const sourceDoc = await sourceDocRef.get();
+  const sourceDoc = await operation('Firestore sourceDocRef.get', () => sourceDocRef.get());
   if (sourceDoc.exists) {
     await Promise.all([bulkWriter.set(targetDocRef, sourceDoc.data()), bulkWriter.flush()]);
     copiedDocs = 1;
   }
 
   // Copy all subcollections
-  const subcollections = await sourceDocRef.listCollections();
+  const subcollections = await operation('Firestore sourceDocRef.listCollections', () => sourceDocRef.listCollections());
   subcollectionsCount += subcollections.length;
   for (const subcollection of subcollections) {
-    const subcollectionDocs = await subcollection.listDocuments();
+    const subcollectionDocs = await operation('Firestore subcollection.listDocuments', () => subcollection.listDocuments());
     for (const doc of subcollectionDocs) {
       const targetSubcollectionDocRef = targetDocRef.collection(subcollection.id).doc(doc.id);
       const result = await copyDocumentRecursive(doc, targetSubcollectionDocRef, bulkWriter);
@@ -159,7 +160,7 @@ function processBatchResults(results, successCounter, failedCounter, failedDocs,
  * @returns {FirebaseFirestore.BulkWriter} Configured BulkWriter instance
  */
 function createConfiguredBulkWriter(db) {
-  const bulkWriter = db.bulkWriter();
+  const bulkWriter = require('../firebase-copy/batch-writer').createBatchWriter(db);
   
   // Configure BulkWriter to handle retryable errors
   bulkWriter.onWriteError((error) => {
@@ -181,7 +182,7 @@ async function copyFirestoreCollection(sourceDb, targetDb, collectionName) {
   try {
     const collectionStart = Date.now();
     const fetchStart = Date.now();
-    const sourceRefs = await sourceDb.collection(collectionName).listDocuments();
+    const sourceRefs = await operation('Firestore sourceDb.collection', () => sourceDb.collection(collectionName).listDocuments());
     const fetchDuration = Date.now() - fetchStart;
     
     if (sourceRefs.length === 0) {
@@ -279,7 +280,7 @@ async function clearEntireFirestoreDatabase(targetDb) {
 
   try {
     // List all root-level collections
-    const collections = await targetDb.listCollections();
+    const collections = await operation('Firestore targetDb.listCollections', () => targetDb.listCollections());
     console.log(`   📊 Found ${collections.length} root-level collection(s) in TEST`);
 
     for (const collection of collections) {
@@ -323,7 +324,7 @@ async function clearFirestoreCollectionRecursive(targetDb, collectionPath) {
     
     // Get document references (this includes phantoms)
     // After deletions are committed, the next call should return remaining documents
-    const documentRefs = await collectionRef.listDocuments();
+    const documentRefs = await operation('Firestore collectionRef.listDocuments', () => collectionRef.listDocuments());
     
     if (documentRefs.length === 0) {
       break;
@@ -386,68 +387,7 @@ async function clearFirestoreCollectionRecursive(targetDb, collectionPath) {
 /**
  * Clear all authentication users from TEST
  */
-async function clearAuthenticationUsers(targetAuth) {
-  console.log('\n🗑️  Clearing TEST Authentication users');
-  
-  try {
-    let deletedCount = 0;
-    let failedCount = 0;
-    let pageToken;
-    
-    // First pass: Count total users
-    console.log('   📊 Counting users in TEST...');
-    let totalUsers = 0;
-    let countPageToken;
-    do {
-      const listResult = await targetAuth.listUsers(AUTH_BATCH_SIZE, countPageToken);
-      totalUsers += listResult.users.length;
-      countPageToken = listResult.pageToken;
-    } while (countPageToken);
-    
-    console.log(`   📊 Found ${totalUsers} user(s) in TEST`);
-    
-    if (totalUsers === 0) {
-      console.log('   ℹ️  No users to delete');
-      return { deleted: 0, failed: 0 };
-    }
-    
-    // Second pass: Delete users
-    // Keep deleting users until none remain
-    while (deletedCount + failedCount < totalUsers) {
-      const listResult = await targetAuth.listUsers(AUTH_BATCH_SIZE);
-      const users = listResult.users;
-      
-      if (users.length === 0) {
-        break; // No more users to delete
-      }
-      
-      for (const user of users) {
-        try {
-          await targetAuth.deleteUser(user.uid);
-          deletedCount++;
-          
-          // Log progress every 100 users
-          if (deletedCount % 100 === 0) {
-            console.log(`   🗑️  Deleted ${deletedCount}/${totalUsers} user(s)...`);
-          }
-        } catch (error) {
-          console.error(`   ❌ Failed to delete user ${user.uid}:`, error.message);
-          failedCount++;
-        }
-      }
-    }
-    
-    console.log(`   ✅ Successfully deleted ${deletedCount} user(s)`);
-    if (failedCount > 0) {
-      console.log(`   ⚠️  Failed to delete ${failedCount} user(s)`);
-    }
-    
-    return { deleted: deletedCount, failed: failedCount };
-  } catch (error) {
-    console.error(`   ❌ Error clearing authentication users:`, error.message);
-    return { deleted: 0, failed: 0, error: error.message };
-  }
-}
+const { clearAuthenticationUsers } = require('../firebase-copy/clear-authentication');
 
 /**
  * Copy authentication users from PROD to TEST
@@ -465,7 +405,7 @@ async function copyAuthenticationUsers(sourceAuth, targetAuth) {
     console.log('   📊 Counting users in PROD...');
     let countPageToken;
     do {
-      const listResult = await sourceAuth.listUsers(AUTH_BATCH_SIZE, countPageToken);
+      const listResult = await operation('Auth copy', () => sourceAuth.listUsers(AUTH_BATCH_SIZE, countPageToken));
       totalUsers += listResult.users.length;
       countPageToken = listResult.pageToken;
     } while (countPageToken);
@@ -479,7 +419,7 @@ async function copyAuthenticationUsers(sourceAuth, targetAuth) {
     
     // Second pass: Copy users
     do {
-      const listResult = await sourceAuth.listUsers(AUTH_BATCH_SIZE, pageToken);
+      const listResult = await operation('Auth copy', () => sourceAuth.listUsers(AUTH_BATCH_SIZE, pageToken));
       const users = listResult.users;
       
       if (users.length > 0) {
@@ -520,7 +460,7 @@ async function copyAuthenticationUsers(sourceAuth, targetAuth) {
         });
         
         try {
-          const importResult = await targetAuth.importUsers(usersToImport);
+          const importResult = await operation('Auth copy', () => targetAuth.importUsers(usersToImport));
           successCount += importResult.successCount;
           failedCount += importResult.failureCount;
           
@@ -560,7 +500,7 @@ async function copyRtdbPath(sourceRtdb, targetRtdb, pathName) {
   console.log(`\n📦 Copying RTDB path: ${pathName}`);
   
   try {
-    const sourceSnapshot = await sourceRtdb.ref(pathName).once('value');
+    const sourceSnapshot = await operation('RTDB copy', () => sourceRtdb.ref(pathName).once('value'));
     
     if (!sourceSnapshot.exists()) {
       console.log(`   ℹ️  Path '${pathName}' is empty or doesn't exist in PROD`);
@@ -571,7 +511,7 @@ async function copyRtdbPath(sourceRtdb, targetRtdb, pathName) {
     const keysCount = typeof data === 'object' && data !== null ? Object.keys(data).length : 1;
     console.log(`   📊 Found ${keysCount} key(s) in PROD`);
     
-    await targetRtdb.ref(pathName).set(data);
+    await operation('RTDB copy', () => targetRtdb.ref(pathName).set(data));
     console.log(`   ✅ Successfully copied ${keysCount} key(s)`);
     
     return { success: keysCount };
@@ -651,6 +591,12 @@ async function main() {
     authentication: {}
   };
   
+  // Clear Auth first. Batch deletion must not fire account-deletion cleanup.
+  // A failure aborts before any Firestore/RTDB clearing or import.
+  if ((clearTarget || clearDatabase) && !dryRun) {
+    results.authentication.cleared = await clearAuthenticationUsers(testAuth);
+  }
+
   // Clear entire Firestore database if requested
   if (clearDatabase && !dryRun) {
     console.log('\n' + '='.repeat(60));
@@ -761,9 +707,7 @@ async function main() {
       results.authentication.users = { error: error.message };
     }
   } else {
-    if (clearTarget || clearDatabase) {
-      results.authentication.cleared = await clearAuthenticationUsers(testAuth);
-    }
+
     
     results.authentication.users = await copyAuthenticationUsers(prodAuth, testAuth);
   }
@@ -829,7 +773,14 @@ async function main() {
     }
   }
   
-  console.log('\n✨ Done!\n');
+  const failures = Object.values(results.firestore).some(r => r.error || r.failed > 0)
+    || Object.values(results.rtdb).some(r => r.error || r.failed > 0)
+    || Object.values(results.authentication).some(r => r.error || r.failed > 0)
+    || results.databaseClear?.error || results.databaseClear?.failed > 0;
+  if (failures) {
+    process.exitCode = 1;
+    console.error('Copy incomplete: errors occurred. Destination must not be treated as ready.');
+  } else console.log('\n✨ Done!\n');
   
   // Clean up
   await prodApp.delete();
@@ -838,10 +789,11 @@ async function main() {
 
 // Importing helpers in tests must never initialize apps or access real credentials.
 if (require.main === module) {
+  const progress = startProgress();
   main().catch(error => {
     console.error('\n💥 Fatal error:', error);
     process.exitCode = 1;
-  });
+  }).finally(() => progress.stop());
 }
 module.exports = { copyDocumentRecursive, deleteDocumentRecursive, copyFirestoreCollection,
-  clearFirestoreCollection, createConfiguredBulkWriter, FIRESTORE_COLLECTIONS };
+  clearFirestoreCollection, createConfiguredBulkWriter, clearAuthenticationUsers, FIRESTORE_COLLECTIONS };

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">Энэ тоглолт аль хэдийн эхэлсэн.</string>
+    <string name="invite_match_completed">Энэ тоглолт аль хэдийн дууссан.</string>
+    <string name="invite_send_uncertain">Хүсэлтийн хугацаа дууслаа. Дахин оролдохоос өмнө урилгуудаа шалгана уу.</string>
+    <string name="invite_connection_retry">Холболт алга. Дахин оролдоно уу.</string>
+    <string name="invite_tournament_closed">Энэ тэмцээн одоогоор явагдаагүй байна.</string>
+    <string name="invite_online_hint">Урилга илгээж болно.</string>
+    <string name="invite_offline_hint">Офлайн байна. Хариу ирэхэд хугацаа шаардагдаж болно.</string>
+    <string name="invite_unknown_hint">Бэлэн эсэх нь тодорхойгүй. Урьж үзэж болно.</string>
+</resources>

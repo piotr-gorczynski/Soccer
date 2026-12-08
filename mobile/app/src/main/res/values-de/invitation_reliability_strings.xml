@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">Dieses Spiel läuft bereits.</string>
+    <string name="invite_match_completed">Dieses Spiel ist bereits beendet.</string>
+    <string name="invite_send_uncertain">Zeitüberschreitung. Prüfe vor dem erneuten Versuch die Einladungen.</string>
+    <string name="invite_connection_retry">Keine Verbindung. Bitte erneut versuchen.</string>
+    <string name="invite_tournament_closed">Dieses Turnier läuft nicht.</string>
+    <string name="invite_online_hint">Einladung möglich.</string>
+    <string name="invite_offline_hint">Offline. Eine Antwort kann etwas dauern.</string>
+    <string name="invite_unknown_hint">Verfügbarkeit unbekannt. Du kannst eine Einladung versuchen.</string>
+</resources>

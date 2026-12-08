@@ -12,6 +12,7 @@ import static org.junit.Assert.*;
  * Tests that the tournament notification strings are properly defined and accessible
  */
 @RunWith(AndroidJUnit4.class)
+@org.robolectric.annotation.Config(application = android.app.Application.class, sdk = 34)
 public class TournamentNotificationStringsTest {
 
     @Test

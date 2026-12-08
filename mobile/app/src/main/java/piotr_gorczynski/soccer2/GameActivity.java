@@ -716,6 +716,15 @@ public class GameActivity extends BaseActivity {
                 return;
             }
             
+            if (matchRef != null && matchRef.getPath().startsWith("tournaments/")) {
+                String[] parts = matchRef.getPath().split("/");
+                String status = snap.getString("status");
+                if (parts.length == 4 && !snap.getMetadata().hasPendingWrites()) {
+                    String stage = "completed".equals(status) ? "match_completed" : InvitationAvailability.active(status) ? "match_started" : null;
+                    if (stage != null) recordInvitationMatchStage(parts[1], matchRef.getPath(), stage);
+                }
+            }
+
             // Check game state
             if (gameEnded) {
                 Log.d("TAG_Soccer", getClass().getSimpleName() + ".onClockUpdate" + ": Game already ended, ignoring update");
@@ -1535,4 +1544,10 @@ public class GameActivity extends BaseActivity {
         super.onConfigurationChanged(newConfig);
         // nothing to do – we stay portrait regardless
     }
+    private final java.util.Set<String> invitationMatchStages = new java.util.HashSet<>();
+    private void recordInvitationMatchStage(String tournament, String matchPath, String stage) {
+        String key = matchPath + ":" + stage;
+        if (invitationMatchStages.add(key)) InvitationDiagnostics.record(this, tournament, stage, "success", "none", "none");
+    }
+
 }

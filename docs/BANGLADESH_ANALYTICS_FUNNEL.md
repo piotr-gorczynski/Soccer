@@ -351,3 +351,20 @@ recorded below.
   data. It still carries development version 17.30-BD / code 65. No production
   build was published. SDK event calls/payloads were tested; a fresh-device live
   gameplay-to-GA4/BigQuery delivery check remains separate from these unit tests.
+
+## Shared invitation lifecycle reliability (7 December 2026)
+
+Both Global and Bangladesh emit consent/age-gated `invitation_lifecycle` Android observations:
+`attempted`, `created`, `opened`, `viewed`, `accepted`, `cancelled`, `expired`, `failed`,
+`match_started`, `match_completed`. Parameters: `stage`, `outcome`, `reason`,
+`invitation_type`, validated `tournament_id`, `cancellation_source`; existing app metadata
+is retained. No UID/nickname/email/token/exception text added. Backend structured logs
+use the same vocabulary and additionally `fcm_submitted`; they are not GA4 events.
+FCM success means submission, not delivery. Client observations can repeat and cannot
+be summed with backend commits as exact invitation counts. A server-active game is not
+proof of a played/completed match or prize eligibility. No GA4 custom dimensions were
+registered; optional low-cardinality dimensions are described in the implementation note.
+
+Full behavior, deployment dependencies, tests and physical two-device checklist:
+[Invitation reliability](TOURNAMENT_INVITATION_RELIABILITY.md).
+Example raw export analysis: [invitation-funnel.sql](../tools/analytics/invitation-funnel.sql).

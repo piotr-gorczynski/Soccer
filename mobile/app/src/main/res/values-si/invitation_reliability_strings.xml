@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">මෙම තරගය දැනටමත් පැවැත්වේ.</string>
+    <string name="invite_match_completed">මෙම තරගය දැනටමත් අවසන්ය.</string>
+    <string name="invite_send_uncertain">ඉල්ලීමේ කාලය අවසන්ය. නැවත උත්සාහ කිරීමට පෙර ආරාධනා බලන්න.</string>
+    <string name="invite_connection_retry">සම්බන්ධතාව නොමැත. නැවත උත්සාහ කරන්න.</string>
+    <string name="invite_tournament_closed">මෙම තරගාවලිය දැන් පැවැත්වෙන්නේ නැත.</string>
+    <string name="invite_online_hint">ආරාධනාවක් යැවිය හැක.</string>
+    <string name="invite_offline_hint">නොබැඳි ය. පිළිතුරක් ලැබීමට කාලයක් ගත විය හැක.</string>
+    <string name="invite_unknown_hint">ලබාගත හැකි බව නොදනී. ආරාධනා කර බැලිය හැක.</string>
+</resources>

@@ -97,11 +97,17 @@ exports.sendInviteNotification = functions.firestore
         return null;
       }
 
+      const deadline = currentInvite.get('expireAt')?.toMillis?.();
+      if (!Number.isFinite(deadline) || deadline <= Date.now()) {
+        functions.logger.info('invitation_lifecycle', { stage: 'fcm_submitted', outcome: 'skipped', reason: 'invitation_expired', invitation_type: inviteData.tournamentId ? 'tournament' : 'friendly', ...(inviteData.tournamentId ? { tournament_id: inviteData.tournamentId } : {}) });
+        return null;
+      }
       const fromNickname      = fromDoc.get('nickname') ?? 'Someone';
       const fcmInstallationId = toDoc.get('fcmInstallationId');
       const fcmToken          = toDoc.get('fcmToken');
 
       if (!fcmInstallationId && !fcmToken) {
+        functions.logger.info("invitation_lifecycle", { stage: "fcm_submitted", outcome: "skipped", reason: "push_unavailable", invitation_type: inviteData.tournamentId ? "tournament" : "friendly", ...(inviteData.tournamentId ? { tournament_id: inviteData.tournamentId } : {}) });
         console.log(`[sendInviteNotification] No FCM target for user ${to}, skipping notification for invitation ${inviteId}`);
         return null;
       }
@@ -112,13 +118,15 @@ exports.sendInviteNotification = functions.firestore
           type:  'invite',
           inviteId,
           fromNickname,
+          expireAtMs: String(deadline),
+          ...(inviteData.tournamentId ? { tournamentId: inviteData.tournamentId } : {}),
           // Retained for clients released before invitations were localized
           // on-device. Current clients render these strings in the language
           // selected in the application.
           title: 'Game Invitation',
           body:  `${fromNickname} invited you to play!`
         },
-        android: { priority: 'high' }
+        android: { priority: 'high', ttl: Math.min(300000, Math.max(0, deadline - Date.now())) }
       };
 
       attemptedTargetField = fcmInstallationId ? 'fcmInstallationId' : 'fcmToken';
@@ -130,13 +138,21 @@ exports.sendInviteNotification = functions.firestore
         targetType: fcmInstallationId ? 'fid' : 'legacy-token'
       });
 
+      // Recheck remaining lifetime after reads; FCM acceptance is not delivery.
+      if (deadline <= Date.now()) return null;
+      message.android.ttl = Math.min(300000, deadline - Date.now());
       const result = await messaging.send(message);
+      functions.logger.info('invitation_lifecycle', { stage: 'fcm_submitted', outcome: 'success', reason: 'none',
+        invitation_type: inviteData.tournamentId ? 'tournament' : 'friendly', ...(inviteData.tournamentId ? { tournament_id: inviteData.tournamentId } : {}) });
       console.log(`[sendInviteNotification] Successfully sent notification for invitation ${inviteId}`, {
         messageId: result
       });
       
       return result;
     } catch (error) {
+      functions.logger.info('invitation_lifecycle', { stage: 'fcm_submitted', outcome: 'failure',
+        reason: ['messaging/registration-token-not-registered', 'messaging/installation-id-not-registered'].includes(error.code) ? 'push_unavailable' : 'temporary_failure',
+        invitation_type: inviteData.tournamentId ? 'tournament' : 'friendly', ...(inviteData.tournamentId ? { tournament_id: inviteData.tournamentId } : {}) });
       // Handle FCM-specific errors
       if (error.code === 'messaging/registration-token-not-registered' ||
           error.code === 'messaging/installation-id-not-registered' ||

@@ -1,0 +1,107 @@
+<en-GB>
+📩 Clear sending progress, countdowns and retry options for match invitations.
+🔔 Notifications open the correct invitation.
+✅ Fixed stale invitation banners after cancellation, expiry or acceptance.
+</en-GB>
+
+<pl-PL>
+📩 Czytelny postęp wysyłania, odliczanie i ponawianie zaproszeń do meczu.
+🔔 Powiadomienia otwierają właściwe zaproszenie.
+✅ Usunięto nieaktualne banery po anulowaniu, wygaśnięciu lub przyjęciu zaproszenia.
+</pl-PL>
+
+<de-DE>
+📩 Klarer Sendefortschritt, Countdown und Wiederholungsoptionen für Spieleinladungen.
+🔔 Benachrichtigungen öffnen die richtige Einladung.
+✅ Veraltete Banner nach Abbruch, Ablauf oder Annahme einer Einladung behoben.
+</de-DE>
+
+<fr-FR>
+📩 Progression d’envoi, compte à rebours et options de nouvel essai pour les invitations.
+🔔 Les notifications ouvrent la bonne invitation.
+✅ Correction des bannières obsolètes après annulation, expiration ou acceptation.
+</fr-FR>
+
+<es-ES>
+📩 Progreso de envío, cuenta atrás y opciones de reintento para las invitaciones a partidas.
+🔔 Las notificaciones abren la invitación correcta.
+✅ Corregidos los avisos obsoletos tras cancelar, caducar o aceptar una invitación.
+</es-ES>
+
+<ur>
+📩 میچ کی دعوت بھیجنے کی پیش رفت، باقی وقت اور دوبارہ کوشش کے اختیارات واضح کیے گئے ہیں۔
+🔔 اطلاع کھولنے پر متعلقہ دعوت دکھائی جاتی ہے۔
+✅ دعوت منسوخ، ختم یا قبول ہونے کے بعد پرانا بینر دکھنے کا مسئلہ درست کر دیا گیا ہے۔
+</ur>
+
+<bn-BD>
+📩 ম্যাচের আমন্ত্রণ পাঠানোর অগ্রগতি, বাকি সময় ও আবার চেষ্টা করার সুযোগ এখন আরও স্পষ্ট।
+🔔 বিজ্ঞপ্তিতে ট্যাপ করলে সঠিক আমন্ত্রণটি খুলবে।
+✅ আমন্ত্রণ বাতিল, মেয়াদ শেষ বা গ্রহণ করার পর পুরোনো ব্যানার দেখানোর সমস্যা ঠিক করা হয়েছে।
+</bn-BD>
+
+<ne-NP>
+📩 खेलको निमन्त्रणा पठाउँदाको प्रगति, बाँकी समय र फेरि प्रयास गर्ने विकल्प अब स्पष्ट छन्।
+🔔 सूचनाबाट सही निमन्त्रणा खुल्छ।
+✅ निमन्त्रणा रद्द, म्याद समाप्त वा स्वीकार भएपछि पुरानो ब्यानर देखिने समस्या समाधान गरियो।
+</ne-NP>
+
+<hi-IN>
+📩 मैच के निमंत्रण भेजने की प्रगति, बचा समय और फिर कोशिश करने के विकल्प अब साफ़ दिखते हैं।
+🔔 सूचनाएँ सही निमंत्रण खोलती हैं।
+✅ निमंत्रण रद्द, समाप्त या स्वीकार होने के बाद पुराना बैनर दिखने की समस्या ठीक की गई।
+</hi-IN>
+
+<am>
+📩 የጨዋታ ግብዣ ሲላክ ሂደቱ፣ የቀረው ጊዜ እና እንደገና የመሞከር አማራጮች በግልጽ ይታያሉ።
+🔔 ማሳወቂያዎች ትክክለኛውን ግብዣ ይከፍታሉ።
+✅ ግብዣ ከተሰረዘ፣ ጊዜው ካለፈ ወይም ተቀባይነት ካገኘ በኋላ የቆየ መልዕክት የሚታይበት ችግር ተስተካክሏል።
+</am>
+
+<ar>
+📩 عرض أوضح لتقدّم إرسال دعوات المباريات والوقت المتبقي وخيارات إعادة المحاولة.
+🔔 تفتح الإشعارات الدعوة الصحيحة.
+✅ إصلاح بقاء لافتات قديمة بعد إلغاء الدعوة أو انتهاء صلاحيتها أو قبولها.
+</ar>
+
+<my-MM>
+📩 ပွဲဖိတ်ကြားချက် ပို့နေသည့်အခြေအနေ၊ ကျန်ချိန်နှင့် ပြန်လည်ကြိုးစားရန် ရွေးချယ်စရာများကို ပိုရှင်းလင်းစွာ ပြသပေးသည်။
+🔔 အသိပေးချက်ကို နှိပ်လျှင် သက်ဆိုင်ရာ ဖိတ်ကြားချက်ကို ဖွင့်ပေးသည်။
+✅ ဖိတ်ကြားချက် ပယ်ဖျက်ပြီး၊ သက်တမ်းကုန်ပြီး သို့မဟုတ် လက်ခံပြီးနောက် စာတန်းဟောင်း ကျန်နေသည့် ပြဿနာကို ဖြေရှင်းထားသည်။
+</my-MM>
+
+<km-KH>
+📩 បង្ហាញវឌ្ឍនភាពនៃការផ្ញើការអញ្ជើញប្រកួត ពេលវេលានៅសល់ និងជម្រើសសាកល្បងម្ដងទៀតឱ្យកាន់តែច្បាស់។
+🔔 ការជូនដំណឹងបើកការអញ្ជើញត្រឹមត្រូវ។
+✅ បានកែបញ្ហាផ្ទាំងសារចាស់នៅតែបង្ហាញ បន្ទាប់ពីការអញ្ជើញត្រូវបានលុបចោល ផុតកំណត់ ឬទទួលយក។
+</km-KH>
+
+<lo-LA>
+📩 ສະແດງຄວາມຄືບໜ້າການສົ່ງຄຳເຊີນແຂ່ງຂັນ ເວລາທີ່ເຫຼືອ ແລະຕົວເລືອກລອງໃໝ່ໃຫ້ຊັດເຈນຂຶ້ນ.
+🔔 ການແຈ້ງເຕືອນເປີດຄຳເຊີນທີ່ຖືກຕ້ອງ.
+✅ ແກ້ໄຂປ້າຍຂໍ້ຄວາມເກົ່າທີ່ຍັງສະແດງຫຼັງຈາກຄຳເຊີນຖືກຍົກເລີກ ໝົດອາຍຸ ຫຼືຖືກຍອມຮັບ.
+</lo-LA>
+
+<mn-MN>
+📩 Тоглолтын урилга илгээх явц, үлдсэн хугацаа болон дахин оролдох сонголтууд илүү тодорхой боллоо.
+🔔 Мэдэгдэл зөв урилгыг нээнэ.
+✅ Урилгыг цуцлах, хугацаа нь дуусах эсвэл хүлээн авсны дараа хуучин баннер үлдэх алдааг заслаа.
+</mn-MN>
+
+<fa-IR>
+📩 نمایش روشن‌تر روند ارسال دعوت مسابقه، زمان باقی‌مانده و گزینه‌های تلاش دوباره.
+🔔 اعلان‌ها دعوت درست را باز می‌کنند.
+✅ مشکل نمایش بنر قدیمی پس از لغو، پایان مهلت یا پذیرش دعوت برطرف شد.
+</fa-IR>
+
+<si-LK>
+📩 තරග ආරාධනා යැවීමේ ප්‍රගතිය, ඉතිරි කාලය සහ නැවත උත්සාහ කිරීමේ විකල්ප වඩාත් පැහැදිලිව පෙන්වයි.
+🔔 දැනුම්දීම් මඟින් නිවැරදි ආරාධනාව විවෘත වේ.
+✅ ආරාධනාව අවලංගු කළ පසු, කල් ඉකුත් වූ පසු හෝ පිළිගත් පසු පැරණි බැනරය පෙනීම නිවැරදි කර ඇත.
+</si-LK>
+
+<sw>
+📩 Maendeleo ya kutuma mwaliko wa mechi, muda uliobaki na chaguo la kujaribu tena yanaonekana wazi zaidi.
+🔔 Arifa zinafungua mwaliko sahihi.
+✅ Tumerekebisha mabango ya zamani yaliyobaki baada ya mwaliko kughairiwa, kuisha muda au kukubaliwa.
+</sw>
