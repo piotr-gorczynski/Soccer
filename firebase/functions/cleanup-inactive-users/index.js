@@ -1,6 +1,6 @@
 const functions = require("firebase-functions");
 const admin = require("firebase-admin");
-const { cleanupIncompleteAnonymous, readCleanupActivity } = require('./incomplete-anonymous');
+const { cleanupIncompleteAnonymous, readCleanupActivity, markInactiveOffline } = require('./incomplete-anonymous');
 
 admin.initializeApp();
 
@@ -18,6 +18,8 @@ exports.cleanupInactiveUsers = functions
 
     const now = Date.now();
     let deletedCount = 0;
+    const presenceResults = { marked_offline: 0, already_offline: 0, state_changed_or_missing: 0 };
+    const recordPresence = result => { presenceResults[result.reason]++; };
     const deletedUsers = [];
 
     console.log(`🧹 Starting cleanup of inactive users and incomplete anonymous accounts...`);
@@ -126,15 +128,15 @@ exports.cleanupInactiveUsers = functions
                       console.log(`🧹 Deleted anonymous user with fcmErrorType="NotRegistered": ${user.email || user.uid} (UID: ${user.uid}, nickname: ${nickname || 'N/A'}, inactive for ${daysSinceLastActivity} days)`);
                     } else {
                       // If deletion not possible, force logoff instead
-                      if (!(await readActivity()).inactive) continue;
-                      await forceUserLogoff(rtdb, user.uid, user.email, nickname);
-                      console.log(`🔓 Forced logoff for anonymous user with fcmErrorType="NotRegistered" (active involvement detected): ${user.email || user.uid} (UID: ${user.uid}, nickname: ${nickname || 'N/A'}, method: ${method})`);
+                      const latest = await readActivity();
+                      if (!latest.inactive) continue;
+                      recordPresence(await forceUserLogoff(rtdb, user.uid, latest.status));
                     }
                   } else {
                     // For non-anonymous users, force logoff by setting state to "offline" in RTDB
-                    if (!(await readActivity()).inactive) continue;
-                    await forceUserLogoff(rtdb, user.uid, user.email, nickname);
-                    console.log(`🔓 Forced logoff for user with fcmErrorType="NotRegistered": ${user.email || user.uid} (UID: ${user.uid}, nickname: ${nickname || 'N/A'}, method: ${method})`);
+                    const latest = await readActivity();
+                    if (!latest.inactive) continue;
+                    recordPresence(await forceUserLogoff(rtdb, user.uid, latest.status));
                   }
                 } else {
                   console.log(`⏭️ Skipping user with accepted terms (no fcmErrorType="NotRegistered"): ${user.email || user.uid} (UID: ${user.uid}, nickname: ${nickname || 'N/A'}, inactive for ${daysSinceLastActivity} days)`);
@@ -175,6 +177,7 @@ exports.cleanupInactiveUsers = functions
 
     // Log summary
     console.log(`✅ Cleanup complete. Deleted ${deletedCount} inactive users.`);
+    console.log('[cleanupInactiveUsers] Presence summary', presenceResults);
     
     if (deletedUsers.length > 0) {
       console.log(`📋 Deleted users summary:`);
@@ -187,22 +190,12 @@ exports.cleanupInactiveUsers = functions
   });
 
 /**
- * Force a user to logoff by setting their state to "offline" and last_heartbeat to 0 in realtime database
+ * Mark an inactive presence offline only when a guarded transaction changes it.
  */
-async function forceUserLogoff(rtdb, uid, email, nickname) {
-  const displayName = email || uid;
-  console.log(`   🔓 Forcing logoff for user ${displayName} (UID: ${uid}, nickname: ${nickname || 'N/A'})...`);
-  
-  try {
-    await rtdb.ref('status').child(uid).update({
-      state: "offline",
-      last_heartbeat: 0
-    });
-    console.log(`   ✅ Successfully set state to "offline" and last_heartbeat to 0 for ${displayName} (nickname: ${nickname || 'N/A'})`);
-  } catch (err) {
-    console.error(`   ❌ Failed to force logoff for ${displayName} (UID: ${uid}, nickname: ${nickname || 'N/A'}): ${err.message}`, err);
-    throw err;
-  }
+async function forceUserLogoff(rtdb, uid, observed) {
+  const result = await markInactiveOffline({ rtdb, uid, observed });
+  console.log('[cleanupInactiveUsers] Presence outcome', { uid, ...result });
+  return result;
 }
 
 /**

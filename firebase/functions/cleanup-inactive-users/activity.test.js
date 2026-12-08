@@ -86,11 +86,11 @@ test('strictly more than 30 days is required; offline marking does not extend ac
 test('old named anonymous accounts retain NotRegistered and relationship requirements', async () => {
   const oldGuest = fixture(); await oldGuest.run(); assert.equal(oldGuest.deleted, 1);
   const linked = fixture({ linked: true }); await linked.run();
-  assert.equal(linked.deleted, 0); assert.equal(linked.writes, 1);
+  assert.equal(linked.deleted, 0); assert.equal(linked.writes, 0);
   const validPush = fixture({ profile: { fcmErrorType: null } }); await validPush.run();
   assert.equal(validPush.deleted, 0); assert.equal(validPush.writes, 0);
   const registered = fixture({ registered: true }); await registered.run();
-  assert.equal(registered.deleted, 0); assert.equal(registered.writes, 1);
+  assert.equal(registered.deleted, 0); assert.equal(registered.writes, 0);
 });
 
 test('return during relationship scans prevents both deletion and forced offline', async () => {

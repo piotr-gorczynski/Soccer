@@ -23,6 +23,15 @@ skip legacy deletion and forced-offline actions. Activity is re-read after the
 relationship scan before either action, so a return during the scan can stop it.
 The legacy Terms/NotRegistered/provider rules and relationship protections remain.
 
+Presence updates skip an already `offline` account, even if its heartbeat is
+nonzero, without writing or starting a transaction. Missing/online/deleted records
+are also preserved. Other eligible presence updates use an RTDB transaction that
+rechecks state and activity to avoid overwriting a concurrent return. It preserves
+the maximum heartbeat/activity timestamp before zeroing heartbeat. Per-account
+outcomes and the final presence summary distinguish `marked_offline`,
+`already_offline` and `state_changed_or_missing`; skipped accounts are not logged
+as successfully forced offline. No FCM target or error is changed by this step.
+
 Existing invitation, match, tournament participation and friendship checks remain;
 payments, support tickets and outgoing friendships also block this new deletion
 path. Auth/profile/activity are re-read after those checks before using the existing
