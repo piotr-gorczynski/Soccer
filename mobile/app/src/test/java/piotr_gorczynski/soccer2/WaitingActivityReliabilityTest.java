@@ -123,12 +123,15 @@ public class WaitingActivityReliabilityTest {
         assertTrue(activity.isFinishing());
     }
     @Test public void listenerFailureHasRetryAndDoesNotCancelServerInvite() {
+        try (var diagnostics = mockStatic(InvitationDiagnostics.class)) {
         WaitingActivity activity = start();
         inviteEvents.get().onEvent(null, new FirebaseFirestoreException("test", FirebaseFirestoreException.Code.UNAVAILABLE));
         assertEquals(View.VISIBLE, activity.findViewById(R.id.retryInviteBtn).getVisibility());
         verify(inviteRegistration).remove(); verify(cancelCall, never()).call(any());
         activity.findViewById(R.id.retryInviteBtn).performClick(); shadowOf(Looper.getMainLooper()).idle();
         assertEquals(View.GONE, activity.findViewById(R.id.retryInviteBtn).getVisibility());
+        diagnostics.verify(() -> InvitationDiagnostics.record(activity, "cup", "failed", "failure", "network", "none"));
+        }
     }
     @Test public void acceptanceLaunchesTheGameOnlyOnce() {
         WaitingActivity activity = start();

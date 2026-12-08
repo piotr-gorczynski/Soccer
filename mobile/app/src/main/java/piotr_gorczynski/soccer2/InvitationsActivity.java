@@ -56,10 +56,9 @@ public class InvitationsActivity extends BaseActivity {
     private ListenerRegistration invitesSub;   // keep handle so we can remove it later
     private ListenerRegistration pastInvitesSub;
     private final android.os.Handler invitationUiTimer = new android.os.Handler(android.os.Looper.getMainLooper());
-    private final InvitationClock focusedClock = new InvitationClock();
-    private String focusedInviteId, focusedTournamentId;
-    private int focusGeneration;
-    private boolean focusedValid, gameLaunching;
+    private InvitationBannerController invitationBanner;
+    private String focusedInviteId;
+    private boolean focusedValid, gameLaunching, bannerResumed;
     private final Set<String> acceptingInvitations = new HashSet<>();
     private View inviteSendingOverlay;
 
@@ -74,6 +73,9 @@ public class InvitationsActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (isFinishing()) return; // BaseActivity may have redirected to the existing age/access gate.
+        bannerResumed = true;
+        gameLaunching = false;
         focusInvitationFromNotification();
 
         SharedPreferences prefs = getSharedPreferences(LanguageManager.PREFS_FILE, MODE_PRIVATE);
@@ -168,7 +170,12 @@ public class InvitationsActivity extends BaseActivity {
         listenForInvites();
         listenForPastInvites();
         loadFriends();
-
+        findViewById(R.id.focusedInvitationStatus).setVisibility(View.GONE);
+        invitationBanner = new InvitationBannerController(bannerSource(), this::renderInvitationBanner,
+                this::consumeNotificationFocus,
+                savedInstanceState == null ? null : savedInstanceState.getStringArrayList("consumedInvitationFocus"),
+                savedInstanceState == null ? null : savedInstanceState.getStringArrayList("expiredInvitationFocus"));
+        findViewById(R.id.focusedInvitationStatus).setOnClickListener(v -> invitationBanner.retry());
     }
 
     private void disableChangeAnimations(@NonNull RecyclerView recyclerView) {
@@ -251,6 +258,7 @@ public class InvitationsActivity extends BaseActivity {
                                 String nickname = prefs.getString("nickname", "Player");
 
                                 // Start game with matchPath, GameType 3, and local player nickname
+                                if (invitationBanner != null) invitationBanner.accepted(invitationId);
                                 gameLaunching = true;
                                 InvitationDiagnostics.record(this, invitationTournaments.get(invitationId), "accepted", "success", "none", "list");
                                 startActivity(new Intent(this, GameActivity.class)
@@ -320,12 +328,7 @@ public class InvitationsActivity extends BaseActivity {
 
                     List<DocumentSnapshot> pendingInvites = new ArrayList<>();
 
-                    long nowMillis = System.currentTimeMillis();      // 🕔 current client time
                     for (DocumentSnapshot doc : Objects.requireNonNull(querySnapshot)) {
-                        /* hide already-expired docs that still satisfy the
-                        original query because the listener was opened
-                        before they lapsed */
-                        Timestamp exp = doc.getTimestamp("expireAt");
                         // Expiration is authoritative on the server. A device clock
                         // must not hide a valid invitation. Acceptance validates TTL.
                         pendingInvites.add(doc);
@@ -532,6 +535,7 @@ public class InvitationsActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        if (invitationBanner != null) invitationBanner.stop();
         super.onDestroy();
         if (pendingAdapter != null && pendingInvitesObserver != null) {
             pendingAdapter.unregisterAdapterDataObserver(pendingInvitesObserver);
@@ -604,46 +608,83 @@ public class InvitationsActivity extends BaseActivity {
         return true;
     }
 
-    private void focusInvitationFromNotification() {
-        if (pendingAdapter == null || db == null) return;
-        String id = getIntent().getStringExtra("inviteId");
-        if (id == null || !id.matches("[A-Za-z0-9_-]{1,128}")) return;
-        focusedInviteId = id; focusedValid = false;
-        final int request = ++focusGeneration;
-        TextView banner = findViewById(R.id.focusedInvitationStatus);
-        banner.setVisibility(View.VISIBLE); banner.setText(R.string.menu_loading_message);
-        invitationUiTimer.postDelayed(() -> {
-            if (request == focusGeneration && !focusedValid && !isFinishing()) banner.setText(R.string.invite_connection_retry);
-        }, 30000);
-        FirebaseFunctions.getInstance("us-central1").getHttpsCallable("getInvitationStatus")
-            .call(Map.of("invitationId", id)).addOnCompleteListener(this, task -> {
-                if (request != focusGeneration || isFinishing() || isDestroyed()) return;
-                if (!task.isSuccessful() || !(task.getResult().getData() instanceof Map<?, ?> data)) {
-                    banner.setText(task.isSuccessful() ? R.string.invite_no_longer_available : InvitationErrors.message(InvitationErrors.reason(task.getException())));
-                    return;
-                }
-                focusedTournamentId = (String) data.get("tournamentId");
-                if (!"pending".equals(data.get("status")) || Boolean.TRUE.equals(data.get("isSender"))
-                        || !(data.get("expireAtMs") instanceof Number expiry) || !(data.get("serverNowMs") instanceof Number now)
-                        || expiry.longValue() <= now.longValue()) {
-                    banner.setText("cancelled".equals(data.get("status")) ? R.string.invite_was_cancelled : R.string.invite_expired);
-                    return;
-                }
-                focusedClock.synchronize(expiry.longValue(), now.longValue(), android.os.SystemClock.elapsedRealtime());
-                focusedValid = true; pendingAdapter.focus(id); scrollToFocusedInvitation();
-                InvitationDiagnostics.record(this, focusedTournamentId, "opened", "shown", "none", "notification");
-                updateFocusedCountdown(request);
-            });
+    protected InvitationBannerController.Source bannerSource() {
+        return new InvitationBannerController.Source() {
+            @Override public void fetch(String id, java.util.function.Consumer<InvitationBannerController.Reply> success,
+                                        java.util.function.Consumer<String> failure) {
+                String session = auth.getUid();
+                FirebaseFunctions.getInstance("us-central1").getHttpsCallable("getInvitationStatus")
+                    .call(Map.of("invitationId", id)).addOnCompleteListener(task -> {
+                        if (!Objects.equals(session, auth.getUid())) { failure.accept("authentication_required"); return; }
+                        if (!task.isSuccessful()) { failure.accept(InvitationErrors.reason(task.getException())); return; }
+                        if (task.getResult() == null || !(task.getResult().getData() instanceof Map<?, ?> data)
+                                || !(data.get("status") instanceof String status) || !(data.get("isSender") instanceof Boolean sender)) {
+                            failure.accept("invalid_invitation"); return;
+                        }
+                        success.accept(new InvitationBannerController.Reply(status, sender,
+                                data.get("expireAtMs") instanceof Number n ? n.longValue() : 0,
+                                data.get("serverNowMs") instanceof Number n ? n.longValue() : 0,
+                                data.get("tournamentId") instanceof String t ? t : null));
+                    });
+            }
+            @Override public InvitationBannerController.Stop watch(String id, java.util.function.Consumer<String> status,
+                                                                   java.util.function.Consumer<String> failure) {
+                String session = auth.getUid();
+                ListenerRegistration subscription = db.collection("invitations").document(id).addSnapshotListener((doc, error) -> {
+                    if (!Objects.equals(session, auth.getUid())) { failure.accept("authentication_required"); return; }
+                    if (error != null) {
+                        failure.accept(error.getCode() == FirebaseFirestoreException.Code.PERMISSION_DENIED
+                                ? "not_invitation_party" : "network"); return;
+                    }
+                    if (doc == null || doc.getMetadata().isFromCache() || doc.getMetadata().hasPendingWrites()) return;
+                    status.accept(doc.exists() ? doc.getString("status") : "missing");
+                });
+                return subscription::remove;
+            }
+        };
     }
-    private void updateFocusedCountdown(int request) {
-        if (request != focusGeneration || !focusedValid || isFinishing()) return;
-        long remaining = focusedClock.remaining(android.os.SystemClock.elapsedRealtime());
+    private void consumeNotificationFocus(String id) {
+        if (id == null || !id.equals(getIntent().getStringExtra("inviteId"))) return;
+        getIntent().removeExtra("inviteId");
+        getIntent().removeExtra("fromNickname");
+        getIntent().removeExtra("invitationSource");
+        if (getIntent().getData() != null && "soccer-invitation".equals(getIntent().getData().getScheme())) getIntent().setData(null);
+    }
+    private void focusInvitationFromNotification() {
+        if (invitationBanner == null || !bannerResumed) return;
+        invitationBanner.open(getIntent().getStringExtra("inviteId"));
+    }
+    private void renderInvitationBanner(InvitationBannerController.State state) {
+        if (isFinishing() || isDestroyed()) return;
+        boolean newFocus = !focusedValid || !Objects.equals(focusedInviteId, state.id());
+        focusedValid = state.mode() == InvitationBannerController.Mode.PENDING;
+        focusedInviteId = focusedValid ? state.id() : null;
         TextView banner = findViewById(R.id.focusedInvitationStatus);
-        if (remaining == 0) { focusedValid = false; banner.setText(R.string.invite_expired); return; }
-        String nickname = getIntent().getStringExtra("fromNickname");
-        banner.setText(getString(R.string.invite_from_format, nickname == null ? getString(R.string.player_label) : nickname)
-                + " • " + InvitationClock.format(remaining));
-        invitationUiTimer.postDelayed(() -> updateFocusedCountdown(request), 1000);
+        banner.setVisibility(state.mode() == InvitationBannerController.Mode.HIDDEN ? View.GONE : View.VISIBLE);
+        switch (state.mode()) {
+            case LOADING -> banner.setText(R.string.menu_loading_message);
+            case EXPIRED -> banner.setText(R.string.invite_expired);
+            case UNAVAILABLE -> banner.setText(R.string.invite_no_longer_available);
+            case ERROR -> banner.setText(InvitationErrors.message(state.reason()));
+            case PENDING -> {
+                String nickname = getIntent().getStringExtra("fromNickname");
+                banner.setText(getString(R.string.invite_from_format, nickname == null ? getString(R.string.player_label) : nickname)
+                        + " • " + InvitationClock.format(state.remaining()));
+                if (newFocus) {
+                    pendingAdapter.focus(state.id()); scrollToFocusedInvitation();
+                    InvitationDiagnostics.record(this, state.tournamentId(), "opened", "shown", "none", "notification");
+                }
+            }
+            case HIDDEN -> { }
+        }
+        if (!focusedValid) pendingAdapter.focus(null);
+    }
+    @Override protected void onSaveInstanceState(@NonNull Bundle out) {
+        if (invitationBanner != null) {
+            out.putStringArrayList("consumedInvitationFocus", invitationBanner.consumedIds());
+            out.putStringArrayList("expiredInvitationFocus", invitationBanner.expiredIds());
+        }
+        super.onSaveInstanceState(out);
     }
     private void scrollToFocusedInvitation() {
         if (!focusedValid || focusedInviteId == null || pendingAdapter == null || concatAdapter == null) return;
@@ -657,7 +698,9 @@ public class InvitationsActivity extends BaseActivity {
         invitationsRecyclerView.scrollToPosition(offset + position);
     }
     @Override protected void onPause() {
-        focusGeneration++; focusedValid = false;
+        bannerResumed = false;
+        if (invitationBanner != null) invitationBanner.stop();
+        focusedValid = false;
         invitationUiTimer.removeCallbacksAndMessages(null);
         acceptingInvitations.clear();
         super.onPause();
