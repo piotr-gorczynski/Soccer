@@ -1,0 +1,11 @@
+<en-GB>
+📩 Clear sending progress, countdowns and retry options for match invitations.
+🔔 Notifications open the correct invitation.
+✅ Fixed stale invitation banners after cancellation, expiry or acceptance.
+</en-GB>
+
+<bn-BD>
+📩 ম্যাচের আমন্ত্রণ পাঠানোর অগ্রগতি, বাকি সময় ও আবার চেষ্টা করার সুযোগ এখন আরও স্পষ্ট।
+🔔 বিজ্ঞপ্তিতে ট্যাপ করলে সঠিক আমন্ত্রণটি খুলবে।
+✅ আমন্ত্রণ বাতিল, মেয়াদ শেষ বা গ্রহণ করার পর পুরোনো ব্যানার দেখানোর সমস্যা ঠিক করা হয়েছে।
+</bn-BD>
