@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">ការប្រកួតនេះកំពុងដំណើរការហើយ។</string>
+    <string name="invite_match_completed">ការប្រកួតនេះបានបញ្ចប់ហើយ។</string>
+    <string name="invite_send_uncertain">អស់ពេលសំណើ។ ពិនិត្យការអញ្ជើញមុនពេលសាកល្បងម្ដងទៀត។</string>
+    <string name="invite_connection_retry">គ្មានការតភ្ជាប់។ សូមសាកល្បងម្ដងទៀត។</string>
+    <string name="invite_tournament_closed">ការប្រកួតនេះមិនកំពុងដំណើរការទេ។</string>
+    <string name="invite_online_hint">អ្នកអាចផ្ញើការអញ្ជើញបាន។</string>
+    <string name="invite_offline_hint">នៅក្រៅបណ្ដាញ។ ការឆ្លើយតបអាចចំណាយពេល។</string>
+    <string name="invite_unknown_hint">មិនដឹងថាអាចលេងបានឬអត់។ អ្នកអាចសាកល្បងអញ្ជើញ។</string>
+</resources>

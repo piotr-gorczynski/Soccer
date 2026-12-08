@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">Ciyaartani mar hore ayay socotaa.</string>
+    <string name="invite_match_completed">Ciyaartani mar hore ayay dhammaatay.</string>
+    <string name="invite_send_uncertain">Waqtigii codsigu wuu dhammaaday. Hubi martiqaadyada ka hor intaadan isku dayin mar kale.</string>
+    <string name="invite_connection_retry">Xiriir ma jiro. Mar kale isku day.</string>
+    <string name="invite_tournament_closed">Tartankani hadda ma socdo.</string>
+    <string name="invite_online_hint">Waxaad diri kartaa martiqaad.</string>
+    <string name="invite_offline_hint">Khadka kuma jiro. Jawaabtu waqti ayay qaadan kartaa.</string>
+    <string name="invite_unknown_hint">Lama oga inuu diyaar yahay. Waxaad isku dayi kartaa martiqaad.</string>
+</resources>

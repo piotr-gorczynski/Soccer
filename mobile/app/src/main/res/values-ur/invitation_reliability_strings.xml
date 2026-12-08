@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">یہ میچ پہلے ہی جاری ہے۔</string>
+    <string name="invite_match_completed">یہ میچ ختم ہو چکا ہے۔</string>
+    <string name="invite_send_uncertain">درخواست کا وقت ختم ہو گیا۔ دوبارہ کوشش سے پہلے دعوتیں دیکھیں۔</string>
+    <string name="invite_connection_retry">کنکشن دستیاب نہیں۔ دوبارہ کوشش کریں۔</string>
+    <string name="invite_tournament_closed">یہ ٹورنامنٹ ابھی جاری نہیں ہے۔</string>
+    <string name="invite_online_hint">آپ دعوت بھیج سکتے ہیں۔</string>
+    <string name="invite_offline_hint">آف لائن۔ جواب آنے میں کچھ وقت لگ سکتا ہے۔</string>
+    <string name="invite_unknown_hint">دستیابی معلوم نہیں۔ آپ دعوت بھیج کر دیکھ سکتے ہیں۔</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">Efa mandeha ity lalao ity.</string>
+    <string name="invite_match_completed">Efa vita ity lalao ity.</string>
+    <string name="invite_send_uncertain">Tapitra ny fotoana fangatahana. Jereo ny fanasana alohan’ny hanandramana indray.</string>
+    <string name="invite_connection_retry">Tsy misy fifandraisana. Andramo indray.</string>
+    <string name="invite_tournament_closed">Tsy mandeha izao ity fifaninanana ity.</string>
+    <string name="invite_online_hint">Afaka mandefa fanasana ianao.</string>
+    <string name="invite_offline_hint">Tsy an-tserasera. Mety haharitra ny valiny.</string>
+    <string name="invite_unknown_hint">Tsy fantatra raha afaka izy. Afaka manandrana manasa ianao.</string>
+</resources>

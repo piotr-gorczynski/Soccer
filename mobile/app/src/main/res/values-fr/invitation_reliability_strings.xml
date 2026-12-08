@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">Ce match est déjà en cours.</string>
+    <string name="invite_match_completed">Ce match est déjà terminé.</string>
+    <string name="invite_send_uncertain">Délai dépassé. Vérifiez les invitations avant de réessayer.</string>
+    <string name="invite_connection_retry">Connexion indisponible. Réessayez.</string>
+    <string name="invite_tournament_closed">Ce tournoi ne se déroule pas actuellement.</string>
+    <string name="invite_online_hint">Vous pouvez inviter ce joueur.</string>
+    <string name="invite_offline_hint">Hors ligne. La réponse peut prendre du temps.</string>
+    <string name="invite_unknown_hint">Disponibilité inconnue. Vous pouvez essayer une invitation.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">Este partido ya está en curso.</string>
+    <string name="invite_match_completed">Este partido ya ha terminado.</string>
+    <string name="invite_send_uncertain">Tiempo agotado. Revisa las invitaciones antes de reintentar.</string>
+    <string name="invite_connection_retry">Sin conexión. Vuelve a intentarlo.</string>
+    <string name="invite_tournament_closed">Este torneo no está en curso.</string>
+    <string name="invite_online_hint">Puedes enviar una invitación.</string>
+    <string name="invite_offline_hint">Sin conexión. La respuesta puede tardar.</string>
+    <string name="invite_unknown_hint">Disponibilidad desconocida. Puedes intentar invitar.</string>
+</resources>

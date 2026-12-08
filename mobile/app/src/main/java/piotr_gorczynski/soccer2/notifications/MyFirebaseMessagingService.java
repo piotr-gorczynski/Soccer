@@ -283,19 +283,10 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             return; // Cannot proceed without notification channel on Oreo+
         }
 
-        // 3. Build an Intent to open InvitationsActivity
-        Intent inviteIntent = new Intent(context, InvitationsActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        inviteIntent.putExtra("fromNickname", fromNickname);
-        inviteIntent.putExtra("inviteId", inviteId);
-
-        // 4. Create a direct PendingIntent (no TaskStackBuilder here)
         PendingIntent pendingIntent = PendingIntent.getActivity(
-                context,
-                0,
-                piotr_gorczynski.soccer2.TermsEntryActivity.wrap(context, inviteIntent),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-        );
+                context, 0,
+                piotr_gorczynski.soccer2.InvitationNotificationRoute.create(context, inviteId, fromNickname),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         // 5. Build and show the notification
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)

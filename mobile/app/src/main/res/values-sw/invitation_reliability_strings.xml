@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">Mechi hii tayari inaendelea.</string>
+    <string name="invite_match_completed">Mechi hii tayari imekamilika.</string>
+    <string name="invite_send_uncertain">Muda wa ombi umeisha. Angalia mialiko kabla ya kujaribu tena.</string>
+    <string name="invite_connection_retry">Hakuna muunganisho. Jaribu tena.</string>
+    <string name="invite_tournament_closed">Mashindano haya hayaendelei sasa.</string>
+    <string name="invite_online_hint">Unaweza kutuma mwaliko.</string>
+    <string name="invite_offline_hint">Hayuko mtandaoni. Jibu linaweza kuchukua muda.</string>
+    <string name="invite_unknown_hint">Upatikanaji haujulikani. Unaweza kujaribu kumwalika.</string>
+</resources>

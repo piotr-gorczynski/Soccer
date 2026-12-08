@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">ເກມນີ້ກຳລັງດຳເນີນຢູ່ແລ້ວ.</string>
+    <string name="invite_match_completed">ເກມນີ້ຈົບແລ້ວ.</string>
+    <string name="invite_send_uncertain">ໝົດເວລາຮ້ອງຂໍ. ກວດເບິ່ງຄຳເຊີນກ່ອນລອງອີກຄັ້ງ.</string>
+    <string name="invite_connection_retry">ບໍ່ມີການເຊື່ອມຕໍ່. ກະລຸນາລອງໃໝ່.</string>
+    <string name="invite_tournament_closed">ການແຂ່ງຂັນນີ້ບໍ່ໄດ້ກຳລັງດຳເນີນ.</string>
+    <string name="invite_online_hint">ສາມາດສົ່ງຄຳເຊີນໄດ້.</string>
+    <string name="invite_offline_hint">ອອບລາຍ. ອາດຕ້ອງລໍຖ້າຄຳຕອບ.</string>
+    <string name="invite_unknown_hint">ບໍ່ຮູ້ວ່າພ້ອມຫຼືບໍ່. ສາມາດລອງເຊີນໄດ້.</string>
+</resources>

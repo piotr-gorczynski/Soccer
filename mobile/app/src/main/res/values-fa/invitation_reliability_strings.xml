@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">این مسابقه در حال انجام است.</string>
+    <string name="invite_match_completed">این مسابقه تمام شده است.</string>
+    <string name="invite_send_uncertain">مهلت درخواست تمام شد. پیش از تلاش دوباره دعوت‌ها را بررسی کنید.</string>
+    <string name="invite_connection_retry">اتصال در دسترس نیست. دوباره تلاش کنید.</string>
+    <string name="invite_tournament_closed">این تورنمنت در حال برگزاری نیست.</string>
+    <string name="invite_online_hint">می‌توانید دعوت بفرستید.</string>
+    <string name="invite_offline_hint">آفلاین است. پاسخ ممکن است کمی طول بکشد.</string>
+    <string name="invite_unknown_hint">وضعیت حضور مشخص نیست. می‌توانید دعوت بفرستید.</string>
+</resources>

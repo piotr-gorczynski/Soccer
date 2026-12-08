@@ -38,7 +38,7 @@ public class MatchAdapter
     private final Context context;
 
     public static class VH extends RecyclerView.ViewHolder {
-         final TextView opponent, presence, status;
+         final TextView opponent, presence, status, availability;
          final Button inviteBtn;
          final TextView inviteStats;
 
@@ -51,6 +51,7 @@ public class MatchAdapter
             opponent = v.findViewById(R.id.opponent);
             presence = v.findViewById(R.id.presence);
             status   = v.findViewById(R.id.status);
+            availability = v.findViewById(R.id.inviteAvailability);
             inviteBtn = v.findViewById(R.id.inviteBtn);
             inviteStats = v.findViewById(R.id.inviteStats);
          }
@@ -79,6 +80,7 @@ public class MatchAdapter
     private final String tournamentId;
     private String tournamentName;
     private boolean showOutcome = false;
+    private final Map<String, Boolean> unavailable = new HashMap<>();
 
     /** return position of the doc that already has this ID, or -1 if none */
     private int indexForId(@NonNull String docId) {
@@ -131,71 +133,12 @@ public class MatchAdapter
 
         // ✅ Set listener once
         h.inviteBtn.setOnClickListener(v -> {
-            DocumentSnapshot mNow = h.snap;   // cached doc
-            String oppUidNow      = h.oppUid; // cached opponent UID
-            // … but if they’re still null (very first tap), look them up
-            if (mNow == null || oppUidNow == null) {
-                int pos = h.getBindingAdapterPosition();
-                if (pos == RecyclerView.NO_POSITION) return;
-
-                mNow       = matches.get(pos);
-                String p0  = mNow.getString("player0");
-                String p1  = mNow.getString("player1");
-                oppUidNow  = myUid.equals(p0) ? p1 : p0;
-                if (oppUidNow == null) return;
-            }
-
-            Log.d("TAG_Soccer", getClass().getSimpleName() + ".onCreateViewHolder"
-                    + ": On click started");
-
-            String matchPath = mNow.getReference().getPath();
-
-            Map<String,Object> data = new HashMap<>();
-            data.put("toUid",        oppUidNow);
-            data.put("tournamentId", tournamentId);
-            data.put("matchPath",    matchPath);
-
-            String finalOppUid = oppUidNow;
-
-            FirebaseFunctions.getInstance("us-central1")
-                    .getHttpsCallable("createInvite")
-                    .call(data)
-                    .addOnSuccessListener(res -> {
-                        @SuppressWarnings("unchecked")
-                        String inviteId =
-                                (String) ((Map<String,Object>) Objects.requireNonNull(res.getData())).get("inviteId");
-
-                        Toast.makeText(context, R.string.invitation_sent, Toast.LENGTH_SHORT).show();
-
-                        invalidateInviteStatsFor(finalOppUid);
-
-                        Intent i = new Intent(context, WaitingActivity.class)
-                                .putExtra("inviteId", inviteId);
-                        context.startActivity(i);
-                    })
-                    .addOnFailureListener(e -> {
-                        String msg = context.getString(R.string.failed_to_send_invite);
-                        if (e instanceof FirebaseFunctionsException ffe) {
-                            String reason = String.valueOf(ffe.getMessage());
-                            Log.d("TAG_Soccer", getClass().getSimpleName() + ".createInvite: code=" + ffe.getCode() + ", reason=" + reason);
-
-                            /* Check for tournament_not_running error across all error codes */
-                            if (reason.startsWith("tournament_not_running:")) {
-                                // Use the locally known tournament name if available, otherwise fall back to server response
-                                String displayName = (tournamentName != null && !tournamentName.isEmpty()) 
-                                        ? tournamentName 
-                                        : reason.substring("tournament_not_running:".length());
-                                Log.d("TAG_Soccer", getClass().getSimpleName() + ".createInvite: displayName=" + displayName + " (from local=" + (tournamentName != null) + ")");
-                                msg = SafeStringFormatter.safeGetString(context, R.string.tournament_not_running, displayName);
-                                Log.d("TAG_Soccer", getClass().getSimpleName() + ".createInvite: msg=" + msg);
-                            } else if (ffe.getCode() == FirebaseFunctionsException.Code.FAILED_PRECONDITION) {
-                                msg = context.getString(R.string.invite_already_sent);
-                            }
-                        }
-                        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
-                        Log.e("TAG_Soccer", getClass().getSimpleName() + ".onCreateViewHolder"
-                                + ": createInvite failed", e);
-                    });
+            int position = h.getBindingAdapterPosition();
+            DocumentSnapshot match = h.snap;
+            if (match == null && position != RecyclerView.NO_POSITION) match = matches.get(position);
+            if (match == null || !(context instanceof androidx.appcompat.app.AppCompatActivity activity)) return;
+            String opponent = myUid.equals(match.getString("player0")) ? match.getString("player1") : match.getString("player0");
+            InvitationSending.send(activity, opponent, tournamentId, match.getReference().getPath());
         });
 
         return h;
@@ -222,6 +165,7 @@ public class MatchAdapter
 
             nameListeners.put(oppUid, FirebaseFirestore.getInstance().collection("users").document(oppUid)
                     .addSnapshotListener((d, error) -> {
+                        unavailable.put(oppUid, error == null && d != null && (!d.exists() || Boolean.TRUE.equals(d.get("accountDeleted"))));
                         String n = error != null || d == null
                                 ? null : UserDisplayName.from(d);
                         if (n == null || n.trim().isEmpty()) n = context.getString(R.string.player_label);
@@ -318,7 +262,7 @@ public class MatchAdapter
         h.status.setText(statusLabel);
 
         int colour = switch (Objects.requireNonNull(st)) {
-            case "playing"   -> ContextCompat.getColor(
+            case "active", "playing"   -> ContextCompat.getColor(
                     h.itemView.getContext(), R.color.colorAccent);
             case "done", "completed" -> ContextCompat.getColor(
                     h.itemView.getContext(), R.color.colorGrey);
@@ -341,17 +285,8 @@ public class MatchAdapter
         Log.d("TAG_Soccer", getClass().getSimpleName() + ".onBindViewHolder"
                 + ": inviteBtn visibility logic: st=" + st + ", pState=" + pState);
 
-        boolean isActiveOrCompleted = "playing".equals(st) || "completed".equals(st);
-        
-        // Show invite button for all users except those with no heartbeat data
-        long lastHeartbeat = hbCache.getOrDefault(oppUid, 0L);
-        boolean isTrulyOffline = (pState == null || "unknown".equals(pState) || "offline".equalsIgnoreCase(pState)) && lastHeartbeat == 0L;
+        bindAvailability(h, st, pState);
 
-        if (isActiveOrCompleted || isTrulyOffline) {
-            h.inviteBtn.setVisibility(View.GONE);
-        } else {
-            h.inviteBtn.setVisibility(View.VISIBLE);
-        }
     }
 
     @Override
@@ -397,14 +332,8 @@ public class MatchAdapter
                     h.presence.setTextColor(colour);
 
                     // 🧠 Also update invite button visibility here!
-                    String status = h.snap.getString("status");
-                    boolean isActiveOrCompleted = "playing".equals(status) || "completed".equals(status);
-                
-                    // Show invite button for all users except those with no heartbeat data
-                    boolean isTrulyOffline = ("unknown".equals(pState) || "offline".equalsIgnoreCase(pState)) && lastHb == 0L;
-                        
-                    h.inviteBtn.setVisibility((isActiveOrCompleted || isTrulyOffline)
-                            ? View.GONE : View.VISIBLE);
+                    String status = (h.snap == null ? null : h.snap.getString("status"));
+                    bindAvailability(h, status, pState);
                     continue;
                 }
 
@@ -413,6 +342,7 @@ public class MatchAdapter
                     String nick = nickCache.get(h.oppUid);
                     h.opponent.setText(nick != null ? nick
                             : context.getString(R.string.player_label));
+                    bindAvailability(h, (h.snap == null ? null : h.snap.getString("status")), presCache.get(h.oppUid));
                     continue;
                 }
 
@@ -566,6 +496,17 @@ public class MatchAdapter
                     }
                     Log.e("TAG_Soccer", getClass().getSimpleName() + ".fetchInviteStats: Failed to fetch sent invites", e);
                 });
+    }
+
+    private void bindAvailability(VH holder, String status, String presence) {
+        boolean blocked = Boolean.TRUE.equals(unavailable.get(holder.oppUid));
+        int explanation = InvitationAvailability.explanation(status, presence, blocked);
+        holder.inviteBtn.setVisibility(View.VISIBLE);
+        holder.inviteBtn.setEnabled(InvitationAvailability.canInvite(status, blocked));
+        if (holder.availability != null) {
+            holder.availability.setText(explanation);
+            holder.availability.setVisibility(View.VISIBLE);
+        }
     }
 
     private void handlePresenceReadFailure(String uid) {

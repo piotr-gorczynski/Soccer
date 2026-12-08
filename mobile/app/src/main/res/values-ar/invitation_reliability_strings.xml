@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">هذه المباراة جارية بالفعل.</string>
+    <string name="invite_match_completed">انتهت هذه المباراة بالفعل.</string>
+    <string name="invite_send_uncertain">انتهت مهلة الطلب. تحقق من الدعوات قبل المحاولة مجددًا.</string>
+    <string name="invite_connection_retry">الاتصال غير متاح. حاول مجددًا.</string>
+    <string name="invite_tournament_closed">هذه البطولة ليست جارية.</string>
+    <string name="invite_online_hint">يمكنك إرسال دعوة.</string>
+    <string name="invite_offline_hint">غير متصل. قد يستغرق الرد بعض الوقت.</string>
+    <string name="invite_unknown_hint">التوفر غير معروف. يمكنك محاولة إرسال دعوة.</string>
+</resources>

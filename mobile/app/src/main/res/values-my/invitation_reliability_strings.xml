@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">ဤပွဲကို စတင်ကစားနေပြီဖြစ်သည်။</string>
+    <string name="invite_match_completed">ဤပွဲပြီးဆုံးသွားပြီဖြစ်သည်။</string>
+    <string name="invite_send_uncertain">တောင်းဆိုချိန်ကုန်သွားပါပြီ။ ထပ်မကြိုးစားမီ ဖိတ်ကြားချက်များကို စစ်ဆေးပါ။</string>
+    <string name="invite_connection_retry">ချိတ်ဆက်မှုမရှိပါ။ ထပ်မံကြိုးစားပါ။</string>
+    <string name="invite_tournament_closed">ဤပြိုင်ပွဲကို လက်ရှိမကျင်းပသေးပါ။</string>
+    <string name="invite_online_hint">ဖိတ်ကြားချက်ပေးပို့နိုင်သည်။</string>
+    <string name="invite_offline_hint">အွန်လိုင်းမရှိပါ။ အကြောင်းပြန်ရန် အချိန်ယူနိုင်သည်။</string>
+    <string name="invite_unknown_hint">ကစားနိုင်ခြင်းကို မသိရပါ။ ဖိတ်ကြားကြည့်နိုင်သည်။</string>
+</resources>

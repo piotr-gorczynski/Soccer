@@ -86,6 +86,7 @@ public class TournamentLobbyActivity extends BaseActivity {
         Log.d("TAG_Soccer", getClass().getSimpleName() + ".onCreate"
                 + ": Method start");
         setContentView(R.layout.activity_tournament_lobby);
+        InvitationSending.attach(this);
 
         Toolbar toolbar = findViewById(R.id.tournament_lobby_toolbar);
         setSupportActionBar(toolbar);
