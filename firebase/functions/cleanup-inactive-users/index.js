@@ -1,6 +1,6 @@
 const functions = require("firebase-functions");
 const admin = require("firebase-admin");
-const { cleanupIncompleteAnonymous } = require('./incomplete-anonymous');
+const { cleanupIncompleteAnonymous, readCleanupActivity } = require('./incomplete-anonymous');
 
 admin.initializeApp();
 
@@ -17,7 +17,6 @@ exports.cleanupInactiveUsers = functions
     let nextPageToken = undefined;
 
     const now = Date.now();
-    const oneMonthMillis = 30 * 24 * 60 * 60 * 1000; // 30 days in milliseconds
     let deletedCount = 0;
     const deletedUsers = [];
 
@@ -48,17 +47,26 @@ exports.cleanupInactiveUsers = functions
           });
           continue;
         }
-        // Check if user has been inactive for more than 1 month
-        const lastSignInTime = user.metadata.lastSignInTime 
-          ? new Date(user.metadata.lastSignInTime).getTime()
-          : new Date(user.metadata.creationTime).getTime(); // Fallback to creation time if never signed in
+        // Named and registered accounts use the same activity sources as
+        // incomplete guests, including RTDB's preserved last_activity_at.
+        let activity;
+        const readActivity = () => readCleanupActivity({ auth, db, rtdb, uid: user.uid, now });
+        try {
+          activity = await readActivity();
+        } catch (error) {
+          console.error('[cleanupInactiveUsers] Activity check failed', {
+            uid: user.uid, reason: error.code || 'check_failed'
+          });
+          continue;
+        }
+        const lastActivityTime = activity.lastActivity;
         
-        const daysSinceLastActivity = Math.floor((now - lastSignInTime) / (24 * 60 * 60 * 1000));
+        const daysSinceLastActivity = Math.floor((now - lastActivityTime) / (24 * 60 * 60 * 1000));
         
-        if (now - lastSignInTime > oneMonthMillis) {
+        if (activity.inactive) {
           try {
             // Check if user has accepted terms in Firestore
-            const userDoc = await db.collection("users").doc(user.uid).get();
+            const userDoc = activity.userDoc;
             
             if (userDoc.exists) {
               const userData = userDoc.data();
@@ -72,6 +80,7 @@ exports.cleanupInactiveUsers = functions
                 const canDelete = await checkUserCanBeDeleted(db, user.uid, user.email, nickname);
                 
                 if (canDelete) {
+                  if (!(await readActivity()).inactive) continue;
                   await deleteUserAccount(auth, db, rtdb, user.uid, user.email, nickname);
                   deletedCount++;
                   deletedUsers.push({
@@ -100,6 +109,7 @@ exports.cleanupInactiveUsers = functions
                     const canDelete = await checkUserCanBeDeleted(db, user.uid, user.email, nickname);
                     
                     if (canDelete) {
+                      if (!(await readActivity()).inactive) continue;
                       await deleteUserAccount(auth, db, rtdb, user.uid, user.email, nickname);
                       deletedCount++;
                       deletedUsers.push({
@@ -116,11 +126,13 @@ exports.cleanupInactiveUsers = functions
                       console.log(`🧹 Deleted anonymous user with fcmErrorType="NotRegistered": ${user.email || user.uid} (UID: ${user.uid}, nickname: ${nickname || 'N/A'}, inactive for ${daysSinceLastActivity} days)`);
                     } else {
                       // If deletion not possible, force logoff instead
+                      if (!(await readActivity()).inactive) continue;
                       await forceUserLogoff(rtdb, user.uid, user.email, nickname);
                       console.log(`🔓 Forced logoff for anonymous user with fcmErrorType="NotRegistered" (active involvement detected): ${user.email || user.uid} (UID: ${user.uid}, nickname: ${nickname || 'N/A'}, method: ${method})`);
                     }
                   } else {
                     // For non-anonymous users, force logoff by setting state to "offline" in RTDB
+                    if (!(await readActivity()).inactive) continue;
                     await forceUserLogoff(rtdb, user.uid, user.email, nickname);
                     console.log(`🔓 Forced logoff for user with fcmErrorType="NotRegistered": ${user.email || user.uid} (UID: ${user.uid}, nickname: ${nickname || 'N/A'}, method: ${method})`);
                   }
@@ -134,6 +146,7 @@ exports.cleanupInactiveUsers = functions
               const canDelete = await checkUserCanBeDeleted(db, user.uid, user.email, null);
               
               if (canDelete) {
+                if (!(await readActivity()).inactive) continue;
                 await deleteUserAccount(auth, db, rtdb, user.uid, user.email, null);
                 deletedCount++;
                 deletedUsers.push({
