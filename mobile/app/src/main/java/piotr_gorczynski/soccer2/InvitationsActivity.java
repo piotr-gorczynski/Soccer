@@ -37,6 +37,8 @@ import android.content.SharedPreferences;
 public class InvitationsActivity extends BaseActivity {
 
     RecyclerView invitationsRecyclerView;
+    private final java.util.Map<String, String> invitationTournaments = new java.util.HashMap<>();
+    private final java.util.Set<String> viewedInvitations = new java.util.HashSet<>();
     PendingInviteAdapter pendingAdapter;
     RecyclerView.AdapterDataObserver pendingInvitesObserver;
     PastInviteAdapter pastAdapter;
@@ -53,18 +55,28 @@ public class InvitationsActivity extends BaseActivity {
 
     private ListenerRegistration invitesSub;   // keep handle so we can remove it later
     private ListenerRegistration pastInvitesSub;
-    private boolean sendingInvite;
+    private final android.os.Handler invitationUiTimer = new android.os.Handler(android.os.Looper.getMainLooper());
+    private InvitationBannerController invitationBanner;
+    private String focusedInviteId;
+    private boolean focusedValid, gameLaunching, bannerResumed;
+    private final Set<String> acceptingInvitations = new HashSet<>();
     private View inviteSendingOverlay;
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        Log.d("TAG_Soccer", getClass().getSimpleName() + ".onNewIntent" + ": InvitationsActivity onNewIntent: " + intent.toUri(Intent.URI_INTENT_SCHEME));
+        setIntent(intent);
+        focusInvitationFromNotification();
+
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        if (isFinishing()) return; // BaseActivity may have redirected to the existing age/access gate.
+        bannerResumed = true;
+        gameLaunching = false;
+        focusInvitationFromNotification();
 
         SharedPreferences prefs = getSharedPreferences(LanguageManager.PREFS_FILE, MODE_PRIVATE);
         prefs.edit().putLong(MenuActivity.PREF_LAST_INVITES_SEEN_TIMESTAMP, System.currentTimeMillis()).apply();
@@ -74,13 +86,14 @@ public class InvitationsActivity extends BaseActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_invitations);
+        InvitationSending.attach(this);
         inviteSendingOverlay = findViewById(R.id.inviteSendingOverlay);
         TextView sendingMessage = inviteSendingOverlay.findViewById(R.id.game_loading_message);
         sendingMessage.setText(R.string.sending_invitation);
         sendingMessage.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
-                if (!sendingInvite) finish();
+                if (!InvitationSending.model(InvitationsActivity.this).state.getValue().busy()) finish();
             }
         });
 
@@ -157,7 +170,12 @@ public class InvitationsActivity extends BaseActivity {
         listenForInvites();
         listenForPastInvites();
         loadFriends();
-
+        findViewById(R.id.focusedInvitationStatus).setVisibility(View.GONE);
+        invitationBanner = new InvitationBannerController(bannerSource(), this::renderInvitationBanner,
+                this::consumeNotificationFocus,
+                savedInstanceState == null ? null : savedInstanceState.getStringArrayList("consumedInvitationFocus"),
+                savedInstanceState == null ? null : savedInstanceState.getStringArrayList("expiredInvitationFocus"));
+        findViewById(R.id.focusedInvitationStatus).setOnClickListener(v -> invitationBanner.retry());
     }
 
     private void disableChangeAnimations(@NonNull RecyclerView recyclerView) {
@@ -199,9 +217,15 @@ public class InvitationsActivity extends BaseActivity {
             return;
         }
 
+        if (gameLaunching || !acceptingInvitations.add(invitationId)) return;
+        invitationUiTimer.postDelayed(() -> {
+            if (acceptingInvitations.remove(invitationId) && !gameLaunching && !isFinishing())
+                Toast.makeText(this, R.string.invite_send_uncertain, Toast.LENGTH_LONG).show();
+        }, 30000);
         Log.d("TAG_Soccer", getClass().getSimpleName() + ".acceptInvite" + ": Refreshing ID token…");
         user.getIdToken(/* forceRefresh = */ true)
-                .addOnSuccessListener(tokenResult -> {
+                .addOnSuccessListener(this, tokenResult -> {
+                    if (!acceptingInvitations.contains(invitationId)) return;
                     Log.d("TAG_Soccer", getClass().getSimpleName() + ".acceptInvite" + ": Token refresh OK");
 
                     FirebaseFunctions functions = FirebaseFunctions.getInstance("us-central1");
@@ -212,7 +236,8 @@ public class InvitationsActivity extends BaseActivity {
                             .call(data)
 
                             // ───────── success ─────────
-                            .addOnSuccessListener(result -> {
+                            .addOnSuccessListener(this, result -> {
+                                if (!acceptingInvitations.remove(invitationId) || gameLaunching) return;
                                 @SuppressWarnings("unchecked")
                                 Map<String, Object> payload = (Map<String, Object>) result.getData();
                                 String matchPath = payload != null ? (String) payload.get("matchPath") : null;
@@ -233,6 +258,9 @@ public class InvitationsActivity extends BaseActivity {
                                 String nickname = prefs.getString("nickname", "Player");
 
                                 // Start game with matchPath, GameType 3, and local player nickname
+                                if (invitationBanner != null) invitationBanner.accepted(invitationId);
+                                gameLaunching = true;
+                                InvitationDiagnostics.record(this, invitationTournaments.get(invitationId), "accepted", "success", "none", "list");
                                 startActivity(new Intent(this, GameActivity.class)
                                         .putExtra("matchPath", matchPath)
                                         .putExtra("GameType", 3)
@@ -240,37 +268,23 @@ public class InvitationsActivity extends BaseActivity {
                             })
 
                             // ───────── failure ─────────
-                            .addOnFailureListener(e -> {
-                                String userMsg = getString(R.string.could_not_accept_invite);
-
-                                if (e instanceof FirebaseFunctionsException ffe) {
-                                    Log.w("TAG_Soccer", getClass().getSimpleName() + ".acceptInvite" + ": code=" + ffe.getCode()
-                                            + "  message=" + ffe.getMessage()
-                                            + "  details=" + ffe.getDetails());
-
-                                    switch (ffe.getCode()) {
-                                        /* sender withdrew the invite */
-                                        case PERMISSION_DENIED -> userMsg = getString(R.string.invite_was_cancelled);
-                                        /* logical failures coming back from CF */
-                                        case FAILED_PRECONDITION ->
-                                                userMsg = getString(R.string.invite_no_longer_available);
-                                        /* time-out reached on the back-end */
-                                        case DEADLINE_EXCEEDED -> userMsg = getString(R.string.invite_has_expired);
-                                        default -> userMsg = getString(R.string.invite_no_longer_available);
-                                    }
-                                }
-
-                                Toast.makeText(this, userMsg, Toast.LENGTH_LONG).show();
+                            .addOnFailureListener(this, e -> {
+                                if (!acceptingInvitations.contains(invitationId)) return;
+                                String reason = InvitationErrors.reason(e);
+                                InvitationDiagnostics.record(this, invitationTournaments.get(invitationId), "failed", "failure", reason, "list");
+                                Toast.makeText(this, InvitationErrors.message(reason), Toast.LENGTH_LONG).show();
+                                acceptingInvitations.remove(invitationId);
 
                                 /* ⬇️  remove the stale item locally so the list refreshes */
-                                if (pendingAdapter != null) {
+                                if (pendingAdapter != null && !java.util.Set.of("network", "timeout", "temporary_failure", "unknown").contains(reason)) {
                                     pendingAdapter.removeInviteById(invitationId);
                                     updatePendingInvitesEmptyState();
                                 }
                             });
 
                 })
-                .addOnFailureListener(e -> {
+                .addOnFailureListener(this, e -> {
+                    acceptingInvitations.remove(invitationId);
                     Log.e("TAG_Soccer", getClass().getSimpleName() + ".acceptInvite" + ": Token refresh failed", e);
                     Toast.makeText(this, getString(R.string.authentication_error_try_again),
                             Toast.LENGTH_LONG).show();
@@ -314,15 +328,9 @@ public class InvitationsActivity extends BaseActivity {
 
                     List<DocumentSnapshot> pendingInvites = new ArrayList<>();
 
-                    long nowMillis = System.currentTimeMillis();      // 🕔 current client time
                     for (DocumentSnapshot doc : Objects.requireNonNull(querySnapshot)) {
-                        /* hide already-expired docs that still satisfy the
-                        original query because the listener was opened
-                        before they lapsed */
-                        Timestamp exp = doc.getTimestamp("expireAt");
-                        if (exp != null && exp.toDate().getTime() <= nowMillis) {
-                            continue;       // skip – TTL passed
-                        }
+                        // Expiration is authoritative on the server. A device clock
+                        // must not hide a valid invitation. Acceptance validates TTL.
                         pendingInvites.add(doc);
                     }
 
@@ -343,6 +351,11 @@ public class InvitationsActivity extends BaseActivity {
                         }
 
                         pendingAdapter.setData(pendingInvites);
+                        for (DocumentSnapshot item : pendingInvites) {
+                            invitationTournaments.put(item.getId(), item.getString("tournamentId"));
+                            if (viewedInvitations.add(item.getId())) InvitationDiagnostics.record(this, item.getString("tournamentId"), "viewed", "success", "none", "none");
+                        }
+                        scrollToFocusedInvitation();
                     }
 
                     Log.d("TAG_Soccer", getClass().getSimpleName() + ".listenForInvites: After setData, adapter reports " + pendingAdapter.getItemCount() + " items");
@@ -522,6 +535,7 @@ public class InvitationsActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        if (invitationBanner != null) invitationBanner.stop();
         super.onDestroy();
         if (pendingAdapter != null && pendingInvitesObserver != null) {
             pendingAdapter.unregisterAdapterDataObserver(pendingInvitesObserver);
@@ -585,122 +599,111 @@ public class InvitationsActivity extends BaseActivity {
     }
 
     private void sendInviteViaCF(@NonNull String targetUid, String tournamentId, String matchPath, String tournamentName) {
-        if (sendingInvite) return;
-        setSendingInvite(true);
-        final long requestStartedAt = android.os.SystemClock.elapsedRealtime();
-        Map<String,Object> inviteParams = new HashMap<>();
-        inviteParams.put("toUid", targetUid);
-        if (tournamentId != null && !tournamentId.isEmpty()) {
-            inviteParams.put("tournamentId", tournamentId);
-        }
-        if (matchPath != null && !matchPath.isEmpty()) {
-            inviteParams.put("matchPath", matchPath);
-        }
-        Log.d("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: tournamentId=" + tournamentId + ", tournamentName=" + tournamentName);
-        FirebaseFunctions.getInstance("us-central1")
-                .getHttpsCallable("createInvite")
-                .call(inviteParams)
-                .addOnSuccessListener(res -> {
-                    Log.d("TAG_Soccer", "createInvite response: success, elapsedMs="
-                            + (android.os.SystemClock.elapsedRealtime() - requestStartedAt));
-                    setSendingInvite(false);
-                    if (isFinishing() || isDestroyed()) return;
-                    @SuppressWarnings("unchecked")
-                    String inviteId = (String)((Map<String,Object>)Objects.requireNonNull(res.getData())).get("inviteId");
-                    if (inviteId != null) {
-                        startActivity(new Intent(this, WaitingActivity.class).putExtra("inviteId", inviteId));
-                    } else {
-                        Toast.makeText(this, R.string.failed_to_send_invite, Toast.LENGTH_LONG).show();
-                    }
-                })
-                .addOnFailureListener(e -> {
-                    Log.d("TAG_Soccer", "createInvite response: failure, elapsedMs="
-                            + (android.os.SystemClock.elapsedRealtime() - requestStartedAt));
-                    setSendingInvite(false);
-                    if (isFinishing() || isDestroyed()) return;
-                    /* default fallback */
-                    int msgId = R.string.failed_to_send_invite;
-                    String customMessage = null;
-
-                    if (e instanceof FirebaseFunctionsException ffe) {
-                        FirebaseFunctionsException.Code code = ffe.getCode();
-                        String reason = String.valueOf(ffe.getMessage()); // never null
-                        Log.d("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: code=" + code + ", reason=" + reason);
-
-                        /* Check for tournament_not_running error across all error codes */
-                        if (reason.startsWith("tournament_not_running:")) {
-                            // Use the locally known tournament name if available, otherwise fall back to server response
-                            String displayName = (tournamentName != null && !tournamentName.isEmpty()) 
-                                    ? tournamentName 
-                                    : reason.substring("tournament_not_running:".length());
-                            Log.d("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: displayName=" + displayName + " (from local=" + (tournamentName != null) + ")");
-                            customMessage = SafeStringFormatter.safeGetString(this, R.string.tournament_not_running, displayName);
-                            Log.d("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: customMessage=" + customMessage);
-                        } else if (reason.startsWith("tournament_match_already_completed:")) {
-                            // Extract winnerId from error message
-                            String winnerId = reason.substring("tournament_match_already_completed:".length());
-                            Log.d("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: Match already completed, winnerId=" + winnerId);
-                            
-                            // Fetch winner's nickname and display message
-                            db.collection("users").document(winnerId).get()
-                                .addOnSuccessListener(userDoc -> {
-                                    String winnerNickname = "Player";
-                                    if (userDoc.exists()) {
-                                        winnerNickname = UserDisplayName.from(userDoc);
-                                        if (winnerNickname == null || winnerNickname.isEmpty()) {
-                                            winnerNickname = "Player";
-                                        }
-                                    }
-                                    String msg = SafeStringFormatter.safeGetString(this, 
-                                        R.string.tournament_match_already_completed, winnerNickname);
-                                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
-                                })
-                                .addOnFailureListener(err -> {
-                                    Log.e("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: Failed to fetch winner nickname", err);
-                                    String msg = SafeStringFormatter.safeGetString(this, 
-                                        R.string.tournament_match_already_completed, "Player");
-                                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
-                                });
-                            // Return early to avoid showing default error message - the async callbacks will handle displaying the message
-                            return;
-                        } else if (code == FirebaseFunctionsException.Code.FAILED_PRECONDITION) {
-                            if (reason.contains("blocked invites")) {
-                                customMessage = reason; // Use the full message from the server
-                            } else {
-                                msgId = switch (reason) {
-                                    /* inviter already has an unanswered invite */
-                                    case "sender_busy" -> R.string.invite_already_sent;
-                                    /* target has its own outgoing invite and is waiting */
-                                    case "target_busy" -> R.string.target_player_busy;
-                                    case "User account no longer available" -> R.string.account_no_longer_available;
-                                    default -> R.string.failed_to_send_invite;
-                                };
-                            }
-                        } else if (code == FirebaseFunctionsException.Code.PERMISSION_DENIED) {
-                            msgId = R.string.invite_already_sent;    // inviter cancelled meanwhile
-                        }
-                    }
-
-                    if (customMessage != null) {
-                        Toast.makeText(this, customMessage, Toast.LENGTH_LONG).show();
-                    } else {
-                        Toast.makeText(this, msgId, Toast.LENGTH_LONG).show();
-                    }
-
-                    Log.e("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF"
-                            + ": createInvite failed", e);
-                });
+        InvitationSending.send(this, targetUid, tournamentId, matchPath);
     }
-    private void setSendingInvite(boolean sending) {
-        sendingInvite = sending;
-        inviteSendingOverlay.setVisibility(sending ? View.VISIBLE : View.GONE);
-    }
-
     @Override
     public boolean onSupportNavigateUp() {
-        if (sendingInvite) return true;
+        if (InvitationSending.model(this).state.getValue().busy()) return true;
         finish();
         return true;
+    }
+
+    protected InvitationBannerController.Source bannerSource() {
+        return new InvitationBannerController.Source() {
+            @Override public void fetch(String id, java.util.function.Consumer<InvitationBannerController.Reply> success,
+                                        java.util.function.Consumer<String> failure) {
+                String session = auth.getUid();
+                FirebaseFunctions.getInstance("us-central1").getHttpsCallable("getInvitationStatus")
+                    .call(Map.of("invitationId", id)).addOnCompleteListener(task -> {
+                        if (!Objects.equals(session, auth.getUid())) { failure.accept("authentication_required"); return; }
+                        if (!task.isSuccessful()) { failure.accept(InvitationErrors.reason(task.getException())); return; }
+                        if (task.getResult() == null || !(task.getResult().getData() instanceof Map<?, ?> data)
+                                || !(data.get("status") instanceof String status) || !(data.get("isSender") instanceof Boolean sender)) {
+                            failure.accept("invalid_invitation"); return;
+                        }
+                        success.accept(new InvitationBannerController.Reply(status, sender,
+                                data.get("expireAtMs") instanceof Number n ? n.longValue() : 0,
+                                data.get("serverNowMs") instanceof Number n ? n.longValue() : 0,
+                                data.get("tournamentId") instanceof String t ? t : null));
+                    });
+            }
+            @Override public InvitationBannerController.Stop watch(String id, java.util.function.Consumer<String> status,
+                                                                   java.util.function.Consumer<String> failure) {
+                String session = auth.getUid();
+                ListenerRegistration subscription = db.collection("invitations").document(id).addSnapshotListener((doc, error) -> {
+                    if (!Objects.equals(session, auth.getUid())) { failure.accept("authentication_required"); return; }
+                    if (error != null) {
+                        failure.accept(error.getCode() == FirebaseFirestoreException.Code.PERMISSION_DENIED
+                                ? "not_invitation_party" : "network"); return;
+                    }
+                    if (doc == null || doc.getMetadata().isFromCache() || doc.getMetadata().hasPendingWrites()) return;
+                    status.accept(doc.exists() ? doc.getString("status") : "missing");
+                });
+                return subscription::remove;
+            }
+        };
+    }
+    private void consumeNotificationFocus(String id) {
+        if (id == null || !id.equals(getIntent().getStringExtra("inviteId"))) return;
+        getIntent().removeExtra("inviteId");
+        getIntent().removeExtra("fromNickname");
+        getIntent().removeExtra("invitationSource");
+        if (getIntent().getData() != null && "soccer-invitation".equals(getIntent().getData().getScheme())) getIntent().setData(null);
+    }
+    private void focusInvitationFromNotification() {
+        if (invitationBanner == null || !bannerResumed) return;
+        invitationBanner.open(getIntent().getStringExtra("inviteId"));
+    }
+    private void renderInvitationBanner(InvitationBannerController.State state) {
+        if (isFinishing() || isDestroyed()) return;
+        boolean newFocus = !focusedValid || !Objects.equals(focusedInviteId, state.id());
+        focusedValid = state.mode() == InvitationBannerController.Mode.PENDING;
+        focusedInviteId = focusedValid ? state.id() : null;
+        TextView banner = findViewById(R.id.focusedInvitationStatus);
+        banner.setVisibility(state.mode() == InvitationBannerController.Mode.HIDDEN ? View.GONE : View.VISIBLE);
+        switch (state.mode()) {
+            case LOADING -> banner.setText(R.string.menu_loading_message);
+            case EXPIRED -> banner.setText(R.string.invite_expired);
+            case UNAVAILABLE -> banner.setText(R.string.invite_no_longer_available);
+            case ERROR -> banner.setText(InvitationErrors.message(state.reason()));
+            case PENDING -> {
+                String nickname = getIntent().getStringExtra("fromNickname");
+                banner.setText(getString(R.string.invite_from_format, nickname == null ? getString(R.string.player_label) : nickname)
+                        + " • " + InvitationClock.format(state.remaining()));
+                if (newFocus) {
+                    pendingAdapter.focus(state.id()); scrollToFocusedInvitation();
+                    InvitationDiagnostics.record(this, state.tournamentId(), "opened", "shown", "none", "notification");
+                }
+            }
+            case HIDDEN -> { }
+        }
+        if (!focusedValid) pendingAdapter.focus(null);
+    }
+    @Override protected void onSaveInstanceState(@NonNull Bundle out) {
+        if (invitationBanner != null) {
+            out.putStringArrayList("consumedInvitationFocus", invitationBanner.consumedIds());
+            out.putStringArrayList("expiredInvitationFocus", invitationBanner.expiredIds());
+        }
+        super.onSaveInstanceState(out);
+    }
+    private void scrollToFocusedInvitation() {
+        if (!focusedValid || focusedInviteId == null || pendingAdapter == null || concatAdapter == null) return;
+        int position = pendingAdapter.positionOf(focusedInviteId);
+        if (position < 0) return;
+        int offset = 0;
+        for (RecyclerView.Adapter<?> adapter : concatAdapter.getAdapters()) {
+            if (adapter == pendingAdapter) break;
+            offset += adapter.getItemCount();
+        }
+        invitationsRecyclerView.scrollToPosition(offset + position);
+    }
+    @Override protected void onPause() {
+        bannerResumed = false;
+        if (invitationBanner != null) invitationBanner.stop();
+        focusedValid = false;
+        invitationUiTimer.removeCallbacksAndMessages(null);
+        acceptingInvitations.clear();
+        super.onPause();
     }
 
 }

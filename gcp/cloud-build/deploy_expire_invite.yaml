@@ -55,6 +55,7 @@ steps:
         mkdir -p /workspace/firebase/functions/expire-invite
         cp /workspace/soccer/firebase/functions/expire-invite/package.json /workspace/firebase/functions/expire-invite/
         cp /workspace/soccer/firebase/functions/expire-invite/index.js /workspace/firebase/functions/expire-invite/
+        cp /workspace/soccer/firebase/invitation-shared/lifecycle.js /workspace/firebase/functions/expire-invite/lifecycle.js
 
   # Step 4: Install dependencies
   - name: 'node:18-slim'
@@ -97,11 +98,13 @@ steps:
         project_id=$(cat /workspace/FIREBASE_PROJECT_ID.txt)
 
         echo "🔐 Granting invoker role to allUsers for 'expireInvite'..."
-        gcloud functions add-iam-policy-binding expireInvite \
-          --region=us-central1 \
-          --project="$project_id" \
-          --member="allUsers" \
-          --role="roles/cloudfunctions.invoker"
+        for function_name in expireInvite getInvitationStatus; do
+          gcloud functions add-iam-policy-binding "$function_name" \
+            --region=us-central1 \
+            --project="$project_id" \
+            --member="allUsers" \
+            --role="roles/cloudfunctions.invoker"
+        done
 
         echo "✅ IAM policy binding applied."
 

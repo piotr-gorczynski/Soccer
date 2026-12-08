@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">यो खेल पहिले नै चलिरहेको छ।</string>
+    <string name="invite_match_completed">यो खेल समाप्त भइसकेको छ।</string>
+    <string name="invite_send_uncertain">अनुरोधको समय सकियो। फेरि प्रयास गर्नुअघि निमन्त्रणाहरू हेर्नुहोस्।</string>
+    <string name="invite_connection_retry">जडान उपलब्ध छैन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="invite_tournament_closed">यो प्रतियोगिता अहिले चलिरहेको छैन।</string>
+    <string name="invite_online_hint">निमन्त्रणा पठाउन सक्नुहुन्छ।</string>
+    <string name="invite_offline_hint">अफलाइन। जवाफ आउन केही समय लाग्न सक्छ।</string>
+    <string name="invite_unknown_hint">उपलब्धता अज्ञात छ। निमन्त्रणा पठाएर हेर्न सक्नुहुन्छ।</string>
+</resources>

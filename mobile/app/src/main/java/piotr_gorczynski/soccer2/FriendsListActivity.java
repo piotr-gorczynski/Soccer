@@ -58,6 +58,7 @@ public class FriendsListActivity extends BaseActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_friends_list);
+        InvitationSending.attach(this);
 
         Log.d(TAG, "onCreate: Initializing FriendsListActivity");
 
@@ -548,81 +549,7 @@ public class FriendsListActivity extends BaseActivity {
     }
 
     private void sendInviteViaCF(@NonNull String targetUid) {
-        java.util.Map<String,Object> data = java.util.Collections.singletonMap("toUid", targetUid);
-        com.google.firebase.functions.FirebaseFunctions.getInstance("us-central1")
-                .getHttpsCallable("createInvite")
-                .call(data)
-                .addOnSuccessListener(res -> {
-                    @SuppressWarnings("unchecked")
-                    String inviteId = (String)((java.util.Map<String,Object>)java.util.Objects.requireNonNull(res.getData())).get("inviteId");
-                    if (inviteId != null) {
-                        pendingInviteStatsRefreshUid = targetUid;
-                        pendingMatchStatsRefreshUid = targetUid;
-                        startActivity(new Intent(this, WaitingActivity.class).putExtra("inviteId", inviteId));
-                    }
-                })
-                .addOnFailureListener(e -> {
-                    /* default fallback */
-                    int msgId = R.string.failed_to_send_invite;
-                    String customMessage = null;
-
-                    if (e instanceof com.google.firebase.functions.FirebaseFunctionsException ffe) {
-                        com.google.firebase.functions.FirebaseFunctionsException.Code code = ffe.getCode();
-                        /* Cloud Function puts a short reason in getMessage() */
-                        String reason = String.valueOf(ffe.getMessage()); // never null
-                        android.util.Log.d("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: code=" + code + ", reason=" + reason);
-
-                        /* Check for tournament_not_running error across all error codes */
-                        if (code == com.google.firebase.functions.FirebaseFunctionsException.Code.PERMISSION_DENIED
-                                && "player_blocked".equals(reason)) {
-                            if (adapter != null && adapter.isPlayerBlocked(targetUid)) {
-                                msgId = R.string.moderation_user_blocked;
-                            } else {
-                                String nickname = adapter == null ? null : adapter.getCachedNicknameFor(targetUid);
-                                if (nickname != null && !nickname.isBlank()) {
-                                    customMessage = getString(R.string.invite_blocked, nickname);
-                                } else {
-                                    msgId = R.string.user_blocked_invites;
-                                }
-                            }
-                        } else if (reason.startsWith("tournament_not_running:")) {
-                            String tournamentTitle = reason.substring("tournament_not_running:".length());
-                            android.util.Log.d("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: extracted tournamentTitle=" + tournamentTitle);
-                            customMessage = SafeStringFormatter.safeGetString(this, R.string.tournament_not_running, tournamentTitle);
-                            android.util.Log.d("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF: customMessage=" + customMessage);
-                        } else if (code == com.google.firebase.functions.FirebaseFunctionsException.Code.FAILED_PRECONDITION) {
-                            if (reason.contains("blocked invites")) {
-                                customMessage = reason; // Use the full message from the server
-                            } else {
-                                msgId = switch (reason) {
-                                    /* inviter already has an unanswered invite */
-                                    case "sender_busy" -> R.string.invite_already_sent;
-                                    /* target has its own outgoing invite and is waiting */
-                                    case "target_busy" -> R.string.target_player_busy;
-                                    case "User account no longer available" -> R.string.account_no_longer_available;
-                                    default -> R.string.failed_to_send_invite;
-                                };
-                            }
-                        } else if (code == com.google.firebase.functions.FirebaseFunctionsException.Code.PERMISSION_DENIED) {
-                            msgId = R.string.failed_to_send_invite;
-                        }
-                    }
-
-                    if (customMessage != null) {
-                        android.widget.Toast.makeText(this, customMessage, android.widget.Toast.LENGTH_LONG).show();
-                    } else {
-                        android.widget.Toast.makeText(this, msgId, android.widget.Toast.LENGTH_LONG).show();
-                    }
-
-                    if (e instanceof com.google.firebase.functions.FirebaseFunctionsException ffe
-                            && ffe.getCode() == com.google.firebase.functions.FirebaseFunctionsException.Code.PERMISSION_DENIED
-                            && "player_blocked".equals(ffe.getMessage())) {
-                        Log.i(TAG, "sendInviteViaCF: invitation prevented by player block");
-                    } else {
-                        android.util.Log.e("TAG_Soccer", getClass().getSimpleName() + ".sendInviteViaCF"
-                                + ": createInvite failed", e);
-                    }
-                });
+        InvitationSending.send(this, targetUid, null, null);
     }
 
     private void removeFriend(@NonNull String uidToRemove) {

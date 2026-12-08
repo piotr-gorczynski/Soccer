@@ -13,6 +13,11 @@ async function handleClockTimeout(change, context) {
   const before = change.before.data();
   const after  = change.after.data();
 
+  if (before.status !== 'completed' && after.status === 'completed' && context.params.tid) {
+    functions.logger.info('invitation_lifecycle', { stage: 'match_completed', outcome: 'success', reason: 'none',
+      invitation_type: 'tournament', tournament_id: context.params.tid, event_id: context.eventId });
+  }
+
   // Only act while match is active and undecided
   if (after.status !== "active" || after.winner) return null;
 

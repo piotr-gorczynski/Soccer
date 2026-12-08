@@ -56,6 +56,17 @@ public class TournamentNotificationHelperTest {
         assertFalse(shown(activity)); assertNull(ShadowDialog.getLatestDialog());
         c.stop().destroy();
     }
+    @Test public void rotationDismissesOldDialogAndDoesNotShowDuplicate() {
+        ActivityController<Host> c = host(); Host activity = c.get();
+        TournamentNotificationHelper.showTournamentStartedDialog(activity, "cup", "Cup");
+        android.app.Dialog old = ShadowDialog.getLatestDialog();
+        c.recreate();
+        assertFalse(old.isShowing());
+        TournamentNotificationHelper.showTournamentStartedDialog(c.get(), "cup", "Cup");
+        assertTrue(shown(c.get()));
+        assertSame(old, ShadowDialog.getLatestDialog());
+        c.pause().stop().destroy();
+    }
     @Test public void destroyedHostDoesNotShowOrMark() {
         ActivityController<Host> c = host(); Host activity = c.get(); c.pause().stop().destroy();
         TournamentNotificationHelper.showTournamentStartedDialog(activity, "cup", "Cup");

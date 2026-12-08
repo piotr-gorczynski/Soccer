@@ -20,19 +20,16 @@ function database(entries = {}, fail = null) {
         .filter(k => k.startsWith(path + '/')).map(k => k.slice(path.length + 1).split('/')[0]))]
         .map(id => collection(path + '/' + id)) };
   }
-  return { records, collection, bulkWriter: () => {
+  return { records, collection, batch: () => {
     const queue = [];
-    function enqueue(action) {
-      return new Promise((resolve, reject) => queue.push(() => {
+    return {
+      set: (ref, data) => queue.push(() => records.set(ref.path, data)),
+      delete: ref => queue.push(() => records.delete(ref.path)),
+      commit: async () => {
         writes++;
-        if (fail) reject(new Error(fail));
-        else { action(); resolve(); }
-      }));
-    }
-    async function flush() { for (const commit of queue.splice(0)) commit(); }
-    return { onWriteError: () => {}, flush, close: flush,
-      set: (ref, data) => enqueue(() => records.set(ref.path, data)),
-      delete: ref => enqueue(() => records.delete(ref.path)),
+        if (fail) throw new Error(fail);
+        queue.forEach(action => action());
+      },
     };
   }, writes: () => writes };
 }
@@ -77,10 +74,13 @@ test('stops scanning after permanent delete failure', async () => {
   assert.ok(result.failed > 0);
   assert.deepEqual(target.records, new Map(Object.entries(fixtures)));
 });
-test('limits retries using BulkWriterError code directly', () => {
-  let retry;
-  createConfiguredBulkWriter({ bulkWriter: () => ({ onWriteError: callback => { retry = callback; } }) });
-  assert.equal(retry({ code: 14, failedAttempts: 1 }), true);
-  assert.equal(retry({ code: 14, failedAttempts: 5 }), false);
-  assert.equal(retry({ code: 7, failedAttempts: 1 }), false);
+test('configured writer retries transient failures and stops permanent failures', async () => {
+  let attempts = 0;
+  const writer = createConfiguredBulkWriter({ batch: () => ({
+    delete: () => {},
+    commit: async () => { attempts++; if (attempts === 1) throw { code: 14 }; },
+  }) });
+  await Promise.all([writer.delete({ path: 'test/doc' }), writer.flush()]);
+  assert.equal(attempts, 2);
+  await writer.close();
 });

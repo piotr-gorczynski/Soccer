@@ -1601,7 +1601,6 @@ public class MenuActivity extends BaseActivity {
         if (uid == null) return;
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
-        long nowMs = System.currentTimeMillis();
 
         Log.d(
             "TAG_Soccer",
@@ -1611,7 +1610,7 @@ public class MenuActivity extends BaseActivity {
         db.collection("invitations")
                 .whereEqualTo("from", uid)
                 .whereEqualTo("status", "pending")
-                .orderBy("expireAt")  // expires soonest first
+                .orderBy("expireAt", com.google.firebase.firestore.Query.Direction.DESCENDING) // latest valid pending invite first
                 .limit(1)
                 .get()
                 .addOnSuccessListener(snap -> {
@@ -1625,23 +1624,21 @@ public class MenuActivity extends BaseActivity {
                     DocumentSnapshot doc = snap.getDocuments().get(0);
                     String inviteId = doc.getId();
 
-                    // Make sure the invite hasn’t already expired
-                    com.google.firebase.Timestamp expireAt = doc.getTimestamp("expireAt");
-                    if (expireAt != null && expireAt.toDate().getTime() > nowMs) {
-
-                        Log.d("TAG_Soccer", getClass().getSimpleName() + ".continueWithInviteRestore: ↩️ valid invite found "
-                                + inviteId + " → resuming WaitingActivity");
-
-                        startActivity(new Intent(this, WaitingActivity.class)
-                                .putExtra("inviteId", inviteId)
-                                .setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK));
-                        finish();
-
-                    } else {
-                        Log.d("TAG_Soccer", getClass().getSimpleName() + ".continueWithInviteRestore: invite " + inviteId + " is already expired → skipping");
-                        // After checking for outgoing invites, check for new incoming invites
-                        checkForMissedInvitations();
-                    }
+                    com.google.firebase.functions.FirebaseFunctions.getInstance("us-central1")
+                            .getHttpsCallable("getInvitationStatus")
+                            .call(java.util.Collections.singletonMap("invitationId", inviteId))
+                            .addOnCompleteListener(this, task -> {
+                                if (isFinishing() || isDestroyed() || !uid.equals(FirebaseAuth.getInstance().getUid())) return;
+                                if (task.isSuccessful() && task.getResult().getData() instanceof java.util.Map<?, ?> data
+                                        && "pending".equals(data.get("status")) && Boolean.TRUE.equals(data.get("isSender"))
+                                        && data.get("expireAtMs") instanceof Number expiry && data.get("serverNowMs") instanceof Number now
+                                        && expiry.longValue() > now.longValue()) {
+                                    startActivity(new Intent(this, WaitingActivity.class)
+                                            .putExtra("inviteId", inviteId)
+                                            .setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK));
+                                    finish();
+                                } else checkForMissedInvitations();
+                            });
                 })
                 .addOnFailureListener(e -> {
                         Log.e(

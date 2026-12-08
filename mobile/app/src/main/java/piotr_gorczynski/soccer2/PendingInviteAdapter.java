@@ -47,6 +47,10 @@ class PendingInviteAdapter extends RecyclerView.Adapter<PendingInviteAdapter.VH>
         }
     }
 
+    private String focusedInviteId;
+    int positionOf(String id) { for (int i = 0; i < docs.size(); i++) if (id.equals(docs.get(i).getId())) return i; return -1; }
+    void focus(String id) { focusedInviteId = id; notifyDataSetChanged(); }
+
     private final Context context;
     private final OnAcceptClick acceptListener;
     private final List<DocumentSnapshot> docs = new ArrayList<>();
@@ -139,6 +143,7 @@ class PendingInviteAdapter extends RecyclerView.Adapter<PendingInviteAdapter.VH>
     public void onBindViewHolder(@NonNull VH holder, int position) {
         DocumentSnapshot snapshot = docs.get(position);
         holder.doc = snapshot;
+        holder.itemView.setBackgroundColor(snapshot.getId().equals(focusedInviteId) ? 0xffE8F5E9 : android.graphics.Color.TRANSPARENT);
 
         String uid = snapshot.getString("from");
         holder.uid = uid;

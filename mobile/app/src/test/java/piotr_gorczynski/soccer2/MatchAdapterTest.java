@@ -64,6 +64,7 @@ public class MatchAdapterTest {
         MatchAdapter adapter=new MatchAdapter(context,"self","tournament");
         DocumentSnapshot match=mock(DocumentSnapshot.class);
         when(match.getId()).thenReturn("match");
+        when(match.getString("status")).thenReturn("scheduled");
         when(match.getString("player0")).thenReturn("self");
         when(match.getString("player1")).thenReturn("technical-uid");
         adapter.add(0,match);
@@ -81,7 +82,8 @@ public class MatchAdapterTest {
         holder.oppUid="technical-uid";holder.snap=match;
         adapter.onBindViewHolder(holder,0,java.util.Collections.singletonList("presence"));
         assertEquals(context.getString(R.string.presence_unavailable),holder.presence.getText().toString());
-        assertEquals(android.view.View.GONE,holder.inviteBtn.getVisibility());
+        assertEquals(android.view.View.VISIBLE,holder.inviteBtn.getVisibility());
+        assertEquals(context.getString(R.string.invite_unknown_hint),holder.availability.getText().toString());
         cache(adapter,"presCache","online");
         adapter.onBindViewHolder(holder,0,java.util.Collections.singletonList("presence"));
         assertEquals(context.getString(R.string.presence_online),holder.presence.getText().toString());

@@ -34,6 +34,9 @@
                     android:layout_marginTop="8dp"
                     android:textColor="@android:color/white" />
 
+                <Button android:id="@+id/retryInviteBtn"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/retry" android:visibility="gone" />
                 <!-- ✖ Allow the sender to cancel their own invite -->
                 <Button
                     android:id="@+id/cancelInviteBtn"

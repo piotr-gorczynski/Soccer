@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">এই ম্যাচ ইতিমধ্যে চলছে।</string>
+    <string name="invite_match_completed">এই ম্যাচ ইতিমধ্যে শেষ হয়েছে।</string>
+    <string name="invite_send_uncertain">অনুরোধের সময় শেষ। আবার চেষ্টা করার আগে আমন্ত্রণগুলো দেখুন।</string>
+    <string name="invite_connection_retry">সংযোগ নেই। আবার চেষ্টা করুন।</string>
+    <string name="invite_tournament_closed">এই টুর্নামেন্ট এখন চলছে না।</string>
+    <string name="invite_online_hint">আমন্ত্রণ পাঠাতে পারেন।</string>
+    <string name="invite_offline_hint">অফলাইন। উত্তর পেতে কিছু সময় লাগতে পারে।</string>
+    <string name="invite_unknown_hint">উপস্থিতি জানা নেই। আমন্ত্রণ পাঠিয়ে দেখতে পারেন।</string>
+</resources>

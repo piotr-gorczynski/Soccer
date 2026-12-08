@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">ይህ ጨዋታ አስቀድሞ ተጀምሯል።</string>
+    <string name="invite_match_completed">ይህ ጨዋታ አስቀድሞ አልቋል።</string>
+    <string name="invite_send_uncertain">የጥያቄው ጊዜ አልቋል። እንደገና ከመሞከርዎ በፊት ግብዣዎችን ያረጋግጡ።</string>
+    <string name="invite_connection_retry">ግንኙነት የለም። እንደገና ይሞክሩ።</string>
+    <string name="invite_tournament_closed">ይህ ውድድር አሁን እየተካሄደ አይደለም።</string>
+    <string name="invite_online_hint">ግብዣ መላክ ይችላሉ።</string>
+    <string name="invite_offline_hint">ከመስመር ውጭ ነው። ምላሽ ለማግኘት ጊዜ ሊወስድ ይችላል።</string>
+    <string name="invite_unknown_hint">ዝግጁ መሆኑ አይታወቅም። ግብዣ ለመላክ መሞከር ይችላሉ።</string>
+</resources>

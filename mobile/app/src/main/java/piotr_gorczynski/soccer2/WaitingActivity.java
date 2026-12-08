@@ -1,247 +1,197 @@
 package piotr_gorczynski.soccer2;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.os.CountDownTimer;
-import android.text.TextUtils;
-import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import com.google.firebase.Timestamp;
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.*;
 import com.google.firebase.functions.FirebaseFunctions;
+import java.util.HashMap;
+import java.util.Map;
 
-import java.util.Collections;
-import java.util.Locale;
-
-import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.app.AlertDialog;   // already used elsewhere
-
+/** Server invitation survives Home, rotation, process death and listener retries. */
 public class WaitingActivity extends BaseActivity {
-    private boolean gameActivityLaunched = false;
-    private ListenerRegistration matchListener;   // ⇐ capture this
-    private ListenerRegistration inviteListener;
-    private CountDownTimer ttlTimer;
+    private final Handler timer = new Handler(Looper.getMainLooper());
+    private final InvitationClock clock = new InvitationClock();
+    private ListenerRegistration inviteListener, matchListener;
+    private String inviteId, uid, tournamentId;
+    private boolean launched, cancelling, expiring, terminal;
+    private int generation;
+    private AlertDialog backDialog;
+    private TextView message, countdown;
+    private Button retry, cancel;
 
-    private String inviteId;                 // keep ID for back-press cancel
-
-    private OnBackPressedCallback backCallback;   // keep a reference
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
         setContentView(R.layout.view_waiting_for_opponent);
-        Log.d("TAG_Soccer", getClass().getSimpleName() + ".onCreate" + ": Started");
         inviteId = getIntent().getStringExtra("inviteId");
-        if (inviteId == null || inviteId.isEmpty()) {
-            Log.e("TAG_Soccer", getClass().getSimpleName() + ".onCreate"
-                    + ": Missing inviteId");
-            finish();
-            return;
-        }
-
-        TextView waitingMessage = findViewById(R.id.waitingMessage);
-        TextView countdownTv = findViewById(R.id.countdown);
-        findViewById(R.id.cancelInviteBtn).setOnClickListener(v -> cancelInvite(inviteId));
-
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
-
-        DocumentReference inviteRef = db.collection("invitations").document(inviteId);
-        inviteRef.get().addOnSuccessListener(inviteDoc -> {
-
-            /* 1️⃣  Put the placeholder on screen immediately */
-            waitingMessage.setText(getString(R.string.waiting_for_opponent));
-
-            /* 2️⃣  Fetch the receiver’s nickname from /users/{to} */
-            String toUid = inviteDoc.getString("to");
-            if (!TextUtils.isEmpty(toUid)) {
-                db.collection("users").document(toUid).get()
-                        .addOnSuccessListener(userDoc -> {
-                            String nick = UserDisplayName.from(userDoc);
-                            if (!TextUtils.isEmpty(nick)) {
-                                waitingMessage.setText(
-                                        SafeStringFormatter.safeGetString(this, R.string.waiting_for_opponent_named, nick));
-                            }
-                        });
+        uid = FirebaseAuth.getInstance().getUid();
+        if (inviteId == null || !inviteId.matches("[A-Za-z0-9_-]{1,128}") || uid == null) { finish(); return; }
+        message = findViewById(R.id.waitingMessage);
+        countdown = findViewById(R.id.countdown);
+        cancel = findViewById(R.id.cancelInviteBtn);
+        retry = findViewById(R.id.retryInviteBtn);
+        retry.setOnClickListener(v -> load());
+        cancel.setOnClickListener(v -> cancel("button"));
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                if (launched || terminal) { finish(); return; }
+                if (cancelling || backDialog != null && backDialog.isShowing()) return;
+                backDialog = new AlertDialog.Builder(WaitingActivity.this)
+                    .setTitle(R.string.cancel_invite).setMessage(R.string.leave_waiting_confirm)
+                    .setPositiveButton(R.string.yes, (dialog, which) -> cancel("back"))
+                    .setNegativeButton(R.string.no, null).show();
             }
-                    /* 3️⃣  Start a live listener on *this* invitation
-                    so we detect status = expired/cancelled ↓ */
-            inviteListener = inviteRef.addSnapshotListener((snap, e) -> {
-                if (e != null || snap == null || !snap.exists()) return;
-                String status = snap.getString("status");
-                if ("expired".equals(status) && !isFinishing()) {
-                    Toast.makeText(this,
-                            R.string.invite_expired, Toast.LENGTH_LONG).show();
-                    finish();
+        });
+    }
+    @Override protected void onStart() { super.onStart(); if (uid != null && message != null) load(); }
+    private boolean current(int request) {
+        return request == generation && !isFinishing() && !isDestroyed() && uid.equals(FirebaseAuth.getInstance().getUid());
+    }
+    private void clean() {
+        generation++;
+        timer.removeCallbacksAndMessages(null);
+        if (inviteListener != null) inviteListener.remove();
+        if (matchListener != null) matchListener.remove();
+        inviteListener = null; matchListener = null;
+    }
+    private void load() {
+        clean(); terminal = false; cancelling = false; expiring = false;
+        final int request = generation;
+        message.setText(R.string.menu_loading_message);
+        retry.setVisibility(View.GONE); countdown.setText(""); cancel.setEnabled(true);
+        timer.postDelayed(() -> { if (current(request)) failure(); }, 30000);
+        FirebaseFirestore.getInstance().collection("invitations").document(inviteId).get(Source.SERVER)
+            .addOnSuccessListener(this, doc -> {
+                if (!current(request)) return;
+                if (!doc.exists()) { end("invitation_missing"); return; }
+                if (!uid.equals(doc.getString("from"))) { end("not_invitation_party"); return; }
+                tournamentId = doc.getString("tournamentId");
+                // The callable supplies server time; device time never expires an invitation.
+                FirebaseFunctions.getInstance("us-central1").getHttpsCallable("getInvitationStatus")
+                    .call(Map.of("invitationId", inviteId)).addOnCompleteListener(this, result -> {
+                        if (!current(request)) return;
+                        if (!result.isSuccessful() || !(result.getResult().getData() instanceof Map<?, ?> data)) { failure(); return; }
+                        timer.removeCallbacksAndMessages(null);
+                        if (!(data.get("expireAtMs") instanceof Number expiry) || !(data.get("serverNowMs") instanceof Number now)
+                                || !Boolean.TRUE.equals(data.get("isSender"))) { end("invalid_invitation"); return; }
+                        clock.synchronize(expiry.longValue(), now.longValue(), SystemClock.elapsedRealtime());
+                        message.setText(R.string.waiting_for_opponent);
+                        String opponent = doc.getString("to");
+                        if (opponent != null) FirebaseFirestore.getInstance().collection("users").document(opponent).get()
+                            .addOnSuccessListener(this, user -> {
+                                if (current(request) && !terminal) message.setText(getString(R.string.waiting_for_opponent_named, UserDisplayName.from(user)));
+                            });
+                        handle((String) data.get("status"), (String) data.get("matchPath"));
+                        if (terminal || launched) return;
+                        inviteListener = doc.getReference().addSnapshotListener((snapshot, error) -> {
+                            if (!current(request)) return;
+                            if (error != null) { failure(); return; }
+                            if (snapshot == null || !snapshot.exists()) { end("invitation_missing"); return; }
+                            if (!snapshot.getMetadata().hasPendingWrites()) handle(snapshot.getString("status"),
+                                snapshot.getString("acceptedMatchPath") != null ? snapshot.getString("acceptedMatchPath") : snapshot.getString("matchPath"));
+                        });
+                        tick(request);
+                    });
+            }).addOnFailureListener(this, error -> { if (current(request)) failure(); });
+    }
+    private void handle(String status, String path) {
+        if (launched || terminal) return;
+        switch (status == null ? "" : status) {
+            case "cancelled" -> end("invitation_cancelled");
+            case "expired" -> end("invitation_expired");
+            case "accepted" -> {
+                if (matchListener != null) return;
+                if (!validPath(path)) { end("invalid_match_state"); return; }
+                listenForMatch(path);
+            }
+            case "pending" -> { }
+            default -> end("invalid_invitation");
+        }
+    }
+    static boolean validPath(String path) {
+        return path != null && path.matches("(?:matches/[A-Za-z0-9_-]{1,128}|tournaments/[A-Za-z0-9_-]{1,128}/matches/[A-Za-z0-9_-]{1,128})");
+    }
+    private void listenForMatch(String path) {
+        if (matchListener != null) return;
+        final int request = generation;
+        countdown.setText("");
+        matchListener = FirebaseFirestore.getInstance().document(path).addSnapshotListener((doc, error) -> {
+            if (!current(request) || launched || terminal) return;
+            if (error != null) { failure(); return; }
+            if (doc == null || !doc.exists()) { end("invalid_match_state"); return; }
+            if (!uid.equals(doc.getString("player0")) && !uid.equals(doc.getString("player1"))) { end("not_match_player"); return; }
+            String status = doc.getString("status");
+            if (InvitationAvailability.active(status) || "completed".equals(status)) launchGame(path);
+            else end("invalid_match_state");
+        });
+    }
+    private void tick(int request) {
+        if (!current(request) || launched || terminal || matchListener != null) return;
+        long remaining = clock.remaining(SystemClock.elapsedRealtime());
+        countdown.setText(InvitationClock.format(remaining));
+        if (remaining == 0) {
+            if (expiring) return;
+            expiring = true;
+            Map<String, Object> values = new HashMap<>(); values.put("invitationId", inviteId); values.put("source", "timer");
+            timer.postDelayed(() -> { if (current(request)) failure(); }, 30000);
+            FirebaseFunctions.getInstance("us-central1").getHttpsCallable("expireInvite").call(values)
+                .addOnCompleteListener(this, task -> {
+                    if (!current(request)) return;
+                    if (task.isSuccessful() && task.getResult().getData() instanceof Map<?, ?> data) {
+                        handle((String) data.get("status"), (String) data.get("matchPath"));
+                    } else if ("not_expired".equals(InvitationErrors.reason(task.getException()))) load();
+                    else failure();
+                });
+        } else timer.postDelayed(() -> tick(request), 1000);
+    }
+    private void cancel(String source) {
+        if (cancelling || launched || terminal) return;
+        cancelling = true; cancel.setEnabled(false);
+        final int request = generation;
+        timer.postDelayed(() -> { if (current(request) && cancelling) failure(); }, 30000);
+        FirebaseFunctions.getInstance("us-central1").getHttpsCallable("cancelInvite")
+            .call(Map.of("invitationId", inviteId, "source", source)).addOnCompleteListener(this, task -> {
+                if (!current(request)) return;
+                if (!task.isSuccessful()) { failure(); return; }
+                if (task.getResult().getData() instanceof Map<?, ?> data && "accepted".equals(data.get("status"))) {
+                    cancelling = false; cancel.setEnabled(true); handle("accepted", (String) data.get("matchPath"));
+                } else {
+                    InvitationDiagnostics.record(this, tournamentId, "cancelled", "success", "none", source);
+                    end("invitation_cancelled");
                 }
             });
-
-            /* 4️⃣  Start TTL countdown ------------------------- */
-            Timestamp expireAt = inviteDoc.getTimestamp("expireAt");
-            if (expireAt != null) {
-                long msLeft = expireAt.toDate().getTime() - System.currentTimeMillis();
-                if (msLeft <= 0) {
-                    finish();
-                    return;
-                }
-
-                // 🟢 show the fresh TTL immediately (05:00)
-                countdownTv.setText(String.format(
-                        Locale.US, "%02d:%02d", msLeft / 60000, (msLeft / 1000) % 60));
-
-                ttlTimer = new CountDownTimer(msLeft, 1000) {
-                    public void onTick(long millisUntilFinished) {
-                        long min = millisUntilFinished / 60000;
-                        long sec = (millisUntilFinished / 1000) % 60;
-                        countdownTv.setText(
-                                String.format(Locale.US, "%02d:%02d", min, sec));   // US = always 0-9 digits
-                        //                            countdownTv.setText(String.format("%02d:%02d", min, sec));
-                    }
-
-                    public void onFinish() {
-                        Log.d("TAG_Soccer", "CountDownTimer.onFinish: Calling expireInvite Cloud Function");
-
-                        FirebaseFunctions.getInstance("us-central1")
-                                .getHttpsCallable("expireInvite")
-                                .call(Collections.singletonMap("invitationId", inviteId))
-                                .addOnSuccessListener(r -> {
-                                    Log.d("TAG_Soccer", "expireInvite: Success");
-                                    finish();
-                                })
-                                .addOnFailureListener(e -> {
-                                    Log.e("TAG_Soccer", "expireInvite: FAILED", e);
-                                    finish();  // fallback
-                                });
-                    }
-                }.start();
-            }
-            /* 3️⃣  Decide which match-listener to start (unchanged) */
-            String matchPath = inviteDoc.getString("matchPath");
-            if (!TextUtils.isEmpty(matchPath)) {
-                listenForExistingMatch(db.document(matchPath));   // tournament
-            } else {
-                listenForNewMatch(db, inviteId);                  // friendly
-            }
-        });
-        /* ── back-press guard (works for gesture + button) ─────────── */
-        backCallback = new OnBackPressedCallback(true /* enabled */) {
-            @Override
-            public void handleOnBackPressed() {
-
-                if (gameActivityLaunched) {               // already leaving for GameActivity
-                    setEnabled(false);                    // hand control back to system
-                    getOnBackPressedDispatcher().onBackPressed();
-                    return;
-                }
-
-                new AlertDialog.Builder(WaitingActivity.this)
-                        .setTitle(R.string.cancel_invite)            // “Cancel invite?”
-                        .setMessage(R.string.leave_waiting_confirm)  // “Leaving will cancel…”
-                        .setPositiveButton(R.string.yes,(d, w) -> {
-                            backCallback.setEnabled(false);
-                            cancelInvite(inviteId);
-                        })     // call your helper
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-            }
-        };
-        getOnBackPressedDispatcher().addCallback(this, backCallback);
     }
-
-    /* --- helper for tournament matches ----------------------------------- */
-    private void listenForExistingMatch(DocumentReference matchRef) {
-        matchListener = matchRef.addSnapshotListener((snap, err) -> {
-            if (err != null || snap == null || !snap.exists()) return;
-
-            String status = snap.getString("status");
-            if ("active".equals(status) && !gameActivityLaunched) {
-                launchGame(snap.getReference().getPath());   // full path
-            }
-        });
+    private void failure() {
+        clean(); cancelling = false; expiring = false;
+        message.setText(R.string.invite_connection_retry); countdown.setText("");
+        retry.setVisibility(View.VISIBLE); cancel.setEnabled(true);
+        InvitationDiagnostics.record(this, tournamentId, "failed", "failure", "network", "none");
     }
-
-    /* --- common launcher -------------------------------------------------- */
-    private void launchGame(String matchPath) {
-        gameActivityLaunched = true;
-
-        SharedPreferences prefs =
-                getSharedPreferences(LanguageManager.PREFS_FILE, MODE_PRIVATE);
-        String nickname = prefs.getString("nickname", getString(R.string.player_label));
-
-        startActivity(new Intent(this, GameActivity.class)
-                .putExtra("matchPath",   matchPath)   // 👈 unified key
-                .putExtra("GameType",    3)
-                .putExtra("localNickname", nickname));
-
+    private void end(String reason) {
+        if (terminal || launched) return;
+        terminal = true;
+        if ("invitation_expired".equals(reason)) InvitationDiagnostics.record(this, tournamentId, "expired", "success", "none", "timer");
+        Toast.makeText(this, InvitationErrors.message(reason), Toast.LENGTH_LONG).show();
+        clean(); finish();
+    }
+    protected void launchGame(String path) {
+        if (launched || terminal) return;
+        launched = true; clean();
+        startActivity(new Intent(this, GameActivity.class).putExtra("matchPath", path).putExtra("GameType", 3)
+            .putExtra("localNickname", getSharedPreferences(LanguageManager.PREFS_FILE, MODE_PRIVATE).getString("nickname", getString(R.string.player_label))));
         finish();
     }
-
-    /* --- helper for friend-for-fun matches ------------------------------- */
-    private void listenForNewMatch(FirebaseFirestore db, String inviteId) {
-        matchListener = db.collection("matches")
-                .whereEqualTo("invitationId", inviteId)
-                .addSnapshotListener((snaps, err) -> {
-                    if (err != null || snaps == null || snaps.isEmpty()) return;
-                    if (!gameActivityLaunched) {
-                        launchGame(snaps.getDocuments().get(0)
-                                .getReference().getPath());
-                    }
-                });
+    @Override protected void onStop() {
+        clean(); if (backDialog != null) backDialog.dismiss(); super.onStop();
     }
-
-    @Override
-    protected void onDestroy() {
-        Log.d("TAG_Soccer",
-                getClass().getSimpleName() + ".onDestroy: ❎ clearing activeInviteId");
-        /* remove the marker so we don’t restore an invite that’s finished */
-        getSharedPreferences(LanguageManager.PREFS_FILE, MODE_PRIVATE)
-                .edit()
-                .remove("activeInviteId")
-                .apply();
-
-        if (backCallback != null)
-            backCallback.remove();
-
-        // just in case we never hit the first match…
-        if (matchListener != null) {
-            Log.d("TAG_Soccer", getClass().getSimpleName() + ".onDestroy" + ": removing matchListener");
-            matchListener.remove();
-            matchListener = null;
-        }
-        if (ttlTimer!= null) {
-            ttlTimer.cancel();
-        }
-        if (inviteListener != null) {
-            inviteListener.remove();
-        }
-
-        super.onDestroy();
-    }
-
-    private void cancelInvite(@NonNull String inviteId) {
-
-        findViewById(R.id.cancelInviteBtn).setEnabled(false);   // debounce
-
-        FirebaseFunctions.getInstance("us-central1")
-                .getHttpsCallable("cancelInvite")
-                .call(Collections.singletonMap("invitationId", inviteId))
-
-                /* success or failure — finish either way */
-                .addOnSuccessListener(result -> finish())
-
-                /* handle network / CF errors */
-                .addOnFailureListener(e -> {
-                    Log.e("TAG_Soccer", getClass().getSimpleName() + ".cancelInvite"
-                            + ": cancelInvite failed", e);
-                    Toast.makeText(this,
-                            SafeStringFormatter.safeGetString(this, R.string.could_not_cancel_invite, e.getMessage()),
-                            Toast.LENGTH_LONG).show();
-                    finish();
-                });
-    }
+    @Override protected void onDestroy() { clean(); super.onDestroy(); }
 }

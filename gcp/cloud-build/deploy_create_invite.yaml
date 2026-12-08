@@ -55,6 +55,7 @@ steps:
         mkdir -p /workspace/firebase/functions/create-invite
         cp /workspace/soccer/firebase/functions/create-invite/package.json /workspace/firebase/functions/create-invite/
         cp /workspace/soccer/firebase/functions/create-invite/index.js /workspace/firebase/functions/create-invite/
+        cp /workspace/soccer/firebase/invitation-shared/lifecycle.js /workspace/firebase/functions/create-invite/lifecycle.js
 
   # Step 4: Install dependencies
   - name: 'node:18-slim'

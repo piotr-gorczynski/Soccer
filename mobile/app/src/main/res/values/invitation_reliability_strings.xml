@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_match_active">This match is already in progress.</string>
+    <string name="invite_match_completed">This match is already completed.</string>
+    <string name="invite_send_uncertain">Request timed out. Check invitations before retrying.</string>
+    <string name="invite_connection_retry">Connection unavailable. Please retry.</string>
+    <string name="invite_tournament_closed">This tournament is not running.</string>
+    <string name="invite_online_hint">Ready to invite.</string>
+    <string name="invite_offline_hint">Offline. A reply may take some time.</string>
+    <string name="invite_unknown_hint">Availability unknown. You can try inviting.</string>
+</resources>
