@@ -27,6 +27,20 @@ function lastActivityMillis(user, profile = {}, status = {}) {
   return Math.max(0, ...values.map(millis).filter(value => Number.isFinite(value) && value > 0));
 }
 
+// Used by the legacy named/registered-account path as well. A failed read must
+// propagate: falling back to lastSignInTime could delete a returning player.
+async function readCleanupActivity({ auth, db, rtdb, uid, now }) {
+  const [user, userDoc, presence] = await Promise.all([
+    auth.getUser(uid), db.collection('users').doc(uid).get(), rtdb.ref(`status/${uid}`).get()
+  ]);
+  const profile = userDoc.exists ? userDoc.data() : {};
+  const status = presence.val() || {};
+  const lastActivity = lastActivityMillis(user, profile, status);
+  return { user, userDoc, lastActivity,
+    inactive: profile.accountDeleted !== true && status.accountDeleted !== true
+      && status.state !== 'online' && lastActivity > 0 && now - lastActivity > THIRTY_DAYS_MS };
+}
+
 function eligible(user, profile, status, now) {
   const lastActivity = lastActivityMillis(user, profile, status);
   return anonymous(user) && !hasNickname(profile) && profile?.accountDeleted !== true
@@ -67,5 +81,5 @@ async function cleanupIncompleteAnonymous({ user, auth, db, rtdb, now, canDelete
   return { handled: true, outcome: 'deleted' };
 }
 
-module.exports = { THIRTY_DAYS_MS, anonymous, hasNickname, lastActivityMillis, eligible,
+module.exports = { THIRTY_DAYS_MS, anonymous, hasNickname, lastActivityMillis, readCleanupActivity, eligible,
   hasAdditionalLinks, cleanupIncompleteAnonymous };
