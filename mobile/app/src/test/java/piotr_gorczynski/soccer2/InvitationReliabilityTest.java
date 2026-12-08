@@ -112,6 +112,56 @@ public class InvitationReliabilityTest {
         assertEquals(R.string.invite_match_active, InvitationErrors.message(model.state.getValue().reason()));
         assertTrue(model.send("opponent", null, null));
     }
+    @Test public void blockedPreferenceShowsExistingMessageAndRestoresSendingControls() {
+        TaskCompletionSource<HttpsCallableResult> task = new TaskCompletionSource<>();
+        SendingHost.gateway = values -> task.getTask();
+        var controller = org.robolectric.Robolectric.buildActivity(SendingHost.class).setup().visible();
+        SendingHost activity = controller.get();
+        activity.findViewById(android.R.id.button1).performClick();
+        FirebaseFunctionsException failure = mock(FirebaseFunctionsException.class);
+        when(failure.getDetails()).thenReturn(Map.of("reason", "invites_blocked"));
+        when(failure.getCode()).thenReturn(FirebaseFunctionsException.Code.PERMISSION_DENIED);
+        when(failure.getMessage()).thenReturn("player_blocked");
+        task.setException(failure); shadowOf(Looper.getMainLooper()).idle();
+        assertEquals("invites_blocked", InvitationSending.model(activity).state.getValue().reason());
+        assertEquals(activity.getString(R.string.user_blocked_invites),
+                org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
+        assertEquals(android.view.View.GONE, activity.findViewById(R.id.inviteSendingOverlay).getVisibility());
+        assertTrue(activity.findViewById(android.R.id.button1).isEnabled());
+        assertNull(shadowOf(activity).getNextStartedActivity());
+        controller.pause().stop().destroy();
+    }
+    @Test public void legacyBlockedInviteMessagesUseTheSameControlledReason() {
+        for (String message : new String[] {"invites_blocked", "Some Player blocked invites"}) {
+            FirebaseFunctionsException failure = mock(FirebaseFunctionsException.class);
+            when(failure.getCode()).thenReturn(FirebaseFunctionsException.Code.FAILED_PRECONDITION);
+            when(failure.getMessage()).thenReturn(message);
+            assertEquals("invites_blocked", InvitationErrors.reason(failure));
+            assertEquals(R.string.user_blocked_invites, InvitationErrors.message(InvitationErrors.reason(failure)));
+        }
+    }
+    @Test public void unavailableAccountAndIndividualBlockDoNotBecomeFriendlyPreferenceErrors() {
+        for (String reason : new String[] {"opponent_unavailable", "account_unavailable", "player_blocked"}) {
+            FirebaseFunctionsException failure = mock(FirebaseFunctionsException.class);
+            when(failure.getDetails()).thenReturn(Map.of("reason", reason));
+            assertEquals(reason, InvitationErrors.reason(failure));
+            assertEquals(R.string.account_no_longer_available, InvitationErrors.message(reason));
+        }
+    }
+    @Test public void blockedPreferenceMessageIsLocalizedInAllTwentySupportedLanguages() {
+        Context context = ApplicationProvider.getApplicationContext();
+        Configuration config = new Configuration(context.getResources().getConfiguration());
+        config.setLocale(Locale.ENGLISH);
+        String english = context.createConfigurationContext(config).getString(R.string.user_blocked_invites);
+        assertEquals("User has blocked invites", english);
+        for (String language : new String[] {"am", "ar", "bn", "my", "fr", "de", "hi", "km", "lo",
+                "mg", "mn", "ne", "fa", "pl", "si", "so", "es", "sw", "ur"}) {
+            config.setLocale(Locale.forLanguageTag(language));
+            String localized = context.createConfigurationContext(config).getString(InvitationErrors.message("invites_blocked"));
+            assertFalse(language, localized.isBlank());
+            assertNotEquals(language, english, localized);
+        }
+    }
     @Test public void clearedSenderCannotNavigateAfterCompletion() {
         TaskCompletionSource<HttpsCallableResult> task = new TaskCompletionSource<>();
         InvitationSendModel model = new InvitationSendModel(values -> task.getTask());
