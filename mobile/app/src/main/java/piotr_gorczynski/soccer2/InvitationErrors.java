@@ -7,7 +7,7 @@ import java.util.Set;
 final class InvitationErrors {
     private InvitationErrors() {}
     static final Set<String> REASONS = Set.of("none", "unknown", "network", "timeout", "temporary_failure",
-            "authentication_required", "opponent_unavailable", "account_unavailable", "opponent_playing",
+            "authentication_required", "opponent_unavailable", "account_unavailable", "invites_blocked", "opponent_playing",
             "opponent_busy", "match_already_active", "match_already_completed", "invitation_pending",
             "invitation_expired", "invitation_cancelled", "invitation_missing", "tournament_not_running",
             "tournament_not_found", "invalid_match_state", "not_participant", "not_match_player",
@@ -22,6 +22,7 @@ final class InvitationErrors {
             if (message.equals("sender_busy")) return "invitation_pending";
             if (message.equals("target_busy")) return "opponent_busy";
             if (message.equals("User account no longer available")) return "opponent_unavailable";
+            if (message.equals("invites_blocked") || message.endsWith(" blocked invites")) return "invites_blocked";
             if (message.equals("Invitation has expired")) return "invitation_expired";
             return switch (failure.getCode()) {
                 case UNAVAILABLE -> "network";
@@ -37,6 +38,7 @@ final class InvitationErrors {
             case "match_already_active" -> R.string.invite_match_active;
             case "match_already_completed" -> R.string.invite_match_completed;
             case "opponent_playing", "opponent_busy" -> R.string.target_player_busy;
+            case "invites_blocked" -> R.string.user_blocked_invites;
             case "opponent_unavailable", "account_unavailable", "player_blocked" -> R.string.account_no_longer_available;
             case "invitation_pending" -> R.string.invite_already_sent;
             case "invitation_expired" -> R.string.invite_expired;

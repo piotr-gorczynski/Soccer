@@ -66,6 +66,45 @@ const context = uid => ({ auth: { uid } });
 const data = { toUid: 'b', tournamentId: 'cup', matchPath: 'tournaments/cup/matches/m' };
 const reason = expected => error => error.details?.reason === expected;
 
+test('friendly invite preference returns a distinct reason and localized legacy-client contract', async () => {
+  const f = fixture(); f.records.get('users/b').blockInviteFriend = true;
+  await assert.rejects(f.api.create({ toUid: 'b' }, context('a')), error => {
+    assert.equal(error.code, 'permission-denied');
+    assert.equal(error.message, 'player_blocked');
+    assert.equal(error.details.reason, 'invites_blocked');
+    return true;
+  });
+  assert.equal([...f.records.keys()].some(k => k.startsWith('invitations/')), false);
+  assert.equal(f.records.get('users/a').invitationRevision, undefined);
+  assert.deepEqual(f.events.map(e => [e.stage, e.outcome, e.reason]), [['created', 'failure', 'invites_blocked']]);
+});
+
+test('friendly invite preference also retains a distinct error during acceptance', async () => {
+  const f = fixture(), created = await f.api.create({ toUid: 'b' }, context('a'));
+  f.records.get('users/b').blockInviteFriend = true;
+  await assert.rejects(f.api.accept({ invitationId: created.inviteId }, context('b')), reason('invites_blocked'));
+  assert.equal(f.records.get('invitations/' + created.inviteId).status, 'pending');
+  assert.equal([...f.records.keys()].some(k => k.startsWith('matches/')), false);
+});
+
+test('tournament invitations ignore the friendly-invite preference as before', async () => {
+  const f = fixture(); f.records.get('users/b').blockInviteFriend = true;
+  const created = await f.api.create(data, context('a'));
+  await f.api.accept({ invitationId: created.inviteId }, context('b'));
+  assert.equal(f.records.get(data.matchPath).status, 'active');
+});
+
+test('unavailable accounts and individual player blocks keep separate existing reasons', async () => {
+  for (const deleted of [false, true]) {
+    const f = fixture();
+    if (deleted) f.records.set('users/b', { accountDeleted: true, blockInviteFriend: true });
+    else f.records.delete('users/b');
+    await assert.rejects(f.api.create({ toUid: 'b' }, context('a')), reason('opponent_unavailable'));
+  }
+  const f = fixture(); f.records.set('users/b/blocks/a', {});
+  await assert.rejects(f.api.create({ toUid: 'b' }, context('a')), reason('player_blocked'));
+});
+
 test('create, inspect and accept initialize one match and five-minute invitation', async () => {
   const f = fixture();
   const created = await f.api.create(data, context('a'));
