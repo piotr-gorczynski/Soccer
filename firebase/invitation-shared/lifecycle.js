@@ -22,7 +22,11 @@ function handlers({ db, Timestamp, FieldValue, HttpsError, log = () => {} }) {
     const [sender, recipient] = await Promise.all(refs.map(ref => tx.get(ref)));
     if (!sender.exists || sender.get('accountDeleted') === true) fail('account_unavailable');
     if (!recipient.exists || recipient.get('accountDeleted') === true) fail('opponent_unavailable');
-    if (!tournamentId && recipient.get('blockInviteFriend') === true) fail('opponent_unavailable');
+    // Keep a distinct controlled reason. Published legacy clients recognize
+    // PERMISSION_DENIED/player_blocked and render their existing localized text.
+    if (!tournamentId && recipient.get('blockInviteFriend') === true) {
+      fail('invites_blocked', 'permission-denied', 'player_blocked');
+    }
     const blocks = await Promise.all([tx.get(refs[0].collection('blocks').doc(to)), tx.get(refs[1].collection('blocks').doc(from))]);
     if (blocks.some(doc => doc.exists)) fail('player_blocked', 'permission-denied');
     return refs;
