@@ -447,4 +447,5 @@
     <string name="help_refresh">ផ្ទុកឡើងវិញ</string>
     <string name="help_unknown_date">មិនមានកាលបរិច្ឆេទ</string>
     <string name="sending_invitation">កំពុងផ្ញើការអញ្ជើញ…</string>
+    <string name="invite_opponent_unreachable">អ្នកលេងនេះមិនអាចទទួលការអញ្ជើញនៅពេលនេះបានទេ។</string>
 </resources>

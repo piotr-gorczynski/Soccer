@@ -5,7 +5,7 @@ const id = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(v
 const millis = value => typeof value?.toMillis === 'function' ? value.toMillis() : NaN;
 const source = value => ['back', 'button', 'timer', 'scheduler'].includes(value) ? value : 'unknown';
 
-function handlers({ db, Timestamp, FieldValue, HttpsError, log = () => {} }) {
+function handlers({ db, Timestamp, FieldValue, HttpsError, readPresence = async () => null, log = () => {} }) {
   const fail = (reason, code = 'failed-precondition', legacy = reason) => {
     throw new HttpsError(code, legacy, { reason });
   };
@@ -68,6 +68,16 @@ function handlers({ db, Timestamp, FieldValue, HttpsError, log = () => {} }) {
       const now = Timestamp.now();
       const refs = await people(tx, from, to, tournamentId);
       if (tournamentId) scheduled((await tournamentMatch(tx, tournamentId, matchPath, from, to, now)).data);
+      // Presence is authoritative RTDB state; Last seen/heartbeat is not online.
+      // Never accept client-supplied reachability or log notification addresses.
+      const recipient = await tx.get(refs[1]);
+      const invalidPush = ['NotRegistered', 'InvalidRegistration',
+        'messaging/registration-token-not-registered', 'messaging/installation-id-not-registered',
+        'messaging/invalid-registration-token'].includes(recipient.get('fcmErrorType'));
+      const pushAvailable = !invalidPush && ['fcmInstallationId', 'fcmToken'].some(field =>
+        typeof recipient.get(field) === 'string' && recipient.get(field).trim().length > 0);
+      if (!pushAvailable && (await readPresence(to))?.state !== 'online') fail('opponent_unreachable');
+
       const pending = uid => db.collection('invitations').where('from', '==', uid).where('status', '==', 'pending').where('expireAt', '>', now).limit(1);
       const own = await tx.get(pending(from));
       if (!own.empty) {

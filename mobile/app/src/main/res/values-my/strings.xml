@@ -447,4 +447,5 @@
     <string name="help_refresh">ပြန်လည်ဖွင့်ရန်</string>
     <string name="help_unknown_date">ရက်စွဲမရှိပါ</string>
     <string name="sending_invitation">ဖိတ်ကြားချက် ပို့နေသည်…</string>
+    <string name="invite_opponent_unreachable">ဤကစားသမားသည် ယခု ဖိတ်ကြားချက်များကို လက်ခံရရှိနိုင်ခြင်း မရှိပါ။</string>
 </resources>

@@ -482,4 +482,5 @@
     <string name="help_refresh">Aktualisieren</string>
     <string name="help_unknown_date">Datum nicht verfügbar</string>
     <string name="sending_invitation">Einladung wird gesendet…</string>
+    <string name="invite_opponent_unreachable">Dieser Spieler kann derzeit keine Einladungen empfangen.</string>
 </resources>

@@ -428,4 +428,5 @@
     <string name="help_refresh">تحديث</string>
     <string name="help_unknown_date">التاريخ غير متاح</string>
     <string name="sending_invitation">جارٍ إرسال الدعوة…</string>
+    <string name="invite_opponent_unreachable">لا يستطيع هذا اللاعب تلقي الدعوات الآن.</string>
 </resources>

@@ -83,12 +83,36 @@ public class MatchAdapterTest {
         adapter.onBindViewHolder(holder,0,java.util.Collections.singletonList("presence"));
         assertEquals(context.getString(R.string.presence_unavailable),holder.presence.getText().toString());
         assertEquals(android.view.View.VISIBLE,holder.inviteBtn.getVisibility());
-        assertEquals(context.getString(R.string.invite_unknown_hint),holder.availability.getText().toString());
+        assertEquals(context.getString(R.string.invite_opponent_unreachable),holder.availability.getText().toString());
         cache(adapter,"presCache","online");
         adapter.onBindViewHolder(holder,0,java.util.Collections.singletonList("presence"));
         assertEquals(context.getString(R.string.presence_online),holder.presence.getText().toString());
     }
 
+    @Test public void offlineInviteTracksPushAndPresenceChanges() throws Exception {
+        Context context=RuntimeEnvironment.getApplication();
+        MatchAdapter adapter=new MatchAdapter(context,"self","tournament");
+        MatchAdapter.VH holder=adapter.onCreateViewHolder(new FrameLayout(context),0);
+        holder.oppUid="technical-uid"; holder.snap=mock(DocumentSnapshot.class);
+        when(holder.snap.getString("status")).thenReturn("scheduled");
+        cache(adapter,"presCache","offline");
+        adapter.onBindViewHolder(holder,0,java.util.List.of("presence"));
+        assertFalse(holder.inviteBtn.isEnabled());
+        Field field=MatchAdapter.class.getDeclaredField("pushAvailable"); field.setAccessible(true);
+        Map<String,Boolean> push=(Map<String,Boolean>)field.get(adapter);
+        push.put("technical-uid",true);
+        adapter.onBindViewHolder(holder,0,java.util.List.of("nickname"));
+        assertTrue(holder.inviteBtn.isEnabled());
+        push.put("technical-uid",false);
+        adapter.onBindViewHolder(holder,0,java.util.List.of("nickname"));
+        assertFalse(holder.inviteBtn.isEnabled());
+        cache(adapter,"presCache","online");
+        adapter.onBindViewHolder(holder,0,java.util.List.of("presence"));
+        assertTrue(holder.inviteBtn.isEnabled());
+        cache(adapter,"presCache","active");
+        adapter.onBindViewHolder(holder,0,java.util.List.of("presence"));
+        assertFalse(holder.inviteBtn.isEnabled());
+    }
     @Test public void lastSeenRequiresUsableTimestamp() throws Exception {
         assertFalse(MatchAdapter.usableHeartbeat(null));
         assertFalse(MatchAdapter.usableHeartbeat(0L));
