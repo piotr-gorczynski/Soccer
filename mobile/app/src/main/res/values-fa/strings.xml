@@ -428,4 +428,5 @@
     <string name="help_refresh">تازه‌سازی</string>
     <string name="help_unknown_date">تاریخ در دسترس نیست</string>
     <string name="sending_invitation">در حال ارسال دعوت…</string>
+    <string name="invite_opponent_unreachable">این بازیکن در حال حاضر نمی‌تواند دعوت دریافت کند.</string>
 </resources>

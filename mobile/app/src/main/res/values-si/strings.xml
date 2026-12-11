@@ -447,4 +447,5 @@
     <string name="help_refresh">නැවුම් කරන්න</string>
     <string name="help_unknown_date">දිනය නොමැත</string>
     <string name="sending_invitation">ආරාධනය යවමින්…</string>
+    <string name="invite_opponent_unreachable">මෙම ක්‍රීඩකයාට දැන් ආරාධනා ලැබිය නොහැක.</string>
 </resources>

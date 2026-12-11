@@ -80,6 +80,7 @@ public class MatchAdapter
     private final String tournamentId;
     private String tournamentName;
     private boolean showOutcome = false;
+    private final Map<String, Boolean> pushAvailable = new HashMap<>();
     private final Map<String, Boolean> unavailable = new HashMap<>();
 
     /** return position of the doc that already has this ID, or -1 if none */
@@ -138,6 +139,11 @@ public class MatchAdapter
             if (match == null && position != RecyclerView.NO_POSITION) match = matches.get(position);
             if (match == null || !(context instanceof androidx.appcompat.app.AppCompatActivity activity)) return;
             String opponent = myUid.equals(match.getString("player0")) ? match.getString("player1") : match.getString("player0");
+            if (!InvitationAvailability.canInvite(match.getString("status"), presCache.get(opponent),
+                    Boolean.TRUE.equals(pushAvailable.get(opponent)), Boolean.TRUE.equals(unavailable.get(opponent)))) {
+                bindAvailability(h, match.getString("status"), presCache.get(opponent));
+                return;
+            }
             InvitationSending.send(activity, opponent, tournamentId, match.getReference().getPath());
         });
 
@@ -165,6 +171,9 @@ public class MatchAdapter
 
             nameListeners.put(oppUid, FirebaseFirestore.getInstance().collection("users").document(oppUid)
                     .addSnapshotListener((d, error) -> {
+                        pushAvailable.put(oppUid, error == null && d != null && d.exists()
+                                && InvitationAvailability.pushAvailable(d.getString("fcmInstallationId"),
+                                d.getString("fcmToken"), d.getString("fcmErrorType")));
                         unavailable.put(oppUid, error == null && d != null && (!d.exists() || Boolean.TRUE.equals(d.get("accountDeleted"))));
                         String n = error != null || d == null
                                 ? null : UserDisplayName.from(d);
@@ -419,6 +428,8 @@ public class MatchAdapter
         for (com.google.firebase.firestore.ListenerRegistration listener : nameListeners.values()) listener.remove();
         nameListeners.clear();
         nickCache.clear();
+        pushAvailable.clear();
+        unavailable.clear();
         presCache.clear();
         hbCache.clear();
     }
@@ -500,9 +511,9 @@ public class MatchAdapter
 
     private void bindAvailability(VH holder, String status, String presence) {
         boolean blocked = Boolean.TRUE.equals(unavailable.get(holder.oppUid));
-        int explanation = InvitationAvailability.explanation(status, presence, blocked);
+        int explanation = InvitationAvailability.explanation(status, presence, Boolean.TRUE.equals(pushAvailable.get(holder.oppUid)), blocked);
         holder.inviteBtn.setVisibility(View.VISIBLE);
-        holder.inviteBtn.setEnabled(InvitationAvailability.canInvite(status, blocked));
+        holder.inviteBtn.setEnabled(InvitationAvailability.canInvite(status, presence, Boolean.TRUE.equals(pushAvailable.get(holder.oppUid)), blocked));
         if (holder.availability != null) {
             holder.availability.setText(explanation);
             holder.availability.setVisibility(View.VISIBLE);

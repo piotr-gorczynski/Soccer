@@ -7,7 +7,7 @@ import java.util.Set;
 final class InvitationErrors {
     private InvitationErrors() {}
     static final Set<String> REASONS = Set.of("none", "unknown", "network", "timeout", "temporary_failure",
-            "authentication_required", "opponent_unavailable", "account_unavailable", "invites_blocked", "opponent_playing",
+            "authentication_required", "opponent_unreachable", "opponent_unavailable", "account_unavailable", "invites_blocked", "opponent_playing",
             "opponent_busy", "match_already_active", "match_already_completed", "invitation_pending",
             "invitation_expired", "invitation_cancelled", "invitation_missing", "tournament_not_running",
             "tournament_not_found", "invalid_match_state", "not_participant", "not_match_player",
@@ -38,6 +38,7 @@ final class InvitationErrors {
             case "match_already_active" -> R.string.invite_match_active;
             case "match_already_completed" -> R.string.invite_match_completed;
             case "opponent_playing", "opponent_busy" -> R.string.target_player_busy;
+            case "opponent_unreachable" -> R.string.invite_opponent_unreachable;
             case "invites_blocked" -> R.string.user_blocked_invites;
             case "opponent_unavailable", "account_unavailable", "player_blocked" -> R.string.account_no_longer_available;
             case "invitation_pending" -> R.string.invite_already_sent;

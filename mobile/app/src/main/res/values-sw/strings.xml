@@ -447,4 +447,5 @@
     <string name="help_refresh">Onyesha upya</string>
     <string name="help_unknown_date">Tarehe haipatikani</string>
     <string name="sending_invitation">Inatuma mwaliko…</string>
+    <string name="invite_opponent_unreachable">Mchezaji huyu hawezi kupokea mialiko kwa sasa.</string>
 </resources>

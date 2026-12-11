@@ -13,6 +13,7 @@ function fixture() {
     'tournaments/cup/matches/m': { player0: 'a', player1: 'b', status: 'scheduled' },
   }));
   const events = [];
+  const presence = { state: "online" };
   function doc(path) {
     return { path, id: path.split('/').at(-1), collection: name => collection(path + '/' + name),
       get: async () => snapshot(path) };
@@ -58,9 +59,9 @@ function fixture() {
       tail = request.catch(() => {});
       return request;
     } };
-  const api = handlers({ db, HttpsError, Timestamp: { now: () => timestamp(time), fromMillis: timestamp },
+  const api = handlers({ db, HttpsError, readPresence: async () => { if (presence.fail) throw new Error("test read failed"); return presence; }, Timestamp: { now: () => timestamp(time), fromMillis: timestamp },
     FieldValue: { serverTimestamp: () => timestamp(time), increment: n => n }, log: (event, values) => events.push(values) });
-  return { api, records, events, advance: n => time += n, db };
+  return { api, records, events, presence, advance: n => time += n, db };
 }
 const context = uid => ({ auth: { uid } });
 const data = { toUid: 'b', tournamentId: 'cup', matchPath: 'tournaments/cup/matches/m' };
@@ -223,4 +224,40 @@ test('both deployment packaging and local entrypoints use canonical helper', () 
     assert.equal(require(`../functions/${name}/lifecycle`).handlers, handlers);
     assert.match(fs.readFileSync(path.join(__dirname, '../../gcp/cloud-build/deploy_' + name.replaceAll('-', '_') + '.yaml'), 'utf8'), /invitation-shared\/lifecycle.js/);
   }
+});
+
+for (const tournament of [false, true]) {
+ test(`offline opponent without push is rejected without writes (${tournament})`, async () => {
+  const f=fixture(); f.presence.state='offline';
+  await assert.rejects(f.api.create(tournament ? data : {toUid:'b',online:true},context('a')),reason('opponent_unreachable'));
+  assert.equal([...f.records.keys()].some(k=>k.startsWith('invitations/')),false);
+  assert.equal(f.records.get('users/a').invitationRevision,undefined);
+ });
+ for (const field of ['fcmInstallationId','fcmToken']) {
+  test(`offline opponent with usable ${field} can be invited (${tournament})`,async()=>{
+   const f=fixture(); f.presence.state='offline'; f.records.get('users/b')[field]='test-address';
+   assert.ok((await f.api.create(tournament ? data : {toUid:'b'},context('a'))).inviteId);
+  });
+ }
+}
+for(const error of ['NotRegistered','InvalidRegistration','messaging/registration-token-not-registered','messaging/installation-id-not-registered','messaging/invalid-registration-token']) {
+ test(`invalid push registration is rejected: ${error}`,async()=>{
+  const f=fixture(); f.presence.state='offline'; Object.assign(f.records.get('users/b'),{fcmToken:'stale',fcmErrorType:error});
+  await assert.rejects(f.api.create(data,context('a')),reason('opponent_unreachable'));
+ });
+}
+test('online opponent without push remains reachable; accepting does not require push',async()=>{
+ const f=fixture(); const created=await f.api.create(data,context('a')); f.presence.state='offline';
+ assert.ok((await f.api.accept({invitationId:created.inviteId},context('b'))).matchPath);
+});
+
+test('presence failure fails closed without writes',async()=>{
+ const f=fixture(); f.presence.fail=true;
+ await assert.rejects(f.api.create(data,context('a')),reason('temporary_failure'));
+ assert.equal([...f.records.keys()].some(k=>k.startsWith('invitations/')),false);
+});
+test('blank push and last heartbeat alone do not make an offline opponent reachable',async()=>{
+ const f=fixture(); Object.assign(f.presence,{state:'offline',last_heartbeat:1000000});
+ Object.assign(f.records.get('users/b'),{fcmToken:'  ',fcmInstallationId:''});
+ await assert.rejects(f.api.create(data,context('a')),reason('opponent_unreachable'));
 });

@@ -12,7 +12,7 @@ before(async () => {
   const { initializeApp } = require('firebase-admin/app');
   const store = require('firebase-admin/firestore'); Timestamp = store.Timestamp;
   app = initializeApp({ projectId }, 'invitation-integration'); db = store.getFirestore(app);
-  api = handlers({ db, Timestamp, FieldValue: store.FieldValue, HttpsError });
+  api = handlers({ db, readPresence: async () => ({state: "online"}), Timestamp, FieldValue: store.FieldValue, HttpsError });
 });
 beforeEach(async () => {
   if (!enabled) return;

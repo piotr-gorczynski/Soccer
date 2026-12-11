@@ -169,15 +169,24 @@ public class InvitationReliabilityTest {
         task.setResult(result("late")); shadowOf(Looper.getMainLooper()).idle();
         assertNull(model.state.getValue().inviteId());
     }
-    @Test public void offlineAndUnknownPlayersRemainInvitableButActiveMatchesDoNot() {
+    @Test public void offlinePlayersRequirePushButOnlinePlayersDoNot() {
         for (String presence : new String[] {"online", "active", "offline", "unknown", null}) {
-            assertTrue(InvitationAvailability.canInvite("scheduled", false));
-            assertNotEquals(0, InvitationAvailability.explanation("scheduled", presence, false));
+            assertTrue(InvitationAvailability.canInvite("scheduled", presence, true, false));
+            assertEquals("online".equals(presence), InvitationAvailability.canInvite("scheduled", presence, false, false));
+            assertNotEquals(0, InvitationAvailability.explanation("scheduled", presence, false, false));
         }
-        assertFalse(InvitationAvailability.canInvite("active", false));
-        assertFalse(InvitationAvailability.canInvite("playing", false));
-        assertFalse(InvitationAvailability.canInvite("completed", false));
-        assertFalse(InvitationAvailability.canInvite("scheduled", true));
+        assertFalse(InvitationAvailability.canInvite("active", "online", true, false));
+        assertFalse(InvitationAvailability.canInvite("playing", "online", true, false));
+        assertFalse(InvitationAvailability.canInvite("completed", "online", true, false));
+        assertFalse(InvitationAvailability.canInvite("scheduled", "online", true, true));
+    }
+    @Test public void invalidPushRegistrationAndErrorAreControlled() {
+        assertFalse(InvitationAvailability.pushAvailable(null, "  ", null));
+        assertFalse(InvitationAvailability.pushAvailable("stale", null, "NotRegistered"));
+        assertTrue(InvitationAvailability.pushAvailable("valid", null, null));
+        assertTrue(InvitationAvailability.pushAvailable(null, "valid", null));
+        assertEquals(R.string.invite_opponent_unreachable, InvitationErrors.message("opponent_unreachable"));
+        assertEquals(R.string.invite_opponent_unreachable, InvitationAvailability.explanation("scheduled", "offline", false, false));
     }
     @Test public void countdownUsesServerAnchorAndElapsedTimeNotWallClock() {
         InvitationClock clock = new InvitationClock();
