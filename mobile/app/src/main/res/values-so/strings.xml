@@ -447,4 +447,5 @@
     <string name="help_refresh">Cusboonaysii</string>
     <string name="help_unknown_date">Taariikh lama hayo</string>
     <string name="sending_invitation">Martiqaadka waa la dirayaa…</string>
+    <string name="invite_opponent_unreachable">Ciyaaryahankan hadda ma heli karo casuumaado.</string>
 </resources>
