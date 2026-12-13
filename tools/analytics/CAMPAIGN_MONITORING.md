@@ -250,3 +250,6 @@ Use actual future production rollout time as the new consent measurement baselin
 keep markets and versions separate. Google Ads attribution still unverified until
 genuine production traffic, completed GA4 processing/BQ export and Ads attribution.
 No campaign/conversion/budget changes made. No backend deployment required.
+
+
+13 December 15:08 Warsaw: approved Global DEV code 74 published to Internal testing only. Normal 17.37 / 17.37-BD production candidate is now code 75; production still 17.36 / 17.36-BD (72). Internal update verification pending USB recovery. This is not a new production measurement baseline and does not verify Ads attribution.

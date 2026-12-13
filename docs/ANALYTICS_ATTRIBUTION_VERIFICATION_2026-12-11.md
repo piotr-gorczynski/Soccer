@@ -1001,3 +1001,41 @@ This completes Global DEV registration functionality, not BD registration.
 
 Owner's ACCEPT refers to tournament regulation only. It is not approval to upload
 or distribute AAB 74. That artifact remains local and awaiting separate approval.
+
+
+## Approved Internal testing release — 13 December 2026, 15:08 Warsaw
+
+Owner explicitly approved upload and distribution of AAB 74 only through Global
+Internal testing. Uploaded the previously hash-verified artifact (CDA882B3...491DC13)
+and published release 4, name `74 DEV ONLY - INTERNAL - Upgrade consent test`,
+track 4701642469766990532, Global app 4973134557844914625. Play confirmed
+Available to internal testers, one version code. Previous code 73 was excluded
+from the new release. No tester list, production track or backend was changed.
+Only validation warning: missing native symbols; Java ReTrace mapping attached.
+
+Code 74 is now consumed by DEV. Fresh catalogs showed Global highest 74 and BD
+highest 72; no 75 listed. Both normal production configurations now use code 75,
+retaining 17.37 / 17.37-BD. Recheck availability immediately before future upload.
+The Internal AAB 74 remains unchanged and is never a production artifact.
+
+Before update on SM-A505FN: installed Play code 73, package Android UID unchanged
+from original installation, firstInstallTime 13 December 10:12:47, nickname
+Player4S4D5S; Midnight Madness Cup showed 3/10, Join disabled/Leave enabled.
+Settings baseline: English; friend-invitation block off; privacy consent switch
+off; animations, possible moves and game tips on. No setting or user decision
+was changed to prepare the update. Exact Firebase account UID was not exported.
+
+Opened the real Store's Internal-testing app sheet and pressed Update, never
+Uninstall. Store displayed Pending/Play Protect. ADB then stopped responding and
+a targeted reconnect left SM-A505FN absent from inventory. Owner was asked to
+reconnect/unlock only that device. This is NOT a passed upgrade test: installed
+version, retained authentication/settings/consent/age/FCM and early-startup
+Analytics must still be inspected after connectivity is restored. SM-A405FN
+was not used. No data clear, uninstall, device reboot or age bypass was performed.
+Temporary Global DEV Analytics diagnostics remain enabled pending this test;
+restore debug app .none. and FA empty after completion (FA-SVC was VERBOSE already).
+
+Release blockers remain upgrade verification (including persisted-enabled case),
+external-provider logins and genuine regional/parental evidence. Global DEV
+registration functionality passed earlier after owner acceptance. Actual Google
+Ads attribution remains a distinct post-release task on genuine production traffic.
