@@ -115,3 +115,8 @@ docs/RELEASE_17.37_FINAL_VERIFICATION.md. No production readiness declaration.
 Global Internal code74 normal Facebook and Google sign-in passed physically on
 SM-A505FN, including subsequent FCM registration/presence restoration. Email and
 remaining regional/parental/upgrade-enabled-state gaps remain explicitly open.
+
+
+Global email/password authentication and Terms/nickname onboarding physically
+completed on code74 with DEV Auth/Firestore/FCM confirmation. Nickname required
+one retry; the first-attempt reason is unresolved. See final verification report.

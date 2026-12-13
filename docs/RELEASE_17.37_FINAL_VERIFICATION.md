@@ -269,3 +269,33 @@ this adult test account. Email sign-in and BD-specific external-provider physica
 coverage remain unverified. Other open items: physical upgrade starting with a
 persisted enabled collection flag, genuine regional NOT_REQUIRED and live parental
 scenarios. Actual production attribution remains a separate post-release check.
+
+
+## Normal email/password authentication and onboarding — physical completion
+
+Global DEV Internal code74, Samsung SM-A505FN. Owner registered an email/password
+DEV account and completed the verification email. Read-only Firebase Admin lookup
+confirmed password provider, emailVerified=true and disabled=false. Owner then
+pressed normal Log in; Auth metadata showed a new sign-in, and DEV profile existed
+with method=email. At that checkpoint Terms/nickname were still incomplete: do not
+confuse successful credential authentication with complete onboarding.
+
+Owner accepted Terms manually. Assistant confirmed suggested nickname PlayerAK7VSF.
+The first attempt returned to the nickname screen and a subsequent profile read
+still lacked nickname. One retry completed successfully and returned to Menu.
+Exact first-attempt failure reason was not captured; no cause or timing claim is
+made. This case passed with one retry, not as an uninterrupted first-attempt test.
+
+Final Account UI: PlayerAK7VSF, Login method: email. Independent DEV Auth/Firestore
+read: verified active password account, nickname PlayerAK7VSF, method=email,
+termsAccepted=true, usable FCM registration present, no fcmErrorType. Logs showed
+FCM registration, FID save and presence restoration. No raw FCM target, password,
+Firebase UID or verification link exported. FCM device delivery and GA4 receipt
+are not established by registration/profile evidence. Account remains signed in.
+
+Global normal Facebook, Google and Email functional paths now have physical
+success evidence on this device. A further email logout/re-login after nickname
+completion has not been performed, nor have equivalent BD provider paths. Still
+open: physical update starting with persisted collection=true, genuine regional
+NOT_REQUIRED and live parental states; production acquisition attribution remains
+a distinct post-release task. No application/backend changes or deployment made.
