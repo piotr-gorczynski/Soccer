@@ -27,10 +27,13 @@ import static org.mockito.Mockito.*;
 public class AuthFailureReportingTest {
     @Test public void reportsSdkCodeWithoutOriginalMessageOrCause() {
         Context context = mock(Context.class);
+        when(context.getApplicationContext()).thenReturn(context);
         FirebaseAnalytics analytics = mock(FirebaseAnalytics.class);
         FirebaseCrashlytics crashes = mock(FirebaseCrashlytics.class);
         try (MockedStatic<FirebaseAnalytics> sdk = mockStatic(FirebaseAnalytics.class);
-             MockedStatic<FirebaseCrashlytics> crashSdk = mockStatic(FirebaseCrashlytics.class)) {
+             MockedStatic<FirebaseCrashlytics> crashSdk = mockStatic(FirebaseCrashlytics.class);
+             MockedStatic<AnalyticsRuntime> runtime = mockStatic(AnalyticsRuntime.class)) {
+            runtime.when(() -> AnalyticsRuntime.forEvents(context)).thenReturn(analytics);
             sdk.when(() -> FirebaseAnalytics.getInstance(context)).thenReturn(analytics);
             crashSdk.when(FirebaseCrashlytics::getInstance).thenReturn(crashes);
             AnalyticsManager manager = new AnalyticsManager(context);
@@ -69,10 +72,13 @@ public class AuthFailureReportingTest {
 
     @Test public void successEventNormalizesAllProvidersAndDoesNotImplySignup() {
         Context context = mock(Context.class);
+        when(context.getApplicationContext()).thenReturn(context);
         FirebaseAnalytics analytics = mock(FirebaseAnalytics.class);
         FirebaseCrashlytics crashes = mock(FirebaseCrashlytics.class);
         try (MockedStatic<FirebaseAnalytics> sdk = mockStatic(FirebaseAnalytics.class);
-             MockedStatic<FirebaseCrashlytics> crashSdk = mockStatic(FirebaseCrashlytics.class)) {
+             MockedStatic<FirebaseCrashlytics> crashSdk = mockStatic(FirebaseCrashlytics.class);
+             MockedStatic<AnalyticsRuntime> runtime = mockStatic(AnalyticsRuntime.class)) {
+            runtime.when(() -> AnalyticsRuntime.forEvents(context)).thenReturn(analytics);
             sdk.when(() -> FirebaseAnalytics.getInstance(context)).thenReturn(analytics);
             crashSdk.when(FirebaseCrashlytics::getInstance).thenReturn(crashes);
             AnalyticsManager manager = new AnalyticsManager(context);
@@ -93,6 +99,7 @@ public class AuthFailureReportingTest {
 
     @Test public void verifiedEmailSignInDefersEventEvenWithProfileReadFallback() {
         Context context = mock(Context.class);
+        when(context.getApplicationContext()).thenReturn(context);
         SoccerApp app = mock(SoccerApp.class);
         AnalyticsManager analytics = mock(AnalyticsManager.class);
         FirebaseAuth auth = mock(FirebaseAuth.class);
@@ -126,6 +133,7 @@ public class AuthFailureReportingTest {
 
     @Test public void emailFailurePreservesSdkErrorAndNotifiesUiOnce() {
         Context context = mock(Context.class);
+        when(context.getApplicationContext()).thenReturn(context);
         SoccerApp app = mock(SoccerApp.class);
         AnalyticsManager analytics = mock(AnalyticsManager.class);
         FirebaseAuth auth = mock(FirebaseAuth.class);

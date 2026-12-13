@@ -1,0 +1,9 @@
+<en-GB>
+📩 Invite is disabled for offline players who cannot receive notifications.
+✅ Clearer messages when a player cannot receive or has blocked invitations.
+</en-GB>
+
+<bn-BD>
+📩 অফলাইনে থাকা খেলোয়াড় বিজ্ঞপ্তি পেতে না পারলে আমন্ত্রণের বোতাম নিষ্ক্রিয় থাকবে।
+✅ কোনো খেলোয়াড় আমন্ত্রণ পেতে না পারলে বা আমন্ত্রণ বন্ধ করে রাখলে আরও স্পষ্ট বার্তা দেখানো হবে।
+</bn-BD>

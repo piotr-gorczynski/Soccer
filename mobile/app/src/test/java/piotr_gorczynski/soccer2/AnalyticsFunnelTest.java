@@ -152,7 +152,9 @@ public class AnalyticsFunnelTest {
         when(context.getApplicationContext()).thenReturn(org.robolectric.RuntimeEnvironment.getApplication());
         FirebaseAnalytics sdk=mock(FirebaseAnalytics.class);
         try (MockedStatic<FirebaseAnalytics> analytics=mockStatic(FirebaseAnalytics.class);
-             MockedStatic<FirebaseCrashlytics> crashes=mockStatic(FirebaseCrashlytics.class)) {
+             MockedStatic<FirebaseCrashlytics> crashes=mockStatic(FirebaseCrashlytics.class);
+             MockedStatic<AnalyticsRuntime> runtime=mockStatic(AnalyticsRuntime.class)) {
+            runtime.when(()->AnalyticsRuntime.forEvents(context.getApplicationContext())).thenReturn(sdk);
             analytics.when(()->FirebaseAnalytics.getInstance(context)).thenReturn(sdk);
             crashes.when(FirebaseCrashlytics::getInstance).thenReturn(mock(FirebaseCrashlytics.class));
             AnalyticsManager manager=new AnalyticsManager(context);

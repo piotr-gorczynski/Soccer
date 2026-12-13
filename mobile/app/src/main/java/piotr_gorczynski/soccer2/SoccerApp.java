@@ -133,8 +133,8 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
         if (GlobalAgePolicy.applies()) {
             FacebookSdk.setAutoLogAppEventsEnabled(false);
             FacebookSdk.setAdvertiserIDCollectionEnabled(false);
-            ConsentUtils.updateFirebaseAnalyticsConsent(this);
         }
+        ConsentUtils.updateFirebaseAnalyticsConsent(this);
 
         // Migrate old preference values to new ones (must run before any UI is shown)
         // V1: Migration from old android_level values (1, 10, 30) to (0.1, 3, 10)
@@ -992,7 +992,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
                             "TAG_Soccer",
                             getClass().getSimpleName() + ".requestConsent: consent info updated. form available=" + consentInformation.isConsentFormAvailable()
                     );
-                    ConsentUtils.updateFirebaseAnalyticsConsent(activity);
+                    ConsentUtils.onUmpConsentUpdated(activity);
                     if (!isStartupConsentWindowReady(activity)) {
                         Log.d(TAG, getClass().getSimpleName() + ".requestConsent: activity stopped before form load; deferring");
                         consentRequestInProgress.set(false);
@@ -1050,7 +1050,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
                                     + (personalised ? "PERSONALISED" : "NPA"));
                     
                     // Update Firebase Analytics consent (supports both EEA and US regulations)
-                    ConsentUtils.updateFirebaseAnalyticsConsent(activity);
+                    ConsentUtils.onUmpConsentUpdated(activity);
                 });
     }
 
@@ -1093,7 +1093,7 @@ public class SoccerApp extends Application implements DefaultLifecycleObserver {
                                                 .edit().putBoolean("personalised_ads", personalised).apply();
                                         
                                         // Update Firebase Analytics consent (supports both EEA and US regulations)
-                                        ConsentUtils.updateFirebaseAnalyticsConsent(activity);
+                                        ConsentUtils.onUmpConsentUpdated(activity);
                                     }
                                     finishStartupConsent(activity);
                                 });

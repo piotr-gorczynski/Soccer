@@ -222,17 +222,7 @@ public class AnalyticsManager {
             if (next == firebaseAnalytics) return;
             firebaseAnalytics = next;
             if (next == null) return;
-            // Build metadata is available before login, including for automatic events.
-            Bundle defaults = new Bundle();
-            defaults.putString("app_variant", BuildConfig.FLAVOR_market);
-            defaults.putLong("funnel_schema", isBangladesh() ? 2 : 1);
-            defaults.putString("app_environment", BuildConfig.FLAVOR_environment);
-            defaults.putString("app_build_type", BuildConfig.BUILD_TYPE);
-            firebaseAnalytics.setDefaultEventParameters(defaults);
-            firebaseAnalytics.setUserProperty("app_variant", BuildConfig.FLAVOR_market);
-            firebaseAnalytics.setUserProperty("app_environment", BuildConfig.FLAVOR_environment);
-            firebaseAnalytics.setUserProperty("app_build_type", BuildConfig.BUILD_TYPE);
-            firebaseAnalytics.setUserProperty("app_version", BuildConfig.VERSION_NAME);
+            applyBuildMetadata(firebaseAnalytics);
         } catch (Exception e) {
             Log.e(TAG, "AnalyticsManager: Failed to initialize Firebase services", e);
             // This should not happen, but in case of any initialization issues
@@ -241,6 +231,21 @@ public class AnalyticsManager {
         }
     }
     
+    /** Configure permitted automatic events before collection is enabled. */
+    static void applyBuildMetadata(FirebaseAnalytics analytics) {
+        // Build metadata is available before login, including for automatic events.
+        Bundle defaults = new Bundle();
+        defaults.putString("app_variant", BuildConfig.FLAVOR_market);
+        defaults.putLong("funnel_schema", isBangladesh() ? 2 : 1);
+        defaults.putString("app_environment", BuildConfig.FLAVOR_environment);
+        defaults.putString("app_build_type", BuildConfig.BUILD_TYPE);
+        analytics.setDefaultEventParameters(defaults);
+        analytics.setUserProperty("app_variant", BuildConfig.FLAVOR_market);
+        analytics.setUserProperty("app_environment", BuildConfig.FLAVOR_environment);
+        analytics.setUserProperty("app_build_type", BuildConfig.BUILD_TYPE);
+        analytics.setUserProperty("app_version", BuildConfig.VERSION_NAME);
+    }
+
     // ═══════════════════════════════════════════════════════════════════
     // AUTH FUNNEL EVENTS (recommended login/sign_up plus documented legacy events)
     // ═══════════════════════════════════════════════════════════════════
