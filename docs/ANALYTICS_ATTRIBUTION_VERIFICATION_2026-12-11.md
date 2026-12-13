@@ -956,3 +956,32 @@ prevent promotion. It remains DEV ONLY / NEVER PROMOTE and cannot be retrofitted
 - No backend implementation changes, deployment, campaign edits or publication.
 - Prepared code 74 is a release candidate with explicitly open manual/distribution
   checks, not a claim that the entire requested physical test matrix passed.
+
+
+## Exact prepared AAB, awaiting approval
+
+- Artifact: mobile/build/age-signals-internal-test/74/GLOBAL-DEV-ONLY-17.37-DEV-AGE-TEST-code74.aab
+- SHA-256: CDA882B3CA5348F3EDB2D5BAE7B52E6140F06DF8422DAEACD0D296468491DC13
+- Build successful (7m53s); version 17.37-DEV-AGE-TEST, code 74, Global package
+  piotr_gorczynski.soccer2. App source from f4ca2abe; the only additional working
+  changes at build time were preparation-helper/documentation changes, not app code.
+- bundletool validation PASS. Actual AAB manifest: INTERNAL_TESTING empty value,
+  default Analytics collection false, eager Analytics connector absent, no
+  AgeSignalsTestActivity in release. Actual AAB resource project_id is
+  soccer-dev-1744877837; inspected project resource contains no TEST/PROD value.
+- jarsigner verification PASS; upload certificate matches the previous code 73 AAB.
+  Same package and increasing version permit normal Play update under its existing
+  App Signing configuration. Actual code 73 -> 74 update and data persistence have
+  NOT happened yet. Local upload-key signing alone does not prove installed signing.
+- Installed SM-A505FN still code 73 from com.android.vending. Not uninstalled or
+  cleared. Phone remains at the owner-acceptance tournament regulation checkpoint.
+- Rechecked Play catalogs: Global highest listed bundle 73, production 72; BD
+  highest listed bundle 72, production 72. No 74 observed. Recheck immediately
+  before upload. No upload or internal release performed in this preparation.
+- Repository production code remains 74 because it has not been consumed in Play.
+  If owner approves uploading DEV 74, bump both production flavours to available
+  code 75 before building production, keeping versionName 17.37 / 17.37-BD.
+
+No release readiness declaration: upgrade/retained-enabled-flag, external providers,
+tournament acceptance and real regional/parental coverage remain as above. Ads
+attribution is a separate post-release verification item, not an already-passed test.

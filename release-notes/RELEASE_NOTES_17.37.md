@@ -55,3 +55,12 @@ Production Google Ads attribution requires genuine traffic after release.
 - No backend implementation changes, deployment, campaign edits or publication.
 - Prepared code 74 is a release candidate with explicitly open manual/distribution
   checks, not a claim that the entire requested physical test matrix passed.
+
+
+## Internal upgrade checkpoint
+
+Global DEV AAB 74 prepared and verified locally, awaiting owner upload approval.
+See docs/RELEASE_17.37_FINAL_VERIFICATION.md for artifact hash and the individual
+21-skip audit. Each skipped test passed in the applicable other market.
+Uploading DEV 74 will require production code 75 for both markets, subject to
+availability; versionName remains 17.37 / 17.37-BD. No upload has occurred yet.

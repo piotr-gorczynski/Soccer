@@ -18,8 +18,11 @@ $normalName = [regex]::Match($normalGradle, "versionName\s*=\s*'([^']+)'")
 if (-not $normalCode.Success -or -not $normalName.Success) {
     throw 'Cannot verify the normal release version. Refusing to build.'
 }
-if ($VersionCode -le [int]$normalCode.Groups[1].Value) {
-    throw 'Internal-test versionCode must exceed the normal release code. Also recheck the live Play catalog.'
+if ($VersionCode -lt [int]$normalCode.Groups[1].Value) {
+    throw 'Internal-test versionCode must not be below the prepared release code. Also recheck the live Play catalog.'
+}
+if ($VersionCode -eq [int]$normalCode.Groups[1].Value) {
+    Write-Warning 'This reserves the prepared release code for DEV. If uploaded, bump both production flavours before publication.'
 }
 if ($BaseVersion -ne $normalName.Groups[1].Value) {
     throw 'BaseVersion must match the normal release configuration.'
