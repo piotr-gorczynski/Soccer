@@ -1,0 +1,89 @@
+<en-GB>
+📩 Invite is disabled for offline players who cannot receive notifications.
+✅ Clearer messages when a player cannot receive or has blocked invitations.
+</en-GB>
+
+<pl-PL>
+📩 Przycisk Invite jest nieaktywny dla graczy offline, którzy nie mogą odbierać powiadomień.
+✅ Czytelniejsze komunikaty, gdy gracz nie może odbierać zaproszeń lub je zablokował.
+</pl-PL>
+
+<de-DE>
+📩 Einladungen sind für Offline-Spieler ohne erreichbare Benachrichtigungen deaktiviert.
+✅ Klarere Meldungen, wenn ein Spieler keine Einladungen empfangen kann oder sie blockiert hat.
+</de-DE>
+
+<fr-FR>
+📩 Le bouton d’invitation est désactivé pour les joueurs hors ligne sans notifications disponibles.
+✅ Messages plus clairs si un joueur ne peut pas recevoir d’invitations ou les a bloquées.
+</fr-FR>
+
+<es-ES>
+📩 Se desactiva Invitar para jugadores desconectados que no pueden recibir notificaciones.
+✅ Mensajes más claros cuando un jugador no puede recibir invitaciones o las ha bloqueado.
+</es-ES>
+
+<ur>
+📩 آف لائن کھلاڑی جو اطلاعات وصول نہیں کر سکتے، انہیں دعوت دینے کا بٹن غیر فعال ہے۔
+✅ جب کوئی کھلاڑی دعوتیں وصول نہ کر سکے یا انہیں بلاک کر چکا ہو تو زیادہ واضح پیغام دکھایا جاتا ہے۔
+</ur>
+
+<bn-BD>
+📩 অফলাইনে থাকা খেলোয়াড় বিজ্ঞপ্তি পেতে না পারলে আমন্ত্রণের বোতাম নিষ্ক্রিয় থাকবে।
+✅ কোনো খেলোয়াড় আমন্ত্রণ পেতে না পারলে বা আমন্ত্রণ বন্ধ করে রাখলে আরও স্পষ্ট বার্তা দেখানো হবে।
+</bn-BD>
+
+<ne-NP>
+📩 अफलाइन हुँदा सूचना प्राप्त गर्न नसक्ने खेलाडीलाई निमन्त्रणा दिने बटन निष्क्रिय हुन्छ।
+✅ खेलाडीले निमन्त्रणा प्राप्त गर्न नसक्दा वा रोकेको अवस्थामा अझ स्पष्ट सन्देश देखाइन्छ।
+</ne-NP>
+
+<hi-IN>
+📩 ऑफ़लाइन होने पर सूचनाएँ न पा सकने वाले खिलाड़ियों के लिए आमंत्रण बटन बंद रहेगा।
+✅ खिलाड़ी आमंत्रण प्राप्त न कर सके या उन्हें ब्लॉक कर चुका हो तो अधिक स्पष्ट संदेश दिखेंगे।
+</hi-IN>
+
+<am>
+📩 ከመስመር ውጭ ሆነው ማሳወቂያ መቀበል ለማይችሉ ተጫዋቾች የግብዣ አዝራሩ አይሰራም።
+✅ ተጫዋች ግብዣ መቀበል ሳይችል ወይም ግብዣዎችን ሲያግድ ግልጽ መልዕክቶች ይታያሉ።
+</am>
+
+<ar>
+📩 يُعطّل زر الدعوة للاعبين غير المتصلين الذين لا يمكنهم تلقي الإشعارات.
+✅ رسائل أوضح عندما يتعذر على اللاعب تلقي الدعوات أو يكون قد حظرها.
+</ar>
+
+<my-MM>
+📩 အော့ဖ်လိုင်းဖြစ်နေပြီး အသိပေးချက်များ မရနိုင်သော ကစားသမားများအတွက် ဖိတ်ခေါ်ရန်ခလုတ်ကို ပိတ်ထားပါသည်။
+✅ ကစားသမားက ဖိတ်ကြားချက်များ မရနိုင်သည့်အခါ သို့မဟုတ် ပိတ်ထားသည့်အခါ ပိုမိုရှင်းလင်းသော စာသားကို ပြသပါသည်။
+</my-MM>
+
+<km-KH>
+📩 ប៊ូតុងអញ្ជើញត្រូវបានបិទសម្រាប់អ្នកលេងក្រៅបណ្ដាញដែលមិនអាចទទួលការជូនដំណឹង។
+✅ សារកាន់តែច្បាស់នៅពេលអ្នកលេងមិនអាចទទួលការអញ្ជើញ ឬបានរារាំងការអញ្ជើញ។
+</km-KH>
+
+<lo-LA>
+📩 ປຸ່ມເຊີນຈະຖືກປິດສຳລັບຜູ້ຫຼິ້ນອອບລາຍທີ່ບໍ່ສາມາດຮັບການແຈ້ງເຕືອນໄດ້.
+✅ ຂໍ້ຄວາມຊັດເຈນຂຶ້ນເມື່ອຜູ້ຫຼິ້ນຮັບຄຳເຊີນບໍ່ໄດ້ ຫຼື ໄດ້ບລັອກຄຳເຊີນ.
+</lo-LA>
+
+<mn-MN>
+📩 Офлайн бөгөөд мэдэгдэл хүлээн авах боломжгүй тоглогчийн урилгын товч идэвхгүй байна.
+✅ Тоглогч урилга хүлээн авах боломжгүй эсвэл урилгыг хаасан үед илүү тодорхой мэдээлэл харуулна.
+</mn-MN>
+
+<fa-IR>
+📩 دکمهٔ دعوت برای بازیکنان آفلاینی که نمی‌توانند اعلان دریافت کنند غیرفعال است.
+✅ پیام‌های روشن‌تر وقتی بازیکن نمی‌تواند دعوت دریافت کند یا دعوت‌ها را مسدود کرده است.
+</fa-IR>
+
+<si-LK>
+📩 නොබැඳිව සිටින සහ දැනුම්දීම් ලැබිය නොහැකි ක්‍රීඩකයන් සඳහා ආරාධනා බොත්තම අක්‍රිය වේ.
+✅ ක්‍රීඩකයෙකුට ආරාධනා ලැබිය නොහැකි විට හෝ ඒවා අවහිර කර ඇති විට වඩා පැහැදිලි පණිවිඩ පෙන්වයි.
+</si-LK>
+
+<sw>
+📩 Kitufe cha mwaliko kimezimwa kwa wachezaji walio nje ya mtandao ambao hawawezi kupokea arifa.
+✅ Ujumbe ulio wazi zaidi mchezaji asipoweza kupokea mialiko au akiwa ameizuia.
+</sw>

@@ -30,19 +30,23 @@ public class AnonymousAuthReportingTest {
     AnalyticsManager manager;
     MockedStatic<FirebaseAnalytics> sdk;
     MockedStatic<FirebaseCrashlytics> crashSdk;
+    MockedStatic<AnalyticsRuntime> runtime;
 
     @Before public void setup() {
         context=mock(Context.class);
+        when(context.getApplicationContext()).thenReturn(context);
         analytics=mock(FirebaseAnalytics.class);
         crashes=mock(FirebaseCrashlytics.class);
         sdk=mockStatic(FirebaseAnalytics.class);
         crashSdk=mockStatic(FirebaseCrashlytics.class);
+        runtime=mockStatic(AnalyticsRuntime.class);
+        runtime.when(()->AnalyticsRuntime.forEvents(context)).thenReturn(analytics);
         sdk.when(()->FirebaseAnalytics.getInstance(context)).thenReturn(analytics);
         crashSdk.when(FirebaseCrashlytics::getInstance).thenReturn(crashes);
         manager=new AnalyticsManager(context);
         clearInvocations(analytics,crashes);
     }
-    @After public void cleanup() { crashSdk.close();sdk.close(); }
+    @After public void cleanup() { runtime.close();crashSdk.close();sdk.close(); }
 
     @Test public void oneSafeEventAndBreadcrumbForBothFlavours() {
         FirebaseTooManyRequestsException failure=new FirebaseTooManyRequestsException("private@example.com UID=secret response-text");

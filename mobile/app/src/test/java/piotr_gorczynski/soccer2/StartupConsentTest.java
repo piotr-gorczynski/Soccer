@@ -30,7 +30,9 @@ public class StartupConsentTest {
         SoccerApp app = new SoccerApp();
         ConsentInformation info = mock(ConsentInformation.class);
         try (MockedStatic<UserMessagingPlatform> ump = mockStatic(UserMessagingPlatform.class);
-             MockedStatic<ConsentUtils> consent = mockStatic(ConsentUtils.class)) {
+             MockedStatic<ConsentUtils> consent = mockStatic(ConsentUtils.class);
+             MockedStatic<GlobalAgePolicy> age = mockStatic(GlobalAgePolicy.class)) {
+            age.when(() -> GlobalAgePolicy.allowsOptionalCollection(app)).thenReturn(true);
             ump.when(() -> UserMessagingPlatform.getConsentInformation(activity)).thenReturn(info);
             ump.when(() -> UserMessagingPlatform.getConsentInformation(app)).thenReturn(info);
             doAnswer(call -> {
@@ -52,7 +54,7 @@ public class StartupConsentTest {
             app.refreshConsentIfNeeded(activity);
             verify(info, times(1)).requestConsentInfoUpdate(eq(activity), any(), any(), any());
             if (failure) consent.verifyNoInteractions();
-            else consent.verify(() -> ConsentUtils.updateFirebaseAnalyticsConsent(activity));
+            else consent.verify(() -> ConsentUtils.onUmpConsentUpdated(activity));
         }
         activity.finish();
     }

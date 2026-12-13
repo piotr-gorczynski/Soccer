@@ -12,14 +12,18 @@ import org.robolectric.RobolectricTestRunner;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
+@org.robolectric.annotation.Config(sdk=34, application=android.app.Application.class)
 @RunWith(RobolectricTestRunner.class)
 public class AnalyticsBuildMetadataTest {
     @Test public void identifiesInstallationBeforeLoginAndPreservesVersionAfterLogin() {
         Context context = mock(Context.class);
+        when(context.getApplicationContext()).thenReturn(context);
         FirebaseAnalytics analytics = mock(FirebaseAnalytics.class);
         FirebaseCrashlytics crashes = mock(FirebaseCrashlytics.class);
         try (MockedStatic<FirebaseAnalytics> sdk = mockStatic(FirebaseAnalytics.class);
-             MockedStatic<FirebaseCrashlytics> crashSdk = mockStatic(FirebaseCrashlytics.class)) {
+             MockedStatic<FirebaseCrashlytics> crashSdk = mockStatic(FirebaseCrashlytics.class);
+             MockedStatic<AnalyticsRuntime> runtime = mockStatic(AnalyticsRuntime.class)) {
+            runtime.when(() -> AnalyticsRuntime.forEvents(context)).thenReturn(analytics);
             sdk.when(() -> FirebaseAnalytics.getInstance(context)).thenReturn(analytics);
             crashSdk.when(FirebaseCrashlytics::getInstance).thenReturn(crashes);
             AnalyticsManager manager = new AnalyticsManager(context);

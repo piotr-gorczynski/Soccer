@@ -42,6 +42,7 @@ public class StartupConsentRetryTest {
     ConsentInformation info;
     MockedStatic<UserMessagingPlatform> ump;
     MockedStatic<ConsentUtils> consent;
+    MockedStatic<GlobalAgePolicy> age;
     int requests;
     int failureCode = FormError.ErrorCode.INTERNET_ERROR;
     boolean succeed;
@@ -54,6 +55,8 @@ public class StartupConsentRetryTest {
         info = mock(ConsentInformation.class);
         ump = mockStatic(UserMessagingPlatform.class);
         consent = mockStatic(ConsentUtils.class);
+        age = mockStatic(GlobalAgePolicy.class);
+        age.when(() -> GlobalAgePolicy.allowsOptionalCollection(app)).thenReturn(true);
         ump.when(() -> UserMessagingPlatform.getConsentInformation(host)).thenReturn(info);
         ump.when(() -> UserMessagingPlatform.getConsentInformation(app)).thenReturn(info);
         doAnswer(call -> {
@@ -70,7 +73,7 @@ public class StartupConsentRetryTest {
     @After public void cleanup() {
         app.onConsentHostStopped(host);
         host.finish();
-        consent.close();
+        consent.close(); age.close();
         ump.close();
     }
 
@@ -89,7 +92,7 @@ public class StartupConsentRetryTest {
         succeed = true;
         app.refreshConsentIfNeeded(host);
         assertEquals(2, requests);
-        consent.verify(() -> ConsentUtils.updateFirebaseAnalyticsConsent(host), times(1));
+        consent.verify(() -> ConsentUtils.onUmpConsentUpdated(host), times(1));
         // Success, including a user's rejection, must not start another retry cycle.
         app.refreshConsentIfNeeded(host);
         advance(120);
@@ -190,7 +193,7 @@ public class StartupConsentRetryTest {
         succeed = true;
         advance(5);
         assertEquals(2, requests);
-        consent.verify(() -> ConsentUtils.updateFirebaseAnalyticsConsent(host), times(1));
+        consent.verify(() -> ConsentUtils.onUmpConsentUpdated(host), times(1));
     }
 
     @Test public void disconnectedTimerWaitsForNetworkInsteadOfSpendingRetryBudget() {
@@ -248,7 +251,7 @@ public class StartupConsentRetryTest {
         }).when(form).show(eq(host), any());
         app.refreshConsentIfNeeded(host);
         verify(form).show(eq(host), any());
-        consent.verify(() -> ConsentUtils.updateFirebaseAnalyticsConsent(host), times(2));
+        consent.verify(() -> ConsentUtils.onUmpConsentUpdated(host), times(2));
         app.refreshConsentIfNeeded(host);
         advance(120);
         assertEquals(2, requests);

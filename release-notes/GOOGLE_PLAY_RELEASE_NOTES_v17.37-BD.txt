@@ -1,0 +1,9 @@
+<en-GB>
+🔒 Improved privacy choices and Analytics consent handling.
+✅ Your privacy choices remain in effect after restarting the game.
+</en-GB>
+
+<bn-BD>
+🔒 গোপনীয়তার পছন্দ ও অ্যানালিটিক্সের সম্মতি ব্যবস্থাপনায় উন্নতি।
+✅ গেম আবার চালু করলেও আপনার গোপনীয়তার পছন্দ বজায় থাকে।
+</bn-BD>
