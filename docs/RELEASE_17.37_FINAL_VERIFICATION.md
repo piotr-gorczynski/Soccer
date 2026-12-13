@@ -324,3 +324,96 @@ This closes the previously pending Global repeat-email-login coverage gap. Other
 explicit gaps (persisted-enabled physical upgrade, genuine regional NOT_REQUIRED,
 live parental scenarios and BD-specific provider paths) remain open. Google Ads
 attribution remains separate and requires genuine production acquisition traffic.
+
+
+## Final release readiness review — 17.37 / 75 (13 December 2026)
+
+Recommendation: **GO for code promotion to TEST and further non-production
+verification. NOT a production publication approval or a claim that every physical
+scenario passed.** No confirmed new implementation/backend defect was identified
+in this review. The requested physical verification remains incomplete for the
+specific reasons below. No branch promotion/deployment/publication was performed.
+
+### Fresh configuration and distribution checks
+- Regenerated release merged manifests and Google Services resources separately
+  for env=dev, env=test and env=prod, both markets. All Gradle tasks succeeded.
+- All six manifests report code75 and 17.37 / 17.37-BD. Firebase project IDs match
+  DEV soccer-dev-1744877837, TEST soccer-test-1753740291 and PROD
+  soccer-prod-1754048346 respectively. No mixed-environment build invocation.
+- Audience verifier passed all six: DEV/TEST INTERNAL_TESTING empty value;
+  PROD unrestricted. Historical Internal74 remains DEV ONLY; no new upload.
+- Fresh Play Console catalogs: production 17.36 / 72 and 17.36-BD/72; highest Global
+  artifact74 Internal, highest BD 72. No75 listed in either package. Availability
+  must be rechecked immediately before a future approved upload.
+- Player-facing notes contain exactly the existing18 Global locale keys and2 BD
+  keys (en-GB/bn-BD), emoji bullets, each locale <=500 characters. They describe
+  all applicable Android changes since the actual current published 17.36 releases:
+  consent/privacy lifecycle. Prior Invite fixes already shipped in17.36.
+
+### Deployed PROD dependency review (read-only)
+Using the existing owner's authorized Cloud SDK session, Functions v2 list on
+soccer-prod-1754048346 returned all locations, no unreachable locations and no
+next page. All16 direct callable names used by Android were present and ACTIVE:
+acceptInvite, addFriend, cancelInvite, checkNickname, createInvite,
+createSupportTicket, expireInvite, getBangladeshTournamentPromotion,
+getInvitationStatus, joinTournament, leaveTournament, removeAccount, removeFriend,
+reportPlayer, setPlayerBlock, trackAppVariant.
+The 4 dynamically selected SupportGateway callables were also ACTIVE:
+listSupportConversations, getSupportConversation, sendSupportMessage,
+markSupportConversationRead. service-check, clockTimeoutMatches and
+clockTimeoutTournamentMatches were ACTIVE. createInvite updated11 December,
+acceptInvite9 December, status/expiry/cancellation/clock functions8 December; these
+are the previously deployed invitation dependencies, not a new deployment request.
+No changed/new callable contract or backend dependency since production-preparation
+commit b45504e0; no firebase source diff against current origin/prod either.
+Functions being ACTIVE does not prove every request path, push delivery or security
+rule at runtime; no mutating PROD smoke test was performed.
+Fresh git fetch found origin/prod=19433fec still has Android17.35/71 metadata;
+actual Play production is17.36 / 72. Play, not that older branch version field, was
+used as the published-release baseline. No branch was merged to fix this metadata.
+
+### Remaining physical tests and actual blockers to completing verification
+| Item | Result / boundary |
+| --- | --- |
+| Upgrade with persisted enabled Analytics | NOT executed. Installed Global74 is normal Play-signed; available local Global DEV APKs use a different signature. Replacing/clearing data is not an in-place upgrade and would invalidate the test. No newer Play DEV bundle uploaded;75 remains reserved. No actual user consent was fabricated or edited. Existing enabled-state gate/order unit tests and previous granted restart are not physical migration proof. |
+| BD external providers | NOT executed. Android reports retained BD17.36 / 72 with a code path that pm path cannot resolve; the cached installed BD APK identifies Firebase PROD. This inconsistent device state does not establish a safe DEV-only target. An attempted install of the existing verified DEV BD74 APK was rejected BEFORE execution by automatic approval review because it could replace/disrupt PROD BD and its data. It was not retried via a workaround; no app/data was removed or replaced. Separate owner approval or an isolated authorized test installation is needed. |
+| Regional NOT_REQUIRED | Automated tests simulate this and verify independent storage/advertiser choices and retention of earlier rejection. Current Polish live device yielded REQUIRED/OBTAINED. Genuine regional response remains unverified. UMP debug geography is simulated evidence, not genuine geography or permission. |
+| Parental/mandatory age cases | Official SDK FakeAgeSignalsManager tests cover mandatory refusal/verification, under13/teen/adult and pending/declined/approved responses; real adult live callbacks passed. No live child/parent approval or mandatory-sharing jurisdiction case passed in this review. Production factory uses real manager only. |
+
+These limitations block claiming COMPLETE requested physical release verification
+and unconditional production readiness; they are not observed failing code tests
+or a new backend requirement. TEST is the appropriate next verification stage.
+Do not publish PROD based solely on this GO-to-TEST recommendation. The unexplained
+one-retry nickname submission remains a recorded diagnostic limitation, not a
+confirmed reproducible release regression; subsequent email onboarding/relogin passed.
+
+### Current official documentation review
+- Firebase configure-data-collection: manifest default=false and runtime enable/
+  disable are separate controls; persisted SDK collection state makes the enabled
+  upgrade case material. Firebase services initialize independently; Analytics
+  connector is deferred until current age/consent resolution in this implementation.
+- UMP consent-mode (updated11 December2026): Firebase initialized before UMP; four
+  purposes handled independently; EU interpretation differs from non-EU defaults.
+  Our existing storage-only NOT_REQUIRED policy does not grant ad_user_data or
+  personalization wholesale. Required owner decisions/age protections unchanged.
+- UMP setup: refresh consent each launch; official debug geography for tests must
+  stay isolated; do not reset actual preferences merely to obtain a different result.
+- Play age-signals test docs: FakeAgeSignalsManager is for unit/integration responses,
+  not proof of actual Play ownership/mandatory sharing or parental approval.
+- Audience restriction: metadata direct under application, empty value. New build
+  required to change old artifact restrictions. PROD must not inherit DEV/TEST metadata.
+
+Sources:
+https://firebase.google.com/docs/analytics/android/configure-data-collection
+https://developers.google.com/admob/android/privacy/consent-mode
+https://developers.google.com/admob/android/privacy
+https://developer.android.com/google/play/age-signals/test-age-signals-api
+https://developer.android.com/google/play/release-audience-restriction
+https://cloud.google.com/functions/docs/reference/rest/v2/projects.locations.functions/list
+
+### Separate post-release work
+Genuine Google Ads acquisition attribution remains unverified until real production
+traffic after an approved rollout. Keep markets/versions/rollout timestamps separate;
+check GA4 acquisition vs session attribution, BQ export completeness and Ads-attributed
+conversions/reporting delay. No fake clicks, reserved-event recreation or identifier
+reconstruction. This residual post-release task does not block promotion to TEST.

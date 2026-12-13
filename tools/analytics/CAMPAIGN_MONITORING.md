@@ -233,7 +233,7 @@ was installed on SM-A505FN, and its Play signature and DEV resources were verifi
 At 10:14:06 real applicable-features and age-signals callbacks succeeded; the local
 age declaration remains for the owner to choose. The downstream Global consent/
 DebugView matrix is still pending. This is not a new PROD campaign
-measurement baseline. Production remains 17.36/72; code 73 must never be promoted
+measurement baseline. Production remains 17.36 / 72; code 73 must never be promoted
 as a PROD artifact. A subsequent production code needs a fresh catalog check.
 
 
@@ -255,3 +255,6 @@ No campaign/conversion/budget changes made. No backend deployment required.
 13 December 15:08 Warsaw: approved Global DEV code 74 published to Internal testing only. Normal 17.37 / 17.37-BD production candidate is now code 75; production still 17.36 / 17.36-BD (72). Internal update verification pending USB recovery. This is not a new production measurement baseline and does not verify Ads attribution.
 
 Global Internal 73 → 74 update subsequently verified physically on SM-A505FN: retained anonymous session/settings/tournament membership/denied consent; real Age callbacks and FCM registration passed. No collection enabled before UMP refresh observed. This is DEV evidence only; production and Ads measurement baseline remain unchanged.
+
+
+Final13 December readiness: GO for code promotion to TEST only; full production verification incomplete (enabled-state physical migration, BD provider installation safety, genuine regional/parental cases). Production candidate remains 17.37/17.37-BD / 75; current Play PROD remains 72. All20client callables plus service-check/clock dependencies ACTIVE on PROD. No new backend deployment required, no campaign settings changed. Production acquisition attribution remains post-release; no new PROD measurement baseline yet. See final verification report.
