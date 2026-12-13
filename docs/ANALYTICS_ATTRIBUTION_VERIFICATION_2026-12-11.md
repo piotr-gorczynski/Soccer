@@ -985,3 +985,19 @@ prevent promotion. It remains DEV ONLY / NEVER PROMOTE and cannot be retrofitted
 No release readiness declaration: upgrade/retained-enabled-flag, external providers,
 tournament acceptance and real regional/parental coverage remain as above. Ads
 attribution is a separate post-release verification item, not an already-passed test.
+
+
+## Global DEV tournament registration — owner acceptance completed
+
+13 December: owner reported pressing ACCEPT in the displayed Midnight Madness Cup
+regulation on SM-A505FN. Fresh UI inspection confirmed participants increased
+from 2/10 to 3/10, JOIN disabled and LEAVE enabled. This physically verifies the
+registered state in the DEV application; it is not an independent Firestore audit.
+No tournament dates or eligibility rules were changed. Analytics consent remains
+withdrawn: inspected process has collection=false and no collection=true marker.
+No tournament_join_success event was observed; under denied Analytics consent its
+absence is expected and must not be reported as a successful telemetry check.
+This completes Global DEV registration functionality, not BD registration.
+
+Owner's ACCEPT refers to tournament regulation only. It is not approval to upload
+or distribute AAB 74. That artifact remains local and awaiting separate approval.
