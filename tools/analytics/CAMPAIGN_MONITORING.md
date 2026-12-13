@@ -257,4 +257,15 @@ No campaign/conversion/budget changes made. No backend deployment required.
 Global Internal 73 → 74 update subsequently verified physically on SM-A505FN: retained anonymous session/settings/tournament membership/denied consent; real Age callbacks and FCM registration passed. No collection enabled before UMP refresh observed. This is DEV evidence only; production and Ads measurement baseline remain unchanged.
 
 
-Final13 December readiness: GO for code promotion to TEST only; full production verification incomplete (enabled-state physical migration, BD provider installation safety, genuine regional/parental cases). Production candidate remains 17.37/17.37-BD / 75; current Play PROD remains 72. All20client callables plus service-check/clock dependencies ACTIVE on PROD. No new backend deployment required, no campaign settings changed. Production acquisition attribution remains post-release; no new PROD measurement baseline yet. See final verification report.
+Earlier13 December readiness: GO for code promotion to TEST only; full production verification incomplete (enabled-state physical migration, BD provider installation safety, genuine regional/parental cases). Production candidate remains 17.37/17.37-BD / 75; current Play PROD remains 72. All20client callables plus service-check/clock dependencies ACTIVE on PROD. No new backend deployment required, no campaign settings changed. Production acquisition attribution remains post-release; no new PROD measurement baseline yet. See final verification report.
+
+13 December evening: BD DEV provider/FCM checks and local debug72→74 enabled-state
+consent migration passed after explicit owner authorization for local test-data
+replacement. Data originated on74 before debug downgrade to72; this is SDK/runtime
+migration evidence, not Play install attribution. Current UMP refresh preceded
+Analytics initialization despite persisted enable flags. Technical recommendation
+is now GO for PROD with documented residual regional/parental/Global combined
+migration coverage limits. No production publication or campaign changes occurred.
+75 remains reserved for production. Use actual future rollout time as measurement
+baseline; exclude DEV/debug traffic and evaluate genuine Ads conversions separately
+from SDK event collection/GA4 acquisition/session attribution and export delays.

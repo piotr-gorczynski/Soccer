@@ -33,15 +33,25 @@ and all sections within 500 characters. No production upload/publication perform
   succeeded. Firebase isolation and release audience checks passed for all six.
 - Read-only PROD review confirmed all 20 callables plus service-check and both clock
   functions ACTIVE. No changed/new backend dependency; no deployment required.
+- Subsequent owner-authorized BD DEV replacement on SM-A505FN: normal Facebook,
+  Google and verified Email (PlayerAK7VSF) passed with FCM registration. Owner
+  accepted BD Terms. Real grant/settings/account survived local debug72→74.
+  Fixture originated on74 then downgraded to72 without clearing data; both APKs
+  verified Firebase DEV and the same debug signature. This is not a Play update.
+- With persisted enabled Analytics, current UMP callback preceded Analytics
+  authorization/SDK initialization. Offline cold start did not initialize Analytics;
+  offline UI could not be verified reliably. Network and diagnostic settings restored.
 
 ## Recommendation
 
-**GO for code promotion to TEST and further verification; not approval for PROD.**
-Physical enabled-Analytics upgrade and BD provider checks remain incomplete because
-of signing/PROD-package safety constraints. Regional NOT_REQUIRED and parental
-responses have automated/simulated coverage, not genuine live coverage. These are
-explicit evidence limitations, not observed code failures. Full unconditional
-production readiness is not declared. No branch promotion/deployment performed.
+**GO technical recommendation for PROD, with documented residual test limitations;
+not authorization to publish or promote.** The previously blocked BD provider and
+shared enabled-consent migration checks now passed. Global's combined enabled-state
+upgrade/age-gate case has automated coverage, not a physical migration; its real
+Play update covered denied consent. Regional NOT_REQUIRED and parental responses
+remain automated/simulated, not genuine live coverage. No fresh BD tournament join
+was performed in this final session; earlier Global live join passed. No observed
+release regression/new backend dependency. No branch promotion/deployment performed.
 
 Complete evidence, all 21 skip reasons, current source references, device-install
 rejection and remaining approval boundaries:

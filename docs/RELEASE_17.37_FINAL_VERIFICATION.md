@@ -1,5 +1,82 @@
 # 17.37 final verification — 13 December 2026
 
+## Latest checkpoint — 13 December, after Bangladesh provider and enabled-state upgrade tests
+
+**GO recommendation for 17.37 / 17.37-BD, production code 75, with the residual
+coverage limitations below.** This supersedes earlier dated GO-to-TEST-only
+checkpoints: the BD installation authorization and physical enabled-state migration
+blockers have now been resolved. It is a technical recommendation, not permission
+to promote branches, publish, deploy services or change campaigns. Recheck Play
+versionCode availability immediately before an authorized upload.
+
+- SM-A505FN only. Owner explicitly authorized deleting local BD test application
+  data/replacing PROD BD with DEV, and subsequently deleting Global DEV/local data
+  to resolve the existing installed-variant guard. No server-side PROD account or
+  Firebase data was deleted. Global device tests below remain historical results;
+  Global is no longer installed on this phone.
+- BD DEV normal Facebook login: Piotr Górczyński FB, `facebook.com`; owner pressed
+  Continue. FCM completed 21:04:56.965 Warsaw, FID saved 21:04:57.341, presence
+  restored 21:04:57.862. Google: Piotr Górczyński, `google.com`; FCM completed
+  21:09:17.255, saved 21:09:17.699, presence restored 21:09:17.857.
+- BD normal Email: PlayerAK7VSF. Read-only Firebase DEV Auth/profile inspection
+  confirmed verified email, enabled password-provider account, method=email,
+  accepted BD Terms and usable FCM registration without a recorded registration
+  error. BD Terms appeared and were accepted by the owner; existing nickname
+  was reused. No password was collected by automation.
+- Owner's genuine BD UMP grant was retained: `UMP_consentModeValues=1114`,
+  language=en, personalised_ads=true, both persisted Measurement enable flags=true.
+  No consent preference or age declaration was fabricated or edited.
+- Physical migration fixture: historical source b45504e0 rebuilt as local DEV
+  debug 17.36-BD / 72; verified Firebase DEV and matching debug certificate with
+  local DEV 17.37-BD / 74. Fixture data originated on74, was retained through a
+  supported debuggable downgrade (`install -r -d`) to72, then upgraded with
+  `install -r` to74. This is a real older-runtime migration with enabled Analytics,
+  not a Play-signed production-to-production update or a historical-user cohort.
+  Version72 displayed PlayerAK7VSF and retained both Measurement flags=true.
+- Upgrade to74 retained PlayerAK7VSF, language, personalization preference,
+  UMP1114 and both enable flags. Menu returned without Terms/nickname onboarding.
+  Sanitized new-process ordering: UMP update21:16:55.025 → authorization55.026 →
+  app consent applied55.032 → Measurement enabled55.498 / initialized55.505.
+  SDK storage consent subsequently showed ad_storage/analytics_storage granted;
+  SDK DMA showed ad_user_data granted. No Measurement initialization was observed
+  before the current UMP callback. UMP1114 explicitly grants the three ad purposes;
+  its analytics digit4 means not configured, so Analytics uses the existing
+  accepted TCF-purpose fallback (not digit4 as permission). Effective SDK
+  analytics_storage was granted. This is not new independent DebugView verification of every
+  purpose or a proof of absence of all network traffic.
+- Additional enabled-state offline cold start: network-unavailable diagnostic,
+  no Analytics authorization, collection=true application marker or Measurement
+  initialization observed. UIAutomator returned unreliable/null-root data, so
+  offline menu usability was NOT verified in this additional test. Previously
+  documented offline gameplay tests remain separate evidence.
+- After restoring Wi-Fi/mobile data and restarting, UMP updated21:19:10.640,
+  authorization followed at10.640, collection=true at10.645; FCM completed
+  21:19:12.661 and registration saved21:19:12.923. Final menu again displayed
+  PlayerAK7VSF. Wi-Fi=1, mobile_data=1, airplane_mode=0 restored; temporary FA
+  verbose property restored to empty, existing FA-SVC=VERBOSE/debug=.none. retained.
+
+### Remaining limitations, not observed release regressions
+
+- Global physical upgrade with previously enabled Analytics AND the Global age
+  gate together was not run. BD verifies the shared consent migration; earlier
+  genuine Global Play73→74 verifies preserved denied consent/auth/settings/age
+  flow/FCM, and automated Global tests cover persisted-enabled age gating. These
+  evidence levels must not be conflated.
+- Genuine regional NOT_REQUIRED and live parental/mandatory-sharing cases remain
+  unverified. Official fake-manager/regional simulations and real adult callbacks
+  are documented separately. Do not weaken production gates to fill this gap.
+- No fresh BD end-to-end tournament join was performed in this provider/upgrade
+  session; earlier Global live join passed. Tournament rules/backend are unchanged.
+- Earlier nickname retry remains an unconfirmed transient diagnostic limitation.
+- Google Ads install/acquisition attribution still requires genuine post-release
+  traffic and processed GA4/BQ/Ads data. DEV/sideload migration cannot prove it.
+
+No failing release regression or new backend dependency was identified. Normal
+Gradle stays75; both production flavours retain17.37 /17.37-BD. No further DEV
+Play upload, backend deployment, branch promotion, publication or campaign edits.
+Only verification documentation changed in this final checkpoint; prior automated
+results and six-manifest environment/audience checks remain applicable.
+
 ## All 21 skipped cases reviewed
 
 Source: actual XML reports for the expanded targeted DEV regression run, plus

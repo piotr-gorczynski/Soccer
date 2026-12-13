@@ -1,4 +1,13 @@
-> Current checkpoint — 13 December 2026: Global regular Play Internal code 73
+> Latest checkpoint — 13 December evening: BD DEV normal Facebook/Google/Email
+> and FCM passed. Owner-granted consent, account and settings survived a local
+> debug older-runtime72→74 migration, with data initially created on74 and
+> retained through a debug downgrade to72. Current UMP callback preceded new
+> Analytics initialization despite persisted collection=true. Offline startup
+> did not initialize Analytics; offline UI was not reliably captured. No Play
+> attribution proof. See RELEASE_17.37_FINAL_VERIFICATION.md for exact timing,
+> fixture limits and the GO recommendation with residual coverage limitations.
+>
+> Earlier checkpoint — 13 December 2026: Global regular Play Internal code 73
 > passes real Age Signals, consent denial/grant/withdrawal and persistence,
 > DEV first_open/game completion/win/login_success and FCM registration.
 > Bangladesh previously passed the documented consent/game/login checks.

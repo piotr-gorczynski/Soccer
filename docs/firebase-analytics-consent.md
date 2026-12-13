@@ -1,5 +1,27 @@
 # Firebase Analytics consent lifecycle — Global and Bangladesh
 
+## Final physical checkpoint — 13 December 2026 evening
+
+Bangladesh DEV72→74 local debug migration on SM-A505FN retained owner-granted
+UMP1114, English, personalization preference, email account PlayerAK7VSF and both
+persisted Measurement enable flags=true. Fixture initially created on74, retained
+through a supported debug downgrade to historical-source72, then upgraded to74;
+both APKs use Firebase DEV and the same debug signature. Not a Play upgrade.
+New process: UMP callback21:16:55.025 → authorization55.026 → consent-applied55.032
+→ SDK initialization55.505. SDK observed granted analytics/ad storage and ad user
+data. UMP1114 grants the first three ad purposes; analytics digit4 is not configured,
+so analytics uses the existing accepted TCF fallback, never digit4 as permission.
+Offline enabled-state startup had no authorization/initialization; offline UI dump
+was unreliable. Restored online startup/FCM passed. All network/diagnostic changes
+restored. Normal BD Facebook, Google and Email/BD Terms passed, with FCM registration.
+
+Global enabled-state upgrade plus age gating remains automated, not a physical
+combined migration. Earlier Global live Play upgrade preserved denied consent and
+real age flow. Genuine regional NOT_REQUIRED and parental/mandatory-sharing cases
+remain unobserved, distinct from official simulations. No Ads attribution proof.
+Full current recommendation/evidence: RELEASE_17.37_FINAL_VERIFICATION.md; earlier
+dated entries below are historical checkpoints, not the current release status.
+
 Implementation review: 11 December 2026. Supersedes the earlier eager BD
 Measurement startup. The historical October device result below is not validation
 of this new lifecycle or a Bangladesh-region attribution test.
