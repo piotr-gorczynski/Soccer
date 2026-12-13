@@ -1080,3 +1080,20 @@ manually. No external-provider success is claimed before that result is inspecte
 After upgrade inspection, temporary diagnostic properties restored and read back:
 debug.firebase.analytics.app=.none., log.tag.FA empty, existing FA-SVC=VERBOSE.
 Network remains restored. Phone remains at owner-selected provider-link checkpoint.
+
+
+## Provider-link attempts — controlled existing-credential collision
+
+On SM-A505FN/code74 the owner completed Facebook continuation twice and Google
+once. Sanitized log inspection found FirebaseAuthUserCollisionException during
+Facebook link attempts (15:27:25, 15:29:45) and google.com provider link (15:30:02).
+The credential is already associated with another Firebase account in DEV. No raw
+exception text, account identifier or token was exported. Provider account linking
+therefore did not succeed; this is a protected collision, not evidence that normal
+provider sign-in is broken or verified. The Account screen still shows
+Player4S4D5S / anonymous after returning. No merge, account removal or logout.
+
+Next: either use an owner-selected unused provider/email to secure the anonymous
+profile, then test normal sign-in; or explicitly authorize leaving the disposable
+anonymous session to test existing provider accounts. Do not equate link failure
+with a normal-login test, and do not silently merge/delete existing DEV identities.
