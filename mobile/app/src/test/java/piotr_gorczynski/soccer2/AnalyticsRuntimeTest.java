@@ -25,6 +25,7 @@ public class AnalyticsRuntimeTest {
     }
     @After public void clear() throws Exception {
         var field=AnalyticsRuntime.class.getDeclaredField("globalInstance");field.setAccessible(true);field.set(null,null);
+        var ready=AnalyticsRuntime.class.getDeclaredField("consentUpdated");ready.setAccessible(true);ready.setBoolean(null,false);
     }
     @Test public void noInitializationForColdStartUnknownOrTeenEvenWithPriorConsent() {
         assumeTrue(GlobalAgePolicy.applies());
@@ -53,6 +54,7 @@ public class AnalyticsRuntimeTest {
             firebase.verifyNoInteractions();
             consent.when(()->ConsentUtils.hasUmpConsent(context)).thenReturn(true);
             consent.when(()->ConsentUtils.isAnalyticsAllowed(context)).thenReturn(true);
+            AnalyticsRuntime.consentInfoUpdated();
             assertSame(sdk,AnalyticsRuntime.forEvents(context));
             PlayAgeAccess.reset();
             assertNull(AnalyticsRuntime.forEvents(context));
@@ -60,13 +62,24 @@ public class AnalyticsRuntimeTest {
             firebase.verify(()->FirebaseAnalytics.getInstance(context),times(1));
         }
     }
-    @Test public void bangladeshKeepsExistingSdkAccess() {
+    @Test public void bangladeshWaitsForCurrentConsentEvenWithSavedAcceptance() {
         assumeFalse(GlobalAgePolicy.applies());
         var sdk=mock(FirebaseAnalytics.class);
         try(var firebase=mockStatic(FirebaseAnalytics.class)) {
             firebase.when(()->FirebaseAnalytics.getInstance(context)).thenReturn(sdk);
-            assertSame(sdk,AnalyticsRuntime.forConsent(context,false));
-            assertSame(sdk,AnalyticsRuntime.forEvents(context));
+            assertNull(AnalyticsRuntime.forConsent(context,false));
+            assertNull(AnalyticsRuntime.forEvents(context));
+            firebase.verifyNoInteractions();
+            try (var consent=mockStatic(ConsentUtils.class)) {
+                consent.when(()->ConsentUtils.hasUmpConsent(context)).thenReturn(true);
+                consent.when(()->ConsentUtils.isAnalyticsAllowed(context)).thenReturn(true);
+                assertNull(AnalyticsRuntime.forEvents(context));
+                AnalyticsRuntime.consentInfoUpdated();
+                assertSame(sdk,AnalyticsRuntime.forEvents(context));
+                consent.when(()->ConsentUtils.isAnalyticsAllowed(context)).thenReturn(false);
+                assertNull(AnalyticsRuntime.forEvents(context));
+                assertSame(sdk,AnalyticsRuntime.forConsent(context,false));
+            }
         }
     }
 }

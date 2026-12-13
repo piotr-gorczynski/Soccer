@@ -52,7 +52,14 @@ public class ConsentUtilsTest {
         try (MockedStatic<PreferenceManager> preferences = mockStatic(PreferenceManager.class);
              MockedStatic<UserMessagingPlatform> ump = mockStatic(UserMessagingPlatform.class);
              MockedStatic<FirebaseAnalytics> sdk = mockStatic(FirebaseAnalytics.class);
-             MockedStatic<FirebaseAuth> authentication = mockStatic(FirebaseAuth.class)) {
+             MockedStatic<FirebaseAuth> authentication = mockStatic(FirebaseAuth.class);
+             MockedStatic<GlobalAgePolicy> age = mockStatic(GlobalAgePolicy.class);
+             MockedStatic<AnalyticsRuntime> runtime = mockStatic(AnalyticsRuntime.class);
+             MockedStatic<AnalyticsManager> metadata = mockStatic(AnalyticsManager.class)) {
+            age.when(() -> GlobalAgePolicy.allowsOptionalCollection(context)).thenReturn(true);
+            runtime.when(AnalyticsRuntime::hasCurrentConsentInfo).thenReturn(true);
+            runtime.when(() -> AnalyticsRuntime.forConsent(context, true)).thenReturn(firebase);
+            runtime.when(() -> AnalyticsRuntime.forConsent(context, false)).thenReturn(firebase);
             authentication.when(FirebaseAuth::getInstance).thenReturn(auth);
             preferences.when(() -> PreferenceManager.getDefaultSharedPreferences(context)).thenReturn(prefs);
             ump.when(() -> UserMessagingPlatform.getConsentInformation(context)).thenReturn(consent);
@@ -65,6 +72,7 @@ public class ConsentUtilsTest {
                                 ? FirebaseAnalytics.ConsentStatus.GRANTED : FirebaseAnalytics.ConsentStatus.DENIED,
                         FirebaseAnalytics.ConsentType.AD_STORAGE, expected[i][1]
                                 ? FirebaseAnalytics.ConsentStatus.GRANTED : FirebaseAnalytics.ConsentStatus.DENIED));
+                verify(firebase).setAnalyticsCollectionEnabled(expected[i][0]);
                 verify(firebase).setUserId(expected[i][0]
                         ? AnalyticsUserIdentity.forUid("consent-test-account") : null);
                 // Exact map and identity only: never replace UMP's AD_USER_DATA /

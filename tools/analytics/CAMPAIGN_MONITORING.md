@@ -198,3 +198,55 @@ Each analysis must state query time, account/property timezone, latest available
 BigQuery table, provisional days, attribution lag and missing access/data. Preserve
 only necessary aggregates or privacy-safe exports under the existing retention
 policy; do not put credentials, raw UID, FCM tokens or personal player data here.
+
+## Pending measurement baseline — Analytics consent fix, 12 December 2026
+
+17.36 / 17.36-BD (72) are already in Production (100% rollout, verified in Play
+Console on 12 December). The local consent lifecycle change is not part of those
+published artifacts. Do not label 17.36 or 12 December as its post-fix baseline.
+Set the new measurement baseline only after an approved subsequent Android release
+actually reaches production, separating package, version, consent coverage and
+genuine acquisition cohorts from prior releases and DEV/debug traffic.
+
+After the owner removed the prior PROD installation, BD DEV physical verification
+on SM-A505FN confirmed UMP OBTAINED (1114), granted storage via explicit choices,
+post-resolution Analytics startup, restart persistence, and DebugView receipt of
+first_game_completed and first_win from a normal local game on 12 December.
+Completed login_success was subsequently observed in DEV DebugView (15:12:35).
+Manual withdrawal produced effective denial for all four purposes, persisted after
+restart; gameplay and the test account remained functional with collection disabled.
+Global DEV remains blocked by Play Age Signals APP_NOT_OWNED (-9), reproduced on
+both the sideload and the Google Play Internal App Sharing installation.
+Automatic first_open, acquisition/Ads attribution and the remaining physical matrix
+are still unverified. These DEV events are test traffic, never campaign conversions.
+See docs/ANALYTICS_ATTRIBUTION_VERIFICATION_2026-12-11.md. After physical verification
+and release, inspect permitted identifier coverage, first acquisition/session
+attribution and Ads-attributed conversions separately using genuine Play traffic.
+No campaigns, conversion actions or budgets were changed.
+
+13 December distribution checkpoint: with owner approval, Global
+17.36-DEV-AGE-TEST / code 73 was published ONLY to regular Internal testing,
+using Firebase DEV. Only the gorczynski adult tester list is selected. Normal
+Play signing SHA-1/SHA-256 are now registered in DEV. On 13 December the owner
+approved removing the disposable IAS Global DEV installation. Regular Play code 73
+was installed on SM-A505FN, and its Play signature and DEV resources were verified.
+At 10:14:06 real applicable-features and age-signals callbacks succeeded; the local
+age declaration remains for the owner to choose. The downstream Global consent/
+DebugView matrix is still pending. This is not a new PROD campaign
+measurement baseline. Production remains 17.36/72; code 73 must never be promoted
+as a PROD artifact. A subsequent production code needs a fresh catalog check.
+
+
+13 December DEV verification: Global Internal testing code 73 passed real Age Signals, owner-selected denial/grant/withdrawal with restart persistence, DEV DebugView first_open, first_game_completed, first_win and login_success. FCM registration confirmed in DEV. PROD attribution baseline is unchanged; this does not verify Google Ads conversions. Full evidence and remaining coverage gaps: docs/ANALYTICS_ATTRIBUTION_VERIFICATION_2026-12-11.md.
+
+
+### Prepared measurement release — 13 December 2026
+
+17.37 / 17.37-BD (74) prepared, not published. Current production remains
+17.36 / 17.36-BD (72); Internal Global 73 remains DEV ONLY and is never a
+production comparison cohort. Both DEV regression builds/tests passed. Global
+offline UMP refresh passed physically without collection or gameplay blocking.
+Use actual future production rollout time as the new consent measurement baseline;
+keep markets and versions separate. Google Ads attribution still unverified until
+genuine production traffic, completed GA4 processing/BQ export and Ads attribution.
+No campaign/conversion/budget changes made. No backend deployment required.

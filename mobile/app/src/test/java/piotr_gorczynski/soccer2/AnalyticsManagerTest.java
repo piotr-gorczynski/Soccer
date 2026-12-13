@@ -13,6 +13,7 @@ import org.junit.runner.RunWith;
  * Test class for AnalyticsManager.trackSignupError method
  * Focuses on null safety and edge case handling
  */
+@org.robolectric.annotation.Config(sdk=34, application=android.app.Application.class)
 @RunWith(AndroidJUnit4.class)
 public class AnalyticsManagerTest {
     

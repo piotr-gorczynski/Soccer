@@ -1,0 +1,89 @@
+<en-GB>
+🔒 Improved privacy choices and Analytics consent handling.
+✅ Your privacy choices remain in effect after restarting the game.
+</en-GB>
+
+<pl-PL>
+🔒 Usprawniona obsługa ustawień prywatności i zgody na analitykę.
+✅ Wybrane ustawienia prywatności pozostają aktywne po ponownym uruchomieniu gry.
+</pl-PL>
+
+<de-DE>
+🔒 Verbesserte Datenschutzeinstellungen und Verarbeitung der Analyse-Einwilligung.
+✅ Ihre Datenschutzeinstellungen bleiben nach einem Neustart erhalten.
+</de-DE>
+
+<fr-FR>
+🔒 Amélioration des choix de confidentialité et du consentement aux analyses.
+✅ Vos choix de confidentialité sont conservés au redémarrage du jeu.
+</fr-FR>
+
+<es-ES>
+🔒 Mejoras en las opciones de privacidad y el consentimiento para analíticas.
+✅ Tus opciones de privacidad se conservan al reiniciar el juego.
+</es-ES>
+
+<ur>
+🔒 رازداری کے اختیارات اور تجزیاتی ڈیٹا کی رضامندی کی بہتر سہولت۔
+✅ گیم دوبارہ شروع کرنے کے بعد بھی آپ کے رازداری کے انتخاب برقرار رہتے ہیں۔
+</ur>
+
+<bn-BD>
+🔒 গোপনীয়তার পছন্দ ও অ্যানালিটিক্সের সম্মতি ব্যবস্থাপনায় উন্নতি।
+✅ গেম আবার চালু করলেও আপনার গোপনীয়তার পছন্দ বজায় থাকে।
+</bn-BD>
+
+<ne-NP>
+🔒 गोपनीयता विकल्प र विश्लेषणको सहमति व्यवस्थापनमा सुधार।
+✅ खेल पुनः सुरु गरेपछि पनि तपाईंका गोपनीयता विकल्प कायम रहन्छन्।
+</ne-NP>
+
+<hi-IN>
+🔒 गोपनीयता विकल्पों और एनालिटिक्स की सहमति के प्रबंधन में सुधार।
+✅ गेम दोबारा शुरू करने पर भी आपके गोपनीयता विकल्प बने रहते हैं।
+</hi-IN>
+
+<am>
+🔒 የግላዊነት ምርጫዎች እና የትንታኔ ፈቃድ አስተዳደር ተሻሽለዋል።
+✅ ጨዋታውን እንደገና ሲጀምሩ የግላዊነት ምርጫዎችዎ ይቀመጣሉ።
+</am>
+
+<ar>
+🔒 تحسين خيارات الخصوصية وإدارة الموافقة على التحليلات.
+✅ تُحفظ خيارات الخصوصية عند إعادة تشغيل اللعبة.
+</ar>
+
+<my-MM>
+🔒 ကိုယ်ရေးအချက်အလက်ဆိုင်ရာ ရွေးချယ်မှုများနှင့် ခွဲခြမ်းစိတ်ဖြာမှုအတွက် သဘောတူညီချက်ကို ပိုမိုကောင်းမွန်စွာ စီမံပေးပါသည်။
+✅ ဂိမ်းကို ပြန်စတင်သည့်အခါ သင်၏ ကိုယ်ရေးအချက်အလက်ဆိုင်ရာ ရွေးချယ်မှုများကို ထိန်းသိမ်းထားပါသည်။
+</my-MM>
+
+<km-KH>
+🔒 កែលម្អជម្រើសឯកជនភាព និងការគ្រប់គ្រងការយល់ព្រមសម្រាប់ការវិភាគ។
+✅ ជម្រើសឯកជនភាពរបស់អ្នកត្រូវបានរក្សាទុកពេលចាប់ផ្ដើមហ្គេមឡើងវិញ។
+</km-KH>
+
+<lo-LA>
+🔒 ປັບປຸງຕົວເລືອກຄວາມເປັນສ່ວນຕົວ ແລະການຈັດການຄວາມຍິນຍອມສຳລັບການວິເຄາະ.
+✅ ຕົວເລືອກຄວາມເປັນສ່ວນຕົວຂອງທ່ານຍັງຄົງຢູ່ເມື່ອເປີດເກມຄືນ.
+</lo-LA>
+
+<mn-MN>
+🔒 Нууцлалын сонголт болон аналитикийн зөвшөөрлийн удирдлагыг сайжруулав.
+✅ Тоглоомыг дахин эхлүүлэхэд нууцлалын сонголтууд хадгалагдана.
+</mn-MN>
+
+<fa-IR>
+🔒 بهبود گزینه‌های حریم خصوصی و مدیریت رضایت برای تحلیل داده‌ها.
+✅ انتخاب‌های حریم خصوصی شما پس از راه‌اندازی دوبارهٔ بازی حفظ می‌شوند.
+</fa-IR>
+
+<si-LK>
+🔒 පෞද්ගලිකත්ව තේරීම් සහ විශ්ලේෂණ සඳහා කැමැත්ත කළමනාකරණය වැඩිදියුණු කර ඇත.
+✅ ක්‍රීඩාව නැවත ආරම්භ කළ පසුවත් ඔබේ පෞද්ගලිකත්ව තේරීම් සුරැකේ.
+</si-LK>
+
+<sw>
+🔒 Maboresho ya chaguo za faragha na udhibiti wa ridhaa ya uchanganuzi.
+✅ Chaguo zako za faragha huhifadhiwa unapowasha mchezo tena.
+</sw>

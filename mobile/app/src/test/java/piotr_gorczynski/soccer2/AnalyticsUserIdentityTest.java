@@ -17,6 +17,7 @@ import static org.mockito.Mockito.*;
 public class AnalyticsUserIdentityTest {
     @org.junit.Before public void approvePlayAccess() throws Exception {
         PlayAgeAccess.allow();
+        AnalyticsRuntime.consentInfoUpdated();
         var field=AnalyticsRuntime.class.getDeclaredField("globalInstance");
         field.setAccessible(true);field.set(null,null);
     }
