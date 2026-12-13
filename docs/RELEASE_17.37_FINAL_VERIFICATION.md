@@ -299,3 +299,28 @@ completion has not been performed, nor have equivalent BD provider paths. Still
 open: physical update starting with persisted collection=true, genuine regional
 NOT_REQUIRED and live parental states; production acquisition attribution remains
 a distinct post-release task. No application/backend changes or deployment made.
+
+
+## Repeat email login after completed onboarding — physical PASS
+
+13 December 2026, Global DEV code74, SM-A505FN. Owner logged out the completed
+email account and subsequently entered its credentials in the normal email login
+form. No password was collected by the assistant. Firebase Auth read confirmed a
+new sign-in at 20:35:15 Warsaw. Menu showed Hello, PlayerAK7VSF.
+
+Allowlisted activity lifecycle inspection after that sign-in found MenuActivity
+markers from 20:35:16 and zero TermsActivity/PickNicknameActivity markers in the
+observed log window. The DEV profile retained nickname PlayerAK7VSF, method=email,
+termsAccepted=true and the original termsAcceptanceDate of 20:03:48 Warsaw.
+No repeated Terms acceptance or nickname entry was needed or performed.
+
+FCM registration completed at 20:35:17.265, FID save at .651 and presence restoration
+at 20:35:18.150. Independent DEV profile read confirmed usable registration and no
+fcmErrorType; verified password account remained active. This is registration/
+presence evidence, not confirmed notification device delivery or GA4 receipt.
+No backend changes, data deletion, production writes or campaign changes.
+
+This closes the previously pending Global repeat-email-login coverage gap. Other
+explicit gaps (persisted-enabled physical upgrade, genuine regional NOT_REQUIRED,
+live parental scenarios and BD-specific provider paths) remain open. Google Ads
+attribution remains separate and requires genuine production acquisition traffic.

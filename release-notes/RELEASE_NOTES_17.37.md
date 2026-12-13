@@ -120,3 +120,7 @@ remaining regional/parental/upgrade-enabled-state gaps remain explicitly open.
 Global email/password authentication and Terms/nickname onboarding physically
 completed on code74 with DEV Auth/Firestore/FCM confirmation. Nickname required
 one retry; the first-attempt reason is unresolved. See final verification report.
+
+
+Global repeat email login also passed: existing Terms/nickname reused, Menu
+opened directly, FCM registration saved without error. See final verification log.
