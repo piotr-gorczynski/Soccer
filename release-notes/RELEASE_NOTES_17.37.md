@@ -110,3 +110,8 @@ Global Play 73 → 74 physical update passed with retained anonymous session,
 settings, denied consent, adult age flow, FCM registration and tournament membership.
 Persisted-enabled upgrade and provider/regional/parental coverage remain open; see
 docs/RELEASE_17.37_FINAL_VERIFICATION.md. No production readiness declaration.
+
+
+Global Internal code74 normal Facebook and Google sign-in passed physically on
+SM-A505FN, including subsequent FCM registration/presence restoration. Email and
+remaining regional/parental/upgrade-enabled-state gaps remain explicitly open.

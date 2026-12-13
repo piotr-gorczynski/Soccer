@@ -1097,3 +1097,33 @@ Next: either use an owner-selected unused provider/email to secure the anonymous
 profile, then test normal sign-in; or explicitly authorize leaving the disposable
 anonymous session to test existing provider accounts. Do not equate link failure
 with a normal-login test, and do not silently merge/delete existing DEV identities.
+
+
+## Normal Facebook and Google sign-in — physical PASS
+
+13 December, Global DEV Internal code74, Samsung SM-A505FN only. Owner explicitly
+authorized logging out the disposable anonymous DEV session to test normal login.
+The anonymous logout warning was confirmed under that authorization; no account
+removal or data clear was performed. Prior linking failures remain documented as
+expected credential collisions and are distinct from these normal sign-in results.
+
+- Facebook: owner pressed Continue as Piotr. Menu displayed Piotr Górczyński FB;
+  Account confirmed method facebook.com. FCM registration completed, FID saved and
+  presence restored (latest inspected sequence 19:48:11–12 Warsaw).
+- After verifying Facebook, logged it out as requested and selected Login with
+  Google. Existing authorized provider session completed without another manual
+  account prompt. Menu displayed Piotr Górczyński; Account confirmed google.com.
+  FCM registration/save/presence restoration confirmed again at 19:50:03–04.
+- Both tests exercised actual normal provider sign-in on the Play-signed DEV build,
+  not linking, SDK fakes, account merging or a new Terms acceptance. No error was
+  shown in either final account state. Phone remains signed in with Google.
+- No advertising/FCM/provider identifiers or raw exception text exported to these
+  results. No confirmed push device delivery or GA4 login_success receipt claimed.
+  Analytics consent had been withdrawn; prior successful DEV event collection is
+  a separate already-documented test, not permission to re-enable collection.
+
+External Facebook/Google functional coverage is now complete for Global DEV on
+this adult test account. Email sign-in and BD-specific external-provider physical
+coverage remain unverified. Other open items: physical upgrade starting with a
+persisted enabled collection flag, genuine regional NOT_REQUIRED and live parental
+scenarios. Actual production attribution remains a separate post-release check.
