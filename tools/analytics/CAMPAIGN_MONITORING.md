@@ -253,3 +253,5 @@ No campaign/conversion/budget changes made. No backend deployment required.
 
 
 13 December 15:08 Warsaw: approved Global DEV code 74 published to Internal testing only. Normal 17.37 / 17.37-BD production candidate is now code 75; production still 17.36 / 17.36-BD (72). Internal update verification pending USB recovery. This is not a new production measurement baseline and does not verify Ads attribution.
+
+Global Internal 73 → 74 update subsequently verified physically on SM-A505FN: retained anonymous session/settings/tournament membership/denied consent; real Age callbacks and FCM registration passed. No collection enabled before UMP refresh observed. This is DEV evidence only; production and Ads measurement baseline remain unchanged.

@@ -181,3 +181,44 @@ Release blockers remain upgrade verification (including persisted-enabled case),
 external-provider logins and genuine regional/parental evidence. Global DEV
 registration functionality passed earlier after owner acceptance. Actual Google
 Ads attribution remains a distinct post-release task on genuine production traffic.
+
+
+## Physical in-place update verified after USB reconnection
+
+Global SM-A505FN updated through regular Play from code 73 to 74. Android package
+UID remained 10738 and firstInstallTime stayed 13 December 10:12:47;
+lastUpdateTime became 15:10:31. No uninstall, app data clear or ADB APK installation.
+The installed APK was pulled and inspected: Firebase DEV project, INTERNAL_TESTING
+metadata, no AgeSignalsTestActivity, normal Play SHA-256 2464D6D4...33733C58 matching
+code 73. Production was not installed/published or modified.
+
+First post-update launch (15:16 Warsaw) retained Hello, Player4S4D5S; Account screen
+confirmed nickname and anonymous login method without authentication/onboarding.
+Settings text and switch states matched the exact pre-update UI baseline:
+English, invite block off, privacy off, animations/moves/tips on. Tournament list
+still shows Midnight Madness Cup 3/10, Join disabled and Leave enabled.
+This verifies UI/account-session and registration continuity, not an exported
+Firebase UID comparison or an independent server audit.
+
+Real applicable-features and age-signals callbacks succeeded at 15:16:10.381/.561;
+no new local age selection was needed. This is the existing adult test account;
+it does not physically verify child/mandatory/parent states. Age decisions were
+not edited or bypassed.
+
+FCM registration completed, FID saved and presence restored in the new process.
+No FCM identifier/token printed; successful submission/device delivery not claimed.
+UMP refreshed at 15:16:11.827 with previous rejection (2224); Analytics authorized
+at that same timestamp only after refresh. collection=false at .830; SDK storage
+purposes and ad_user_data denied, _npa=1. Zero collection=true application markers.
+No early Analytics authorization before the refresh observed. This is bounded
+SDK/log evidence, not network-silence proof. The code 73 persisted collection state
+at update was false; the migration case starting from persisted true is NOT passed.
+It remains covered by automated gate/order tests but not by this physical upgrade.
+
+Opened the existing Link to registered account screen without logging out or
+removing the anonymous profile. Owner was asked to select/complete a test provider
+manually. No external-provider success is claimed before that result is inspected.
+
+After upgrade inspection, temporary diagnostic properties restored and read back:
+debug.firebase.analytics.app=.none., log.tag.FA empty, existing FA-SVC=VERBOSE.
+Network remains restored. Phone remains at owner-selected provider-link checkpoint.

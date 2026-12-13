@@ -104,3 +104,9 @@ Release blockers remain upgrade verification (including persisted-enabled case),
 external-provider logins and genuine regional/parental evidence. Global DEV
 registration functionality passed earlier after owner acceptance. Actual Google
 Ads attribution remains a distinct post-release task on genuine production traffic.
+
+
+Global Play 73 → 74 physical update passed with retained anonymous session,
+settings, denied consent, adult age flow, FCM registration and tournament membership.
+Persisted-enabled upgrade and provider/regional/parental coverage remain open; see
+docs/RELEASE_17.37_FINAL_VERIFICATION.md. No production readiness declaration.
