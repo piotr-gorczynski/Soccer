@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">Zacznij grać</string>
+    <string name="bd_start_supporting">Nie musisz podawać danych konta.</string>
+    <string name="bd_start_payout_help">Dane do wypłaty podasz tylko wtedy, gdy wygrasz nagrodę.</string>
+</resources>

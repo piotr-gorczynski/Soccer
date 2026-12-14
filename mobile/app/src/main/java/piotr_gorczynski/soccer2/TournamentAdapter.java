@@ -81,7 +81,7 @@ public class TournamentAdapter
     // ---------- View-Holder ----------
     public static class VH extends RecyclerView.ViewHolder {
         final TextView name, slots, endsIn, notRegistered;
-        final Button   joinBtn, leaveBtn;
+        final Button   joinBtn, leaveBtn, participantsBtn;
         VH(@NonNull View v) {
             super(v);
             name    = v.findViewById(R.id.name);
@@ -90,6 +90,7 @@ public class TournamentAdapter
             notRegistered = v.findViewById(R.id.notRegistered);
             joinBtn = v.findViewById(R.id.joinBtn);
             leaveBtn = v.findViewById(R.id.leaveBtn);
+            participantsBtn = v.findViewById(R.id.participantsBtn);
         }
     }
 
@@ -116,6 +117,9 @@ public class TournamentAdapter
         String status       = doc.getString("status");            // "registering" | "running"
         Timestamp regDL     = doc.getTimestamp("registrationDeadline");
         Timestamp endDL     = doc.getTimestamp("matchesDeadline");
+
+        h.participantsBtn.setVisibility(View.GONE);
+        h.participantsBtn.setOnClickListener(null);
 
 
 
@@ -144,6 +148,13 @@ public class TournamentAdapter
             h.leaveBtn.setVisibility(View.GONE);
 
         } else if ("registering".equals(status)) {
+
+            h.participantsBtn.setVisibility(View.VISIBLE);
+            h.participantsBtn.setOnClickListener(v -> v.getContext().startActivity(
+                    new Intent(v.getContext(), TournamentResultsActivity.class)
+                            .putExtra("tournamentId", tid)
+                            .putExtra("tournamentName", name)
+                            .putExtra(TournamentResultsActivity.EXTRA_PARTICIPANTS_ONLY, true)));
 
             // ① label: “Registration ends in …”
             long mLeft = Objects.requireNonNull(regDL).toDate().getTime() - System.currentTimeMillis();

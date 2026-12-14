@@ -448,4 +448,7 @@
     <string name="help_unknown_date">Tarehe haipatikani</string>
     <string name="sending_invitation">Inatuma mwaliko…</string>
     <string name="invite_opponent_unreachable">Mchezaji huyu hawezi kupokea mialiko kwa sasa.</string>
+    <string name="tournament_participants">Washiriki</string>
+    <string name="no_tournament_participants">Bado hakuna washiriki.</string>
+    <string name="participants_load_error">Imeshindikana kupakia washiriki. Jaribu tena.</string>
 </resources>

@@ -66,7 +66,7 @@ public class MenuTournamentPromotionTest {
         tournament=mock(DocumentSnapshot.class);
         when(tournament.exists()).thenReturn(true); when(tournament.getId()).thenReturn("cup");
         when(tournament.getString("status")).thenReturn("registering");
-        when(tournament.get("visibleInFlavours")).thenReturn(List.of("bangladesh"));
+        when(tournament.get("visibleInFlavours")).thenReturn(List.of(AnalyticsManager.isBangladesh()?"bangladesh":"global"));
         when(tournament.getTimestamp("registrationDeadline")).thenReturn(new Timestamp(new java.util.Date(System.currentTimeMillis()+60_000)));
         when(tournament.get("maxParticipants")).thenReturn(20L); when(tournament.get("participantsCount")).thenReturn(1L);
         when(tournament.getString("regulation")).thenReturn("rules"); when(tournament.getReference()).thenReturn(reference);
@@ -74,24 +74,24 @@ public class MenuTournamentPromotionTest {
     @After public void cleanup() { firestore.close();authSdk.close(); }
     void set(String name,Object value)throws Exception {Field f=MenuActivity.class.getDeclaredField(name);f.setAccessible(true);f.set(menu,value);}
     void resume()throws Exception {Method m=MenuActivity.class.getDeclaredMethod("continueTournamentPromotion");m.setAccessible(true);m.invoke(menu);}
-    void click()throws Exception {Method m=MenuActivity.class.getDeclaredMethod("openTournamentPromotion",TournamentPromotion.class);m.setAccessible(true);m.invoke(menu,TournamentPromotion.parse(TournamentPromotionTest.response()));}
+    void click()throws Exception {Method m=MenuActivity.class.getDeclaredMethod("openTournamentPromotion",TournamentPromotion.class);m.setAccessible(true);var response=TournamentPromotionTest.response();
+        if(!AnalyticsManager.isBangladesh()) ((java.util.Map<String,Object>)response.get("tournament")).put("market","global");
+        m.invoke(menu,TournamentPromotion.parse(response));}
     void drain(){shadowOf(Looper.getMainLooper()).idle();}
     void select(){PendingTournamentPromotion.select(menu,"cup","owner",System.currentTimeMillis());}
     void participant(boolean joined){DocumentSnapshot doc=mock(DocumentSnapshot.class);when(doc.exists()).thenReturn(joined);participantResponse.setResult(doc);drain();}
 
-    @Test public void guestClickLaunchesExistingLoginWithoutAdAndGlobalDoesNothing()throws Exception {
+    @Test public void guestClickLaunchesExistingLoginWithoutAdInBothFlavours()throws Exception {
         when(auth.getUid()).thenReturn(null); click(); click();
-        assertEquals(AnalyticsManager.isBangladesh()?1:0,menu.loginLaunches); assertEquals(0,menu.adCalls);
-        if(AnalyticsManager.isBangladesh())verify(analytics,times(1)).trackTournamentPromotionClick("cup");
-        else verifyNoInteractions(analytics);
+        assertEquals(1,menu.loginLaunches); assertEquals(0,menu.adCalls);
+        verify(analytics,times(1)).trackTournamentPromotionClick("cup");
     }
     @Test public void firstWinGuestHandoffUsesExistingLoginOnceAndCancellationReturnsSafely()throws Exception {
         when(auth.getUid()).thenReturn(null);
         PendingTournamentPromotion.select(menu,"cup",null,System.currentTimeMillis(),"first_win");
         resume();resume();
-        assertEquals(AnalyticsManager.isBangladesh()?1:0,menu.loginLaunches);
+        assertEquals(1,menu.loginLaunches);
         assertEquals(0,menu.adCalls);verifyNoInteractions(db);verifyNoInteractions(analytics);
-        if(!AnalyticsManager.isBangladesh())return;
         menu.onTournamentPromotionLoginReturned();resume();
         assertFalse(PendingTournamentPromotion.isFirstWinSelection(menu,null,System.currentTimeMillis()));
         assertEquals(1,menu.loginLaunches);assertNull(shadowOf(menu).getNextStartedActivity());
@@ -99,7 +99,6 @@ public class MenuTournamentPromotionTest {
     @Test public void firstWinSelectionResumesExistingRegulationAfterAuthenticationTermsAndNickname()throws Exception {
         when(auth.getUid()).thenReturn(null);
         PendingTournamentPromotion.select(menu,"cup",null,System.currentTimeMillis(),"first_win");resume();
-        if(!AnalyticsManager.isBangladesh()){verifyNoInteractions(db);return;}
         when(auth.getUid()).thenReturn("owner");
         PendingTournamentPromotion.forUser(menu,"owner",System.currentTimeMillis());
         menu.onTournamentPromotionLoginReturned();
@@ -116,7 +115,6 @@ public class MenuTournamentPromotionTest {
     }
     @Test public void completedProfileAndTermsResumeSelectedTournamentWithoutJoiningAutomatically()throws Exception {
         select();resume();
-        if(!AnalyticsManager.isBangladesh()){verifyNoInteractions(db);return;}
         tournamentResponse.setResult(tournament);drain();participant(false);
         assertNull(shadowOf(menu).getNextStartedActivity());
         menu.terms.setResult(true);drain();
@@ -132,7 +130,6 @@ public class MenuTournamentPromotionTest {
         set("nicknameProfileTask",Tasks.forResult(profile));resume();verifyNoInteractions(db);
     }
     @Test public void closedOrFullTournamentIsRevalidatedAndSelectionCleared()throws Exception {
-        if(!AnalyticsManager.isBangladesh())return;
         select();resume();when(tournament.get("participantsCount")).thenReturn(20L);
         tournamentResponse.setResult(tournament);drain();
         assertNull(shadowOf(menu).getNextStartedActivity());
@@ -140,21 +137,18 @@ public class MenuTournamentPromotionTest {
         verify(reference,never()).collection("participants");
     }
     @Test public void existingParticipantOpensLobbyRatherThanDuplicateJoin()throws Exception {
-        if(!AnalyticsManager.isBangladesh())return;
         select();resume();tournamentResponse.setResult(tournament);drain();participant(true);
         menu.terms.setResult(true);drain();
         assertEquals(TournamentLobbyActivity.class.getName(),shadowOf(menu).getNextStartedActivity().getComponent().getClassName());
         verifyNoInteractions(analytics);
     }
     @Test public void offlineReadKeepsDestinationForRetryWithoutOpeningScreen()throws Exception {
-        if(!AnalyticsManager.isBangladesh())return;
         select();resume();tournamentResponse.setException(new IllegalStateException("network"));drain();
         assertEquals("cup",PendingTournamentPromotion.forUser(menu,"owner",System.currentTimeMillis()));
         assertNull(shadowOf(menu).getNextStartedActivity());
     }
     @Test public void cardSelectionSurvivesAuthenticationTermsAndNicknameUntilExistingContinuationRuns()throws Exception {
         when(auth.getUid()).thenReturn(null);click();
-        if(!AnalyticsManager.isBangladesh()){assertEquals(0,menu.loginLaunches);verifyNoInteractions(db);return;}
         assertTrue(PendingTournamentPromotion.isLoginEntry(menu,PendingTournamentPromotion.loginIntent(menu),System.currentTimeMillis()));
         when(auth.getUid()).thenReturn("owner");set("confirmedTermsUid",null);resume();
         assertEquals("cup",PendingTournamentPromotion.forUser(menu,"owner",System.currentTimeMillis()));verifyNoInteractions(db);

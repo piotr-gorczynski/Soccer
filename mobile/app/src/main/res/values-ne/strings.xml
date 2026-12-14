@@ -482,4 +482,7 @@
     <string name="help_unknown_date">मिति उपलब्ध छैन</string>
     <string name="sending_invitation">निमन्त्रणा पठाइँदै छ…</string>
     <string name="invite_opponent_unreachable">यो खेलाडीले अहिले निमन्त्रणा प्राप्त गर्न सक्दैन।</string>
+    <string name="tournament_participants">सहभागीहरू</string>
+    <string name="no_tournament_participants">अहिलेसम्म कुनै सहभागी छैनन्।</string>
+    <string name="participants_load_error">सहभागीहरूको सूची लोड गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
 </resources>

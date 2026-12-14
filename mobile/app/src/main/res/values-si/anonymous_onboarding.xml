@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">ක්‍රීඩා කිරීම අරඹන්න</string>
+    <string name="bd_start_supporting">ගිණුම් විස්තර ලබා දීම අවශ්‍ය නැත.</string>
+    <string name="bd_start_payout_help">ත්‍යාගයක් දිනා ගත්තොත් පමණක් මුදල් ලබා ගැනීමට අවශ්‍ය විස්තර ලබා දෙන්න.</string>
+</resources>

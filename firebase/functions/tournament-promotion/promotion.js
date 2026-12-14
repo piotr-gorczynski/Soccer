@@ -46,4 +46,24 @@ async function findPromotion(db, now) {
   }
   return promotions;
 }
-module.exports = { projectTournament, findPromotion };
+// Non-cash Global tournaments only. Keep the public response free of player data.
+function projectGlobalTournament(id, data, now) {
+  const deadline = data?.registrationDeadline?.toMillis?.();
+  if (data?.status !== "registering" || data.prizePool?.enabled === true
+      || (Array.isArray(data.visibleInFlavours) && !data.visibleInFlavours.includes("global"))
+      || !Number.isSafeInteger(deadline) || deadline <= now
+      || !Number.isSafeInteger(data.maxParticipants) || data.maxParticipants <= 0
+      || !Number.isSafeInteger(data.participantsCount) || data.participantsCount < 0
+      || data.participantsCount >= data.maxParticipants
+      || typeof data.name !== "string" || !data.name.trim() || data.name.length > 200
+      || typeof data.regulation !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(data.regulation)
+      || !/^[A-Za-z0-9_-]{1,128}$/.test(id)) return null;
+  return { id, name: data.name.trim(), regulationId: data.regulation,
+    market: "global", registrationDeadlineMillis: deadline };
+}
+async function findGlobalPromotion(db, now) {
+  const snap = await db.collection("tournaments").where("status", "==", "registering").get();
+  return snap.docs.map(d => projectGlobalTournament(d.id, d.data(), now)).filter(Boolean)
+    .sort((a,b) => a.registrationDeadlineMillis - b.registrationDeadlineMillis || a.id.localeCompare(b.id));
+}
+module.exports = { projectTournament, findPromotion, projectGlobalTournament, findGlobalPromotion };

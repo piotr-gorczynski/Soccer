@@ -55,7 +55,6 @@ public class TournamentLoginContextTest {
     }
     private void checkContext(Login login,boolean expected) {
         View context=login.findViewById(R.id.tournamentLoginContext);
-        if(!bd()) { assertNull(context);return; }
         assertEquals(expected?View.VISIBLE:View.GONE,context.getVisibility());
         if(expected) {
             assertEquals(login.getString(R.string.bd_tournament_login_title),
@@ -71,7 +70,7 @@ public class TournamentLoginContextTest {
         var prefs=app.getSharedPreferences(LanguageManager.PREFS_FILE,0);
         var before=new HashMap<>(prefs.getAll());
         Login tournament=open(PendingTournamentPromotion.loginIntent(app));checkContext(tournament,true);
-        verify(app.analytics).trackLoginScreenOpened(bd()?"tournament":"account");
+        verify(app.analytics).trackLoginScreenOpened("tournament");
         assertEquals(before,prefs.getAll());clearInvocations(app.analytics);
         Login normal=open(new Intent());checkContext(normal,false);
         verify(app.analytics).trackLoginScreenOpened("account");assertEquals(before,prefs.getAll());
@@ -93,7 +92,7 @@ public class TournamentLoginContextTest {
         PendingTournamentPromotion.select(app,"cup",null,System.currentTimeMillis());
         var controller=Robolectric.buildActivity(Login.class,PendingTournamentPromotion.loginIntent(app)).create().start().resume();
         checkContext(controller.get(),true);controller.recreate();checkContext(controller.get(),true);
-        if(bd()) {
+        {
             assertEquals("টুর্নামেন্টে যোগ দিন",((TextView)controller.get().findViewById(R.id.tournamentLoginTitle)).getText().toString());
             assertEquals("নির্বাচিত টুর্নামেন্টে এগিয়ে যেতে লগইন করুন অথবা খেলা শুরু করুন।",
                     ((TextView)controller.get().findViewById(R.id.tournamentLoginMessage)).getText().toString());
@@ -137,7 +136,6 @@ public class TournamentLoginContextTest {
         assertFalse(login.isFinishing());
     }
     @Test public void cancellingPromotionLoginReturnsToMenuAndExistingResultHandlerClearsSelection() {
-        org.junit.Assume.assumeTrue(bd());
         MenuActivity menu=Robolectric.buildActivity(MenuActivity.class).get();menu.setTheme(R.style.AppTheme);
         PendingTournamentPromotion.select(menu,"cup",null,System.currentTimeMillis());
         menu.launchTournamentPromotionLogin();
@@ -149,5 +147,17 @@ public class TournamentLoginContextTest {
         assertFalse(PendingTournamentPromotion.isLoginEntry(menu,launch.intent,System.currentTimeMillis()));
         assertFalse(menu.isFinishing());
         verify(managers.constructed().get(0),never()).loginAnonymously(any());
+    }
+
+    @Test public void sharedScrollableLoginPlacesStartPlayingFirstAndKeepsPayoutCopyBangladeshOnly() {
+        Login login=open(new Intent());
+        View start=login.findViewById(R.id.btnUniversalAnonymous);
+        android.view.ViewGroup buttons=(android.view.ViewGroup)start.getParent();
+        assertTrue(buttons.getParent() instanceof android.widget.ScrollView);
+        assertTrue(buttons.indexOfChild(start)<buttons.indexOfChild(login.findViewById(R.id.btnUniversalEmail)));
+        assertEquals(login.getString(R.string.bd_start_playing),((TextView)start).getText().toString());
+        assertEquals(login.getString(R.string.bd_start_supporting),((TextView)login.findViewById(R.id.bdStartSupportingText)).getText().toString());
+        assertEquals(bd()?View.VISIBLE:View.GONE,login.findViewById(R.id.bdStartPayoutText).getVisibility());
+        assertEquals(View.GONE,login.findViewById(R.id.tournamentLoginContext).getVisibility());
     }
 }

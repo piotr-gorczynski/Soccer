@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">खेल्न सुरु गर्नुहोस्</string>
+    <string name="bd_start_supporting">खाताको विवरण दिनु पर्दैन।</string>
+    <string name="bd_start_payout_help">पुरस्कार जितेमा मात्र रकम प्राप्त गर्न आवश्यक विवरण दिनुपर्छ।</string>
+</resources>

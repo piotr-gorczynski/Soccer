@@ -643,9 +643,7 @@ public class MenuActivity extends BaseActivity {
         termsScreenOpen = false;
         nicknameScreenOpen = false;
         coverMenuWhileResolving();
-        if (AppFlavourDetector.isBangladeshFlavour(this)) {
-            PendingTournamentPromotion.forUser(this,FirebaseAuth.getInstance().getUid(),System.currentTimeMillis());
-        }
+        PendingTournamentPromotion.forUser(this,FirebaseAuth.getInstance().getUid(),System.currentTimeMillis());
 
         String lang = LanguageManager.getCurrentLanguageCode(this);
         if (currentLanguage == null || !currentLanguage.equals(lang)) {
@@ -1021,7 +1019,7 @@ public class MenuActivity extends BaseActivity {
         // Get analytics manager for user research
         analyticsManager = app.getAnalyticsManager();
         View promotion=findViewById(R.id.tournamentPromoCard);
-        if (AppFlavourDetector.isBangladeshFlavour(this) && promotion!=null) {
+        if (promotion!=null) {
             tournamentPromotionCard=new TournamentPromotionCard(promotion,
                     TournamentPromotionCard.firebaseLoader(), this::openTournamentPromotion,
                     () -> hasWindowFocus() && (loadingOverlay == null || loadingOverlay.getVisibility() == View.GONE),
@@ -1735,7 +1733,7 @@ public class MenuActivity extends BaseActivity {
     }
 
     private void openTournamentPromotion(TournamentPromotion offer) {
-        if (!AppFlavourDetector.isBangladeshFlavour(this) || tournamentPromotionOpening || tournamentPromotionLoginOpening) return;
+        if (offer.isGlobal() == AppFlavourDetector.isBangladeshFlavour(this) || tournamentPromotionOpening || tournamentPromotionLoginOpening) return;
         String uid=FirebaseAuth.getInstance().getUid();
         PendingTournamentPromotion.select(this,offer.id,uid,System.currentTimeMillis());
         analyticsManager.trackTournamentPromotionClick(offer.id);
@@ -1758,7 +1756,7 @@ public class MenuActivity extends BaseActivity {
     }
 
     private void continueTournamentPromotion() {
-        if (!AppFlavourDetector.isBangladeshFlavour(this) || tournamentPromotionOpening
+        if (tournamentPromotionOpening
                 || !canContinueAfterAd() || menuInitializationPending || menuResumeWorkPending
                 || isBackendCheckInProgress || !isBackendAvailable || termsCheckInFlight
                 || termsScreenOpen || nicknameScreenOpen || adFlowInProgress || pendingAdContinuation!=null) return;
@@ -1791,7 +1789,7 @@ public class MenuActivity extends BaseActivity {
                         return;
                     }
                     DocumentSnapshot tournament=task.getResult();
-                    if (!TournamentPromotion.isOpen(tournament,System.currentTimeMillis())) {
+                    if (!TournamentPromotion.isOpenForCurrentFlavour(tournament,System.currentTimeMillis())) {
                         PendingTournamentPromotion.clear(this);
                         if (tournamentPromotionCard!=null) tournamentPromotionCard.start();
                         Toast.makeText(this,R.string.registration_closed,Toast.LENGTH_LONG).show();

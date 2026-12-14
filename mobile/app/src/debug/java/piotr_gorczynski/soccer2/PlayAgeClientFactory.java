@@ -11,8 +11,12 @@ final class PlayAgeClientFactory {
     static PlayAgeSignalsClient create(Activity activity) {
         if (!"_dev".equals(BuildConfig.FLAVOR_environment) || !GlobalAgePolicy.applies())
             return new PlayAgeSignalsClient(activity);
-        String scenario = activity.getSharedPreferences("age_debug_test", 0).getString("scenario", "real");
+        // Local DEV debug installs are not owned by Play. Use the official SDK fake
+        // for an optional-sharing response; the user still declares their own age.
+        // TEST/PROD and every release build retain the real service.
+        String scenario = activity.getSharedPreferences("age_debug_test", 0).getString("scenario", "optional");
         if ("real".equals(scenario)) return new PlayAgeSignalsClient(activity);
+        android.util.Log.i("TAG_Soccer", "DEV DEBUG Age Signals simulation: " + scenario);
         FakeAgeSignalsManager fake = new FakeAgeSignalsManager();
         if (scenario.equals("timeout")) {
             return new PlayAgeSignalsClient(fake) {

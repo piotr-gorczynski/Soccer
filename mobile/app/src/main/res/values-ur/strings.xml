@@ -482,4 +482,7 @@
     <string name="help_unknown_date">تاریخ دستیاب نہیں</string>
     <string name="sending_invitation">دعوت بھیجی جا رہی ہے…</string>
     <string name="invite_opponent_unreachable">یہ کھلاڑی اس وقت دعوتیں وصول نہیں کر سکتا۔</string>
+    <string name="tournament_participants">شرکاء</string>
+    <string name="no_tournament_participants">ابھی کوئی شریک نہیں ہے۔</string>
+    <string name="participants_load_error">شرکاء کی فہرست لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔</string>
 </resources>

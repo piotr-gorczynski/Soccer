@@ -38,6 +38,32 @@ public class PlayAgeDebugFactoryTest {
         assertTrue(decision("teen16").teenOnly());
         assertFalse(decision("adult").teenOnly());
     }
+    @Test public void defaultLocalDebugResponseStillRequiresUserAgeAndPreservesDeclaration() {
+        try (var controller=Robolectric.buildActivity(Activity.class).setup()) {
+            Activity activity=controller.get();
+            activity.getSharedPreferences("age_debug_test",0).edit().clear().commit();
+            GlobalAgePolicy.declare(activity,GlobalAgePolicy.Band.UNKNOWN);
+            var results=new ArrayList<PlayAgeSignalsClient.Decision>();
+            PlayAgeClientFactory.create(activity).check(activity,results::add);
+            shadowOf(Looper.getMainLooper()).idle();
+            assertEquals(PlayAgeSignalsClient.Outcome.LOCAL_DECLARATION,results.get(0).outcome());
+            assertEquals(GlobalAgePolicy.Band.UNKNOWN,GlobalAgePolicy.band(activity));
+            GlobalAgePolicy.declare(activity,GlobalAgePolicy.Band.TEEN);
+            results.clear();PlayAgeClientFactory.create(activity).check(activity,results::add);
+            shadowOf(Looper.getMainLooper()).idle();
+            assertEquals(GlobalAgePolicy.Band.TEEN,GlobalAgePolicy.band(activity));
+            GlobalAgePolicy.declare(activity,GlobalAgePolicy.Band.UNKNOWN);
+        }
+    }
+    @Test public void realTestEntryStoresExplicitOverrideRatherThanDefaultSimulation() throws ClassNotFoundException {
+        Activity activity=Robolectric.buildActivity(Activity.class).setup().get();
+        activity.getSharedPreferences("age_debug_test",0).edit().putString("scenario","optional").commit();
+        var entry=Class.forName("piotr_gorczynski.soccer2.AgeSignalsTestActivity").asSubclass(Activity.class);
+        try(var controller=Robolectric.buildActivity(entry,
+                new android.content.Intent().putExtra("scenario","real")).create()) {
+            assertEquals("real",activity.getSharedPreferences("age_debug_test",0).getString("scenario",null));
+        } finally {activity.getSharedPreferences("age_debug_test",0).edit().clear().commit();activity.finish();}
+    }
     @Test public void sharingAndVerificationScenarios() {
         assertEquals(PlayAgeSignalsClient.Outcome.LOCAL_DECLARATION,decision("optional").outcome());
         assertEquals(PlayAgeSignalsClient.Outcome.VERIFY_IN_PLAY,decision("mandatory_not_shared").outcome());

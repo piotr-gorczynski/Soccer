@@ -4,4 +4,5 @@
     <string name="first_win_tournament_message">هل يمكنك الفوز ببطولة بنغلاديش؟</string>
     <string name="first_win_tournament_join">انضم إلى البطولة</string>
     <string name="first_win_tournament_not_now">ليس الآن</string>
+    <string name="first_win_global_tournament_message">هل أنت مستعد لتحدٍّ جديد؟ انضم إلى بطولة والعب ضد لاعبين آخرين.</string>
 </resources>

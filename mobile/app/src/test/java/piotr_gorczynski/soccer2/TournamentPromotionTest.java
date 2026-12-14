@@ -88,11 +88,13 @@ public class TournamentPromotionTest {
             assertTrue(localized.getString(R.string.tournament_promo_deadline,"TEST_DATE").contains("TEST_DATE"));
         }
     }
-    @Test public void onlyBangladeshLayoutHasCardAndSmallScreenKeepsAllButtonsReachable() {
+    @Test public void bothLayoutsHaveCardAndSmallScreenKeepsAllButtonsReachable() {
         View root=LayoutInflater.from(context).inflate(R.layout.activity_menu,null);
         View card=root.findViewById(R.id.tournamentPromoCard);
-        if(!AnalyticsManager.isBangladesh()) { assertNull(card); return; }
         assertNotNull(card); card.setVisibility(View.VISIBLE);
+        int playerSize=Math.round(64*context.getResources().getDisplayMetrics().density);
+        assertEquals(playerSize,root.findViewById(R.id.menu_running_player).getLayoutParams().height);
+        assertEquals(playerSize,root.findViewById(R.id.menu_running_player).getLayoutParams().width);
         ((LinearLayout)card).addView(LayoutInflater.from(context).inflate(R.layout.item_tournament_promotion,(LinearLayout)card,false));
         float titleSize=((TextView)root.findViewById(R.id.tournamentPromoName)).getTextSize();
         assertEquals(titleSize,((TextView)root.findViewById(R.id.tournamentPromoPrize)).getTextSize(),0.01f);
@@ -106,6 +108,27 @@ public class TournamentPromotionTest {
         NestedScrollView scroll=(NestedScrollView)root.findViewById(R.id.menu_center_container).getParent();
         assertTrue(scroll.getChildAt(0).getMeasuredHeight()>scroll.getMeasuredHeight());
         assertNotNull(root.findViewById(R.id.youVsAndroidBtn)); assertNotNull(root.findViewById(R.id.openMyPrizesBtn));
+    }
+    @Test public void globalMenuShowsNearestGlobalOnlyWithoutCashAgeOrWalletClaims() {
+        org.junit.Assume.assumeFalse(AnalyticsManager.isBangladesh());
+        LinearLayout cards=(LinearLayout)LayoutInflater.from(context).inflate(R.layout.activity_menu,null).findViewById(R.id.tournamentPromoCard);
+        @SuppressWarnings("unchecked") var bd=(Map<String,Object>)response().get("tournament");
+        var later=new java.util.HashMap<String,Object>(bd);
+        later.put("id","later");later.put("market","global");later.put("registrationDeadlineMillis",1010000L);
+        var nearest=new java.util.HashMap<String,Object>(later);
+        nearest.put("id","nearest");nearest.put("name","Global Cup");nearest.put("registrationDeadlineMillis",1003000L);
+        AtomicInteger clicks=new AtomicInteger();
+        controller=new TournamentPromotionCard(cards,()->Tasks.forResult((Object)Map.of("serverTimeMillis",1000000L,
+                "tournaments",java.util.List.of(bd,later,nearest))),offer->{assertEquals("nearest",offer.id);clicks.incrementAndGet();},()->false,offer->fail());
+        controller.start();shadowOf(Looper.getMainLooper()).idle();
+        assertEquals(1,cards.getChildCount());
+        View item=cards.getChildAt(0);
+        assertEquals("Global Cup",((TextView)item.findViewById(R.id.tournamentPromoName)).getText().toString());
+        for(int id:new int[]{R.id.tournamentPromoPrize,R.id.tournamentPromoEligibility,R.id.tournamentPromoPayout})
+            assertEquals(View.GONE,item.findViewById(id).getVisibility());
+        item.performClick();assertEquals(1,clicks.get());
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(4));
+        assertEquals(View.GONE,cards.getVisibility());item.performClick();assertEquals(1,clicks.get());
     }
     @Test public void cardClickUsesOfferAndDeadlineHidesItWithoutAnotherRequest() {
         if(!AnalyticsManager.isBangladesh()) return;

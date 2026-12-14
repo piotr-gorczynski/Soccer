@@ -4,4 +4,5 @@
     <string name="first_win_tournament_message">Бангладешийн тэмцээнд ч түрүүлж чадах уу?</string>
     <string name="first_win_tournament_join">Тэмцээнд оролцох</string>
     <string name="first_win_tournament_not_now">Одоо биш</string>
+    <string name="first_win_global_tournament_message">Шинэ сорилтод бэлэн үү? Тэмцээнд нэгдэж бусад тоглогчтой тоглоорой.</string>
 </resources>

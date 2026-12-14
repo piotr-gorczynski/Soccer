@@ -448,4 +448,7 @@
     <string name="help_unknown_date">දිනය නොමැත</string>
     <string name="sending_invitation">ආරාධනය යවමින්…</string>
     <string name="invite_opponent_unreachable">මෙම ක්‍රීඩකයාට දැන් ආරාධනා ලැබිය නොහැක.</string>
+    <string name="tournament_participants">සහභාගිවන්නන්</string>
+    <string name="no_tournament_participants">තවමත් සහභාගිවන්නන් නැත.</string>
+    <string name="participants_load_error">සහභාගිවන්නන්ගේ ලැයිස්තුව පූරණය කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
 </resources>

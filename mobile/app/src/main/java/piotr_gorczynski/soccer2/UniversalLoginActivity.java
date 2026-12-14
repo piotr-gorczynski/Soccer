@@ -52,8 +52,9 @@ public class UniversalLoginActivity extends BaseActivity {
         // Get analytics manager from SoccerApp
         analyticsManager = ((SoccerApp) getApplicationContext()).getAnalyticsManager();
 
-        boolean tournamentLogin=AppFlavourDetector.isBangladeshFlavour(this)
-                && PendingTournamentPromotion.isLoginEntry(this,getIntent(),System.currentTimeMillis());
+        findViewById(R.id.bdStartPayoutText).setVisibility(
+                AppFlavourDetector.isBangladeshFlavour(this) ? View.VISIBLE : View.GONE);
+        boolean tournamentLogin=PendingTournamentPromotion.isLoginEntry(this,getIntent(),System.currentTimeMillis());
         if(tournamentLogin) findViewById(R.id.tournamentLoginContext).setVisibility(View.VISIBLE);
         
         // Track that login screen was opened
