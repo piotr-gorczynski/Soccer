@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">بازی را شروع کنید</string>
+    <string name="bd_start_supporting">نیازی به ارائه اطلاعات حساب نیست.</string>
+    <string name="bd_start_payout_help">فقط در صورت برنده شدن جایزه، اطلاعات دریافت وجه را ارائه می‌کنید.</string>
+</resources>

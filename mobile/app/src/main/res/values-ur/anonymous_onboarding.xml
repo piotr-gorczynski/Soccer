@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">کھیلنا شروع کریں</string>
+    <string name="bd_start_supporting">اکاؤنٹ کی تفصیلات دینے کی ضرورت نہیں۔</string>
+    <string name="bd_start_payout_help">انعام جیتنے پر ہی رقم وصول کرنے کے لیے ضروری تفصیلات دینی ہوں گی۔</string>
+</resources>

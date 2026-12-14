@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">Start Playing</string>
+    <string name="bd_start_supporting">No account details required.</string>
+    <string name="bd_start_payout_help">You only provide payout details if you win a prize.</string>
+</resources>

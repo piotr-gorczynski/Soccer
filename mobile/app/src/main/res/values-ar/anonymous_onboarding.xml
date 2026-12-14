@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">ابدأ اللعب</string>
+    <string name="bd_start_supporting">لا حاجة إلى تقديم بيانات حساب.</string>
+    <string name="bd_start_payout_help">لن تُطلب منك بيانات استلام الجائزة إلا إذا فزت بها.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">Empezar a jugar</string>
+    <string name="bd_start_supporting">No necesitas proporcionar datos de una cuenta.</string>
+    <string name="bd_start_payout_help">Solo tendrás que proporcionar los datos para recibir el pago si ganas un premio.</string>
+</resources>

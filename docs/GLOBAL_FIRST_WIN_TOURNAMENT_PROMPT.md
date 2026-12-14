@@ -4,17 +4,18 @@ Implemented on dev, 14 December 2026. Backend deployed to DEV only (receipt belo
 Android changes are not published or physically tested yet.
 
 - Reuses FirstWinTournamentPrompt, GameplayMilestones and PendingTournamentPromotion.
-  Global local standalone games (types1/2) use the same first-win opportunity as BD;
+  Global local standalone games (types1/2) use the same post-win opportunity as BD;
   Global network/tournament results retain their existing result handling.
-- Only a genuine first completed victory is eligible. A first loss does not consume
-  the victory; existing recorded/legacy wins are not reset or relabelled. One prompt
+- Each genuine completed victory can check the current promotion, including when
+  earlier wins happened before the tournament existed. The first_win Analytics
+  milestone remains installation-scoped; recorded/legacy wins are not reset or relabelled. One prompt
   per device/tournament; Not now consumes exposure. No queued popup on later menus.
 - Global accepts only a currently open, non-full, non-cash Global tournament,
   excluding existing participants. Logged-out users can read a small public offer;
   no automatic anonymous account is created. Selected tournament survives normal
   login/Terms/nickname and resumes existing RegulationActivity/join flow. Membership,
   capacity and deadline are rechecked before entering that flow. No automatic join.
-- BD copy, cash eligibility, configured payouts, first-win semantics and menu card
+- BD copy, cash eligibility, configured payouts, first_win Analytics and menu card
   remain unchanged. Global does not get a new menu card. Existing age and consent
   gates remain in place; no additional ad/personalization permission is granted.
 
@@ -30,6 +31,8 @@ translated in all20 resource locales; existing title/buttons already have transl
 
 Existing `first_win_tournament_prompt`, controlled `action=shown|join|not_now` and
 `source=first_win` now work in Global. Global payload omits BD prize/currency fields.
+These historical prompt/source names are retained for funnel continuity; a prompt
+can now follow a later victory. They do not mean another first_win milestone occurred.
 Only real tournament_join_success records joining; it retains source=first_win via
 the existing bounded, account-owned attribution. Existing Analytics consent gating
 applies to all events; unit checks are not live DebugView or Ads attribution proof.
@@ -53,7 +56,9 @@ the Global prompt rejects them safely, leaving the ordinary winner dialog.
 Trigger-number correction:610-deploy-tournament-promotion is authoritative;
 580-deploy-support-tickets deploys the help centre and is unrelated to this feature.
 
-Physical DEV follow-up: fresh first-win state; first lose then win a standalone game;
+Physical DEV follow-up: win before any promotion exists, create an eligible tournament,
+then win again; expect the invitation and only one first_win milestone. Also test
+first lose then win a standalone game;
 verify a single dialog; Not now then another win/restart does not repeat; separate
 fresh fixture Join→normal authentication→Terms/nickname if needed→existing rules/join;
 verify membership filtering, expired/full/no offers, denied-consent Analytics and

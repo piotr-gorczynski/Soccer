@@ -87,13 +87,16 @@ public class FirstWinTournamentPromptTest {
         assertNull(PendingTournamentPromotion.joinSource(activity,"cup","new-user",now+86400001L));
         verify(analytics).trackFirstWinTournamentPrompt(any(),eq("join"));
     }
-    @Test public void actualFirstWinIsRecordedWithoutAnyActiveTournamentAndDoesNotRepeatAfterRecreation() {
+    @Test public void winBeforeTournamentExistsStillPromptsAfterItsCreationWithoutRepeatingFirstWin() {
         create();prompt.completedWin();
         complete(Map.of("serverTimeMillis",1000000L,"tournaments",List.of()));
         verify(analytics).trackFirstWin(2);
         verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
         prompt.stop();request=new TaskCompletionSource<>();create();prompt.completedWin();
-        verify(analytics,times(1)).trackFirstWin(2);assertEquals(1,loads.get());
+        assertEquals(2,loads.get());complete(response());
+        assertTrue(dialog().isShowing());assertEquals(1,replacements.get());
+        verify(analytics,times(1)).trackFirstWin(2);
+        verify(analytics).trackFirstWinTournamentPrompt(any(),eq("shown"));
     }
     @Test public void rejectedOrFailedOnlineResultCannotRecordFirstWin() {
         create();var confirmation=new TaskCompletionSource<Boolean>();
@@ -123,8 +126,26 @@ public class FirstWinTournamentPromptTest {
         assertEquals(1,declines.get());assertEquals(0,joins.get());
         verify(analytics).trackFirstWinTournamentPrompt(any(),eq("not_now"));
         prompt.stop();request=new TaskCompletionSource<>();create();prompt.completedWin();
-        assertEquals(1,loads.get());assertTrue(prefs.getBoolean("first_win_prompt_shown_cup",false));
+        complete(response());
+        assertEquals(2,loads.get());assertTrue(prefs.getBoolean("first_win_prompt_shown_cup",false));
+        assertEquals(1,replacements.get());
+        verify(analytics,times(1)).trackFirstWinTournamentPrompt(any(),eq("shown"));
+        verify(analytics,times(1)).trackFirstWin(2);
         assertNull(PendingTournamentPromotion.forUser(activity,"user",System.currentTimeMillis()));
+    }
+    @Test public void newTournamentCanPromptAfterNotNowForPreviousTournamentWithPrefetchAfterRecordedWin() {
+        create();prompt.completedWin();complete(response());
+        dialog().getButton(-2).performClick();Shadows.shadowOf(Looper.getMainLooper()).idle();
+        prompt.stop();request=new TaskCompletionSource<>();create();prompt.prefetch();
+        assertEquals(2,loads.get());
+        @SuppressWarnings("unchecked") var next=(Map<String,Object>)((Map<?,?>)response()).get("tournament");
+        next.put("id","next-cup");
+        complete(Map.of("serverTimeMillis",1000000L,"tournament",next));
+        prompt.completedWin();Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertEquals(2,loads.get());assertEquals(2,replacements.get());assertTrue(dialog().isShowing());
+        assertTrue(prefs.getBoolean("first_win_prompt_shown_next-cup",false));
+        verify(analytics,times(1)).trackFirstWin(2);
+        verify(analytics,times(2)).trackFirstWinTournamentPrompt(any(),eq("shown"));
     }
     @Test public void prefetchCannotInviteSomeoneWhoJoinedBeforeTheirWin() {
         uid.set("owner");create();prompt.prefetch();complete(response());
@@ -225,7 +246,9 @@ public class FirstWinTournamentPromptTest {
     }
     @Test public void legacyPlayersAreNotMislabelledAsFirstWinAndMenuClicksReplaceAttribution() {
         prefs.edit().putBoolean("first_game_completed",true).commit();create();prompt.completedWin();
-        assertEquals(0,loads.get());verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
+        assertEquals(1,loads.get());complete(response());
+        verify(analytics,never()).trackFirstWin(anyInt());
+        verify(analytics).trackFirstWinTournamentPrompt(any(),eq("shown"));
         long now=System.currentTimeMillis();
         PendingTournamentPromotion.select(activity,"cup","user",now,"first_win");
         assertEquals("first_win",PendingTournamentPromotion.joinSource(activity,"cup","user",now));

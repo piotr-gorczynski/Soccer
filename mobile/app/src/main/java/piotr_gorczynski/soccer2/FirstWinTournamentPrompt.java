@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
-/** One first-win opportunity, owned by the result screen. Never queues a later Menu popup. */
+/** A post-win opportunity per tournament, owned by the result screen. Never queues a Menu popup. */
 final class FirstWinTournamentPrompt {
     private static final String SHOWN="first_win_prompt_shown_";
     private final AppCompatActivity activity;
@@ -61,7 +61,7 @@ final class FirstWinTournamentPrompt {
 
     /** Warm the same public/member-filtered promotion while playing, to avoid a post-win network pause. */
     void prefetch() {
-        if (stopped || milestones.hasRecordedWin()) return;
+        if (stopped) return;
         prefetchOwner=uid.get();
         prefetchStartedAt=clock.getAsLong();
         prefetched=loader.load();
@@ -82,18 +82,15 @@ final class FirstWinTournamentPrompt {
 
     void completedWin(Task<Boolean> confirmation,Runnable standardResult,int gameType) {
         if (deciding || decided || stopped) return;
-        if (milestones.hasRecordedWin()) {
-            standardResult.run(); return;
-        }
         deciding=true;
         fallback=standardResult;
         timeout=this::showStandardResult;
         handler.postDelayed(timeout,DECISION_TIMEOUT_MS);
         com.google.android.gms.tasks.OnCompleteListener<Boolean> confirmed=task -> {
             boolean won=task.isSuccessful() && Boolean.TRUE.equals(task.getResult());
-            boolean firstWin=won && milestones.won(gameType);
+            if (won) milestones.won(gameType); // Analytics milestone remains installation-scoped.
             if (!deciding || stopped) return;
-            if (!firstWin) {
+            if (!won) {
                 showStandardResult();return;
             }
             loadWinPromotion();

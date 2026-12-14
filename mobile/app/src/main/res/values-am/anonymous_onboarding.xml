@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">መጫወት ይጀምሩ</string>
+    <string name="bd_start_supporting">የመለያ ዝርዝሮች አያስፈልጉም።</string>
+    <string name="bd_start_payout_help">ሽልማት ካሸነፉ ብቻ ክፍያ ለመቀበል የሚያስፈልጉ ዝርዝሮችን ይሰጣሉ።</string>
+</resources>
