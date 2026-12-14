@@ -448,4 +448,7 @@
     <string name="help_unknown_date">Огноо байхгүй</string>
     <string name="sending_invitation">Урилга илгээж байна…</string>
     <string name="invite_opponent_unreachable">Энэ тоглогч одоогоор урилга хүлээн авах боломжгүй байна.</string>
+    <string name="tournament_participants">Оролцогчид</string>
+    <string name="no_tournament_participants">Одоогоор оролцогч алга.</string>
+    <string name="participants_load_error">Оролцогчдын жагсаалтыг ачаалж чадсангүй. Дахин оролдоно уу.</string>
 </resources>

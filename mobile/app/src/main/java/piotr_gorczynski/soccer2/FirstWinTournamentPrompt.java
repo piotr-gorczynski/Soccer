@@ -46,7 +46,7 @@ final class FirstWinTournamentPrompt {
         this.activity=activity; this.prefs=prefs; this.loader=loader; this.uid=uid;
         this.resultVisible=resultVisible; this.replaceResult=replaceResult; this.join=join;
         this.notNow=notNow; this.analytics=analytics; this.clock=clock;
-        milestones=AnalyticsManager.isBangladesh()?new GameplayMilestones(prefs,analytics):null;
+        milestones=new GameplayMilestones(prefs,analytics);
     }
 
     static FirstWinTournamentPrompt create(AppCompatActivity activity, AnalyticsManager analytics,
@@ -61,7 +61,7 @@ final class FirstWinTournamentPrompt {
 
     /** Warm the same public/member-filtered promotion while playing, to avoid a post-win network pause. */
     void prefetch() {
-        if (!AnalyticsManager.isBangladesh() || stopped || milestones.hasRecordedWin()) return;
+        if (stopped || milestones.hasRecordedWin()) return;
         prefetchOwner=uid.get();
         prefetchStartedAt=clock.getAsLong();
         prefetched=loader.load();
@@ -82,7 +82,7 @@ final class FirstWinTournamentPrompt {
 
     void completedWin(Task<Boolean> confirmation,Runnable standardResult,int gameType) {
         if (deciding || decided || stopped) return;
-        if (!AnalyticsManager.isBangladesh() || milestones.hasRecordedWin()) {
+        if (milestones.hasRecordedWin()) {
             standardResult.run(); return;
         }
         deciding=true;
@@ -126,6 +126,7 @@ final class FirstWinTournamentPrompt {
             if (!deciding || stopped) return;
             if (!task.isSuccessful() || !canShow(owner)) { showStandardResult();return; }
             for (TournamentPromotion offer:TournamentPromotion.parseAll(task.getResult())) {
+                if (offer.isGlobal() == AnalyticsManager.isBangladesh()) continue;
                 long expiresAt=requestedAt+offer.deadline-offer.serverTime;
                 if (clock.getAsLong()>=expiresAt || prefs.getBoolean(SHOWN+offer.id,false)) continue;
                 show(offer,owner,expiresAt);
@@ -141,6 +142,9 @@ final class FirstWinTournamentPrompt {
     }
 
     String message(TournamentPromotion offer) {
+        if (offer.isGlobal()) return activity.getString(R.string.first_win_global_tournament_message)+"\n\n"+offer.name+"\n"
+                +activity.getString(R.string.tournament_promo_deadline,
+                        android.text.format.DateFormat.getMediumDateFormat(activity).format(new Date(offer.deadline)));
         var locale=activity.getResources().getConfiguration().getLocales().get(0);
         String text=activity.getString(R.string.first_win_tournament_message)+"\n\n"+offer.name+"\n"
                 +activity.getString(R.string.tournament_promo_prize,

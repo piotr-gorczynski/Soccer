@@ -4,4 +4,5 @@
     <string name="first_win_tournament_message">ဘင်္ဂလားဒေ့ရှ်ပြိုင်ပွဲမှာလည်း နိုင်နိုင်မလား။</string>
     <string name="first_win_tournament_join">ပြိုင်ပွဲဝင်မည်</string>
     <string name="first_win_tournament_not_now">ယခုမဟုတ်သေးပါ</string>
+    <string name="first_win_global_tournament_message">စိန်ခေါ်မှုအသစ်အတွက် အဆင်သင့်ဖြစ်ပြီလား။ ပြိုင်ပွဲဝင်ပြီး အခြားကစားသမားများနှင့် ယှဉ်ပြိုင်ပါ။</string>
 </resources>

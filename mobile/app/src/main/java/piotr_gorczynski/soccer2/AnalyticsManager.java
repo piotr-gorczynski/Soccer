@@ -148,20 +148,22 @@ public class AnalyticsManager {
     private Context analyticsContext;
 
     void trackFirstWinTournamentPrompt(TournamentPromotion offer,String action) {
-        if (!isBangladesh() || firebaseAnalytics==null || offer==null || action==null
+        if (firebaseAnalytics==null || offer==null || action==null
                 || !java.util.Set.of("shown","join","not_now").contains(action)) return;
         Bundle params=new Bundle();
         params.putString("source","first_win");
         params.putString("action",action);
         params.putString("tournament_id",offer.id);
-        params.putLong("prize_bdt",offer.firstPrize);
-        params.putString("currency",offer.currency);
+        if (!offer.isGlobal()) {
+            params.putLong("prize_bdt",offer.firstPrize);
+            params.putString("currency",offer.currency);
+        }
         try { firebaseAnalytics.logEvent("first_win_tournament_prompt",params); }
         catch(Exception ignored) { Log.w(TAG,"Could not report first win prompt"); }
     }
 
     private void addTournamentJoinSource(Bundle params,String tournamentId) {
-        if (!isBangladesh() || analyticsContext==null
+        if (analyticsContext==null
                 || !PendingTournamentPromotion.hasFirstWinAttribution(analyticsContext,tournamentId,System.currentTimeMillis())) return;
         String source=PendingTournamentPromotion.joinSource(analyticsContext,tournamentId,
                 com.google.firebase.auth.FirebaseAuth.getInstance().getUid(),System.currentTimeMillis());

@@ -44,6 +44,11 @@ final class TournamentPromotion {
         String id=text(m.get("id")), name=text(m.get("name")), regulation=text(m.get("regulationId"));
         long prize=number(m.get("firstPrize")), deadline=number(m.get("registrationDeadlineMillis"));
         long now=number(envelope.get("serverTimeMillis")), age=number(m.get("minimumAge"));
+        if ("global".equals(m.get("market"))) {
+            if (!validId(id) || !validId(regulation) || name==null || name.isBlank() || name.length()>200
+                    || now<=0 || deadline<=now) return null;
+            return new TournamentPromotion(id,name,regulation,"",0,deadline,now,0,List.of());
+        }
         if (!validId(id) || !validId(regulation) || name == null || name.isBlank() || name.length()>200
                 || !"BDT".equals(m.get("currency")) || prize<=0 || now<=0 || deadline<=now
                 || age<18 || age>120) return null;
@@ -63,6 +68,19 @@ final class TournamentPromotion {
         if (doc==null || !doc.exists() || !validId(doc.getId()) || !"registering".equals(doc.getString("status"))) return false;
         Object markets=doc.get("visibleInFlavours");
         if (!(markets instanceof List<?> list) || !list.contains("bangladesh")) return false;
+        var deadline=doc.getTimestamp("registrationDeadline");
+        long max=number(doc.get("maxParticipants")), count=number(doc.get("participantsCount"));
+        return deadline!=null && deadline.toDate().getTime()>now && max>0 && count>=0 && count<max
+                && validId(doc.getString("regulation"));
+    }
+
+    boolean isGlobal() { return currency.isEmpty(); }
+
+    static boolean isOpenForCurrentFlavour(DocumentSnapshot doc, long now) {
+        if (AnalyticsManager.isBangladesh()) return isOpen(doc,now);
+        if (doc==null || !doc.exists() || !validId(doc.getId()) || !"registering".equals(doc.getString("status"))
+                || !TournamentVisibility.isVisible(doc.get("visibleInFlavours"),"global")
+                || Boolean.TRUE.equals(doc.get("prizePool.enabled"))) return false;
         var deadline=doc.getTimestamp("registrationDeadline");
         long max=number(doc.get("maxParticipants")), count=number(doc.get("participantsCount"));
         return deadline!=null && deadline.toDate().getTime()>now && max>0 && count>=0 && count<max

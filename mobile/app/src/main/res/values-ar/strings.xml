@@ -429,4 +429,7 @@
     <string name="help_unknown_date">التاريخ غير متاح</string>
     <string name="sending_invitation">جارٍ إرسال الدعوة…</string>
     <string name="invite_opponent_unreachable">لا يستطيع هذا اللاعب تلقي الدعوات الآن.</string>
+    <string name="tournament_participants">المشاركون</string>
+    <string name="no_tournament_participants">لا يوجد مشاركون بعد.</string>
+    <string name="participants_load_error">تعذّر تحميل المشاركين. حاول مرة أخرى.</string>
 </resources>

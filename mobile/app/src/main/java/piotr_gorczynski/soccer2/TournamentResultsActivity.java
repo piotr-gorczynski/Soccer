@@ -39,6 +39,8 @@ import java.util.List;
 import java.util.Map;
 
 public class TournamentResultsActivity extends BaseActivity {
+    static final String EXTRA_PARTICIPANTS_ONLY = "participantsOnly";
+    private boolean participantsOnly;
     private com.google.firebase.firestore.ListenerRegistration profileNamesListener;
 
     private StandingsAdapter adapter;
@@ -68,6 +70,7 @@ public class TournamentResultsActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        participantsOnly = getIntent().getBooleanExtra(EXTRA_PARTICIPANTS_ONLY, false);
         setContentView(R.layout.activity_tournament_results);
         PrivacyPolicyLinks.bind(this, R.id.payoutPrivacyLink);
 
@@ -78,7 +81,7 @@ public class TournamentResultsActivity extends BaseActivity {
         standingsList = findViewById(R.id.standingsList);
         standingsList.setLayoutManager(new LinearLayoutManager(this));
 
-        adapter = new StandingsAdapter(standings);
+        adapter = new StandingsAdapter(standings, participantsOnly);
         standingsList.setAdapter(adapter);
 
         paymentDetailsPanel = findViewById(R.id.paymentDetailsPanel);
@@ -111,6 +114,16 @@ public class TournamentResultsActivity extends BaseActivity {
 
     protected boolean isPrizeDetailsOnly() {
         return false;
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (adapter != null) adapter.setPresenceActive(true);
+    }
+
+    @Override protected void onStop() {
+        if (adapter != null) adapter.setPresenceActive(false);
+        super.onStop();
     }
 
     private void loadPrizePayment(String paymentId) {
@@ -151,6 +164,11 @@ public class TournamentResultsActivity extends BaseActivity {
     @SuppressLint("NotifyDataSetChanged")
     private void loadTournament(String tid) {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
+        if (participantsOnly) {
+            TextView status = findViewById(R.id.participantsStatus);
+            status.setVisibility(View.VISIBLE);
+            status.setText(R.string.menu_loading_message);
+        }
 
         db.collection("tournaments").document(tid).get()
                 .addOnSuccessListener(doc -> {
@@ -158,7 +176,7 @@ public class TournamentResultsActivity extends BaseActivity {
                     Objects.requireNonNull(getSupportActionBar())
                             .setTitle(doc.getString("name"));
                     winnerTournament = doc;
-                    loadWinnerPayment(tid, doc.getString("regulation"));
+                    if (!participantsOnly) loadWinnerPayment(tid, doc.getString("regulation"));
                 });
 
         // Step 1: fetch all participants
@@ -169,6 +187,11 @@ public class TournamentResultsActivity extends BaseActivity {
                     Map<String, StandingEntry> scoreMap = new java.util.HashMap<>();
                     for (DocumentSnapshot part : partSnap) {
                         scoreMap.put(part.getId(), new StandingEntry(part.getId()));
+                    }
+
+                    if (participantsOnly) {
+                        loadParticipantNames(db, scoreMap);
+                        return;
                     }
 
                     // Step 2: fetch all matches and count wins
@@ -220,6 +243,42 @@ public class TournamentResultsActivity extends BaseActivity {
                                             adapter.notifyDataSetChanged();
                                         });
                             });
+                }).addOnFailureListener(error -> {
+                    if (participantsOnly && !isDestroyed())
+                        ((TextView) findViewById(R.id.participantsStatus)).setText(R.string.participants_load_error);
+                });
+    }
+
+    private void loadParticipantNames(FirebaseFirestore db, Map<String, StandingEntry> entries) {
+        List<String> ids = new ArrayList<>(entries.keySet());
+        List<com.google.android.gms.tasks.Task<com.google.firebase.firestore.QuerySnapshot>> queries = new ArrayList<>();
+        // Firestore supports at most 30 comparison values per IN query.
+        for (int i = 0; i < ids.size(); i += 30)
+            queries.add(db.collection("users").whereIn(FieldPath.documentId(),
+                    ids.subList(i, Math.min(i + 30, ids.size()))).get());
+        com.google.android.gms.tasks.Tasks.<com.google.firebase.firestore.QuerySnapshot>whenAllSuccess(queries)
+                .addOnSuccessListener(snapshots -> {
+                    if (isDestroyed() || isFinishing()) return;
+                    for (StandingEntry entry : entries.values()) entry.nickname = UserDisplayName.REMOVED;
+                    for (var snapshot : snapshots) for (DocumentSnapshot user : snapshot) {
+                        StandingEntry entry = entries.get(user.getId());
+                        if (entry != null) {
+                            entry.nickname = UserDisplayName.from(user);
+                            if (TextUtils.isEmpty(entry.nickname)) entry.nickname = getString(R.string.failed_to_load_nickname);
+                            entry.activeProfile = !UserDisplayName.isRemoved(user);
+                        }
+                    }
+                    standings.clear();
+                    standings.addAll(entries.values());
+                    standings.sort(Comparator.comparing((StandingEntry entry) -> entry.nickname,
+                            String.CASE_INSENSITIVE_ORDER).thenComparing(entry -> entry.uid));
+                    adapter.notifyDataSetChanged();
+                    TextView status = findViewById(R.id.participantsStatus);
+                    status.setText(R.string.no_tournament_participants);
+                    status.setVisibility(standings.isEmpty() ? View.VISIBLE : View.GONE);
+                }).addOnFailureListener(error -> {
+                    if (!isDestroyed() && !isFinishing())
+                        ((TextView) findViewById(R.id.participantsStatus)).setText(R.string.participants_load_error);
                 });
     }
 
@@ -777,20 +836,87 @@ public class TournamentResultsActivity extends BaseActivity {
     static class StandingsAdapter extends RecyclerView.Adapter<StandingsAdapter.VH> {
 
         static class VH extends RecyclerView.ViewHolder {
-            final TextView rank, player, points;
+            final TextView rank, player, points, presence;
 
             VH(android.view.View itemView) {
                 super(itemView);
                 rank = itemView.findViewById(R.id.rank);
                 player = itemView.findViewById(R.id.player);
                 points = itemView.findViewById(R.id.points);
+                presence = itemView.findViewById(R.id.participantPresence);
             }
         }
 
         private final List<StandingEntry> data;
+        private final boolean participantsOnly;
+        private boolean presenceActive = true;
+        private record Presence(String state, long heartbeat) {}
+        private record PresenceSubscription(com.google.firebase.database.DatabaseReference ref,
+                com.google.firebase.database.ValueEventListener listener) {}
+        private final Map<String, Presence> presences = new HashMap<>();
+        private final Map<String, PresenceSubscription> subscriptions = new HashMap<>();
+
+        void setPresenceActive(boolean active) {
+            presenceActive = active;
+            if (!active) {
+                subscriptions.values().forEach(sub -> sub.ref().removeEventListener(sub.listener()));
+                subscriptions.clear();
+                presences.clear();
+            } else if (participantsOnly) notifyDataSetChanged();
+        }
+
+        @Override public void onDetachedFromRecyclerView(@NonNull RecyclerView view) {
+            setPresenceActive(false);
+            super.onDetachedFromRecyclerView(view);
+        }
+
+        private void bindPresence(VH holder, String uid) {
+            Presence value = presences.get(uid);
+            Context context = holder.itemView.getContext();
+            String label = context.getString(R.string.menu_loading_message);
+            int colour = R.color.colorGrey;
+            if (value != null) {
+                if ("online".equals(value.state())) {
+                    label = context.getString(R.string.presence_online);
+                    colour = R.color.colorGreenDark;
+                } else if (MatchAdapter.usableHeartbeat(value.heartbeat())) {
+                    label = context.getString(R.string.presence_last_seen, MatchAdapter.englishRelative(value.heartbeat()));
+                    colour = R.color.colorGreenDark;
+                } else label = context.getString("unknown".equals(value.state())
+                        ? R.string.presence_unavailable : R.string.presence_offline);
+            }
+            holder.presence.setText(label);
+            holder.presence.setTextColor(androidx.core.content.ContextCompat.getColor(context, colour));
+            if (!presenceActive || subscriptions.containsKey(uid)) return;
+            var ref = com.google.firebase.database.FirebaseDatabase.getInstance().getReference("status").child(uid);
+            var listener = new com.google.firebase.database.ValueEventListener() {
+                private void update(Presence presence) {
+                    var current = subscriptions.get(uid);
+                    if (!presenceActive || current == null || current.listener() != this) return;
+                    presences.put(uid, presence);
+                    for (int i = 0; i < data.size(); i++)
+                        if (uid.equals(data.get(i).uid)) { notifyItemChanged(i); break; }
+                }
+                @Override public void onDataChange(@NonNull com.google.firebase.database.DataSnapshot snapshot) {
+                    Long heartbeat = snapshot.child("last_heartbeat").getValue(Long.class);
+                    update(new Presence(snapshot.child("state").getValue(String.class),
+                            MatchAdapter.usableHeartbeat(heartbeat) ? heartbeat : 0L));
+                }
+                @Override public void onCancelled(@NonNull com.google.firebase.database.DatabaseError error) {
+                    update(new Presence("unknown", 0L));
+                }
+            };
+            subscriptions.put(uid, new PresenceSubscription(ref, listener));
+            ref.addValueEventListener(listener);
+        }
 
         StandingsAdapter(List<StandingEntry> data) {
+            this(data, false);
+        }
+
+        StandingsAdapter(List<StandingEntry> data, boolean participantsOnly) {
             this.data = data;
+            this.participantsOnly = participantsOnly;
         }
 
         @NonNull
@@ -804,6 +930,17 @@ public class TournamentResultsActivity extends BaseActivity {
         @Override
         public void onBindViewHolder(@NonNull VH holder, int position) {
             StandingEntry entry = data.get(position);
+            holder.rank.setVisibility(participantsOnly ? View.GONE : View.VISIBLE);
+            holder.points.setVisibility(participantsOnly ? View.GONE : View.VISIBLE);
+            holder.presence.setVisibility(participantsOnly ? View.VISIBLE : View.GONE);
+            if (participantsOnly) {
+                holder.player.setText(entry.nickname);
+                bindPresence(holder, entry.uid);
+                holder.rank.setText("");
+                holder.points.setText("");
+                PlayerModeration.bind(holder.itemView, entry.uid, "tournament", entry.activeProfile);
+                return;
+            }
             String medal = null;
             switch (entry.medalCategory) {
                 case 1 -> medal = "\uD83E\uDD47"; // 🥇

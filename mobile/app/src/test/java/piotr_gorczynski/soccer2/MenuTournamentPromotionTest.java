@@ -66,7 +66,7 @@ public class MenuTournamentPromotionTest {
         tournament=mock(DocumentSnapshot.class);
         when(tournament.exists()).thenReturn(true); when(tournament.getId()).thenReturn("cup");
         when(tournament.getString("status")).thenReturn("registering");
-        when(tournament.get("visibleInFlavours")).thenReturn(List.of("bangladesh"));
+        when(tournament.get("visibleInFlavours")).thenReturn(List.of(AnalyticsManager.isBangladesh()?"bangladesh":"global"));
         when(tournament.getTimestamp("registrationDeadline")).thenReturn(new Timestamp(new java.util.Date(System.currentTimeMillis()+60_000)));
         when(tournament.get("maxParticipants")).thenReturn(20L); when(tournament.get("participantsCount")).thenReturn(1L);
         when(tournament.getString("regulation")).thenReturn("rules"); when(tournament.getReference()).thenReturn(reference);
@@ -89,9 +89,8 @@ public class MenuTournamentPromotionTest {
         when(auth.getUid()).thenReturn(null);
         PendingTournamentPromotion.select(menu,"cup",null,System.currentTimeMillis(),"first_win");
         resume();resume();
-        assertEquals(AnalyticsManager.isBangladesh()?1:0,menu.loginLaunches);
+        assertEquals(1,menu.loginLaunches);
         assertEquals(0,menu.adCalls);verifyNoInteractions(db);verifyNoInteractions(analytics);
-        if(!AnalyticsManager.isBangladesh())return;
         menu.onTournamentPromotionLoginReturned();resume();
         assertFalse(PendingTournamentPromotion.isFirstWinSelection(menu,null,System.currentTimeMillis()));
         assertEquals(1,menu.loginLaunches);assertNull(shadowOf(menu).getNextStartedActivity());
@@ -99,7 +98,6 @@ public class MenuTournamentPromotionTest {
     @Test public void firstWinSelectionResumesExistingRegulationAfterAuthenticationTermsAndNickname()throws Exception {
         when(auth.getUid()).thenReturn(null);
         PendingTournamentPromotion.select(menu,"cup",null,System.currentTimeMillis(),"first_win");resume();
-        if(!AnalyticsManager.isBangladesh()){verifyNoInteractions(db);return;}
         when(auth.getUid()).thenReturn("owner");
         PendingTournamentPromotion.forUser(menu,"owner",System.currentTimeMillis());
         menu.onTournamentPromotionLoginReturned();

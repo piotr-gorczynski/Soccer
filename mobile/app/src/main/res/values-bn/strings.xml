@@ -522,4 +522,7 @@
     <string name="help_unknown_date">তারিখ পাওয়া যায়নি</string>
     <string name="sending_invitation">আমন্ত্রণ পাঠানো হচ্ছে…</string>
     <string name="invite_opponent_unreachable">এই খেলোয়াড় এখন আমন্ত্রণ গ্রহণ করতে পারছেন না।</string>
+    <string name="tournament_participants">অংশগ্রহণকারীরা</string>
+    <string name="no_tournament_participants">এখনও কেউ অংশ নেননি।</string>
+    <string name="participants_load_error">অংশগ্রহণকারীদের তালিকা লোড করা যায়নি। আবার চেষ্টা করুন।</string>
 </resources>

@@ -4,4 +4,5 @@
     <string name="first_win_tournament_message">የባንግላዴሽ ውድድርንም ማሸነፍ ይችላሉ?</string>
     <string name="first_win_tournament_join">ውድድሩን ይቀላቀሉ</string>
     <string name="first_win_tournament_not_now">አሁን አይደለም</string>
+    <string name="first_win_global_tournament_message">ለአዲስ ፈተና ዝግጁ ነዎት? ውድድር ይቀላቀሉ እና ከሌሎች ተጫዋቾች ጋር ይጫወቱ።</string>
 </resources>

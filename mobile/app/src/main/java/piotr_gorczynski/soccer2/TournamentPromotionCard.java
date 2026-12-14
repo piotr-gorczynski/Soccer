@@ -65,7 +65,8 @@ final class TournamentPromotionCard {
         return () -> {
             String uid=FirebaseAuth.getInstance().getUid();
             return FirebaseFunctions.getInstance("us-central1")
-                .getHttpsCallable("getBangladeshTournamentPromotion").call()
+                .getHttpsCallable("getBangladeshTournamentPromotion").call(AnalyticsManager.isBangladesh()
+                        ? Map.of() : Map.of("market","global"))
                 .continueWithTask(task -> excludeParticipant(task.getResult().getData(),uid,
                         FirebaseFirestore.getInstance()))
                 .continueWith(task -> Objects.equals(uid,FirebaseAuth.getInstance().getUid())
@@ -87,7 +88,9 @@ final class TournamentPromotionCard {
             for (int i=0;i<offers.size();i++) {
                 if (checks.get(i).isSuccessful() && Boolean.TRUE.equals(checks.get(i).getResult())) {
                     TournamentPromotion offer=offers.get(i);
-                    visible.add(Map.of("id",offer.id,"name",offer.name,"regulationId",offer.regulationId,
+                    if (offer.isGlobal()) visible.add(Map.of("id",offer.id,"name",offer.name,"regulationId",offer.regulationId,
+                            "market","global","registrationDeadlineMillis",offer.deadline));
+                    else visible.add(Map.of("id",offer.id,"name",offer.name,"regulationId",offer.regulationId,
                             "currency",offer.currency,"firstPrize",offer.firstPrize,
                             "registrationDeadlineMillis",offer.deadline,"minimumAge",offer.minimumAge,
                             "payoutMethods",offer.payoutMethods));

@@ -448,4 +448,7 @@
     <string name="help_unknown_date">ບໍ່ມີວັນທີ</string>
     <string name="sending_invitation">ກຳລັງສົ່ງຄຳເຊີນ…</string>
     <string name="invite_opponent_unreachable">ຜູ້ຫຼິ້ນນີ້ບໍ່ສາມາດຮັບຄຳເຊີນໄດ້ໃນຂະນະນີ້.</string>
+    <string name="tournament_participants">ຜູ້ເຂົ້າຮ່ວມ</string>
+    <string name="no_tournament_participants">ຍັງບໍ່ມີຜູ້ເຂົ້າຮ່ວມ.</string>
+    <string name="participants_load_error">ບໍ່ສາມາດໂຫຼດລາຍຊື່ຜູ້ເຂົ້າຮ່ວມໄດ້. ກະລຸນາລອງໃໝ່.</string>
 </resources>

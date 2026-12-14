@@ -448,4 +448,7 @@
     <string name="help_unknown_date">ቀን አልተገኘም</string>
     <string name="sending_invitation">ግብዣ በመላክ ላይ…</string>
     <string name="invite_opponent_unreachable">ይህ ተጫዋች አሁን ግብዣዎችን መቀበል አይችልም።</string>
+    <string name="tournament_participants">ተሳታፊዎች</string>
+    <string name="no_tournament_participants">እስካሁን ተሳታፊዎች የሉም።</string>
+    <string name="participants_load_error">የተሳታፊዎችን ዝርዝር መጫን አልተቻለም። እንደገና ይሞክሩ።</string>
 </resources>

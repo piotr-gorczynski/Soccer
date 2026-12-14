@@ -48,8 +48,6 @@ public class FriendsListActivity extends BaseActivity {
     private Spinner sortSpinner;
     private int currentSortMode = SORT_BY_LAST_SEEN;  // Default to sort by last seen
     @Nullable
-    private String pendingInviteStatsRefreshUid;
-    @Nullable
     private String pendingMatchStatsRefreshUid;
     private boolean isLoadingFriends = false;
     private boolean spinnerInitialized = false;
@@ -138,11 +136,9 @@ public class FriendsListActivity extends BaseActivity {
         super.onResume();
         Log.d(TAG, "onResume: Activity resumed");
 
-        if (pendingInviteStatsRefreshUid != null && adapter != null) {
-            Log.d(TAG, "onResume: Invalidating invite stats for " + pendingInviteStatsRefreshUid);
-            adapter.invalidateInviteStatsFor(pendingInviteStatsRefreshUid);
-            pendingInviteStatsRefreshUid = null;
-        }
+        // WaitingActivity can finish by cancellation, expiry or match completion.
+        // Reloading friend documents alone does not invalidate adapter statistics.
+        if (adapter != null) adapter.invalidateInviteStats();
         
         if (pendingMatchStatsRefreshUid != null && adapter != null) {
             Log.d(TAG, "onResume: Invalidating match stats for " + pendingMatchStatsRefreshUid);

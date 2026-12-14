@@ -643,9 +643,7 @@ public class MenuActivity extends BaseActivity {
         termsScreenOpen = false;
         nicknameScreenOpen = false;
         coverMenuWhileResolving();
-        if (AppFlavourDetector.isBangladeshFlavour(this)) {
-            PendingTournamentPromotion.forUser(this,FirebaseAuth.getInstance().getUid(),System.currentTimeMillis());
-        }
+        PendingTournamentPromotion.forUser(this,FirebaseAuth.getInstance().getUid(),System.currentTimeMillis());
 
         String lang = LanguageManager.getCurrentLanguageCode(this);
         if (currentLanguage == null || !currentLanguage.equals(lang)) {
@@ -1758,11 +1756,13 @@ public class MenuActivity extends BaseActivity {
     }
 
     private void continueTournamentPromotion() {
-        if (!AppFlavourDetector.isBangladeshFlavour(this) || tournamentPromotionOpening
+        if (tournamentPromotionOpening
                 || !canContinueAfterAd() || menuInitializationPending || menuResumeWorkPending
                 || isBackendCheckInProgress || !isBackendAvailable || termsCheckInFlight
                 || termsScreenOpen || nicknameScreenOpen || adFlowInProgress || pendingAdContinuation!=null) return;
         String uid=FirebaseAuth.getInstance().getUid();
+        if (!AppFlavourDetector.isBangladeshFlavour(this)
+                && !PendingTournamentPromotion.isFirstWinSelection(this,uid,System.currentTimeMillis())) return;
         if (uid==null && !tournamentPromotionLoginOpening
                 && PendingTournamentPromotion.isFirstWinSelection(this,null,System.currentTimeMillis())) {
             tournamentPromotionLoginOpening=true;
@@ -1791,7 +1791,7 @@ public class MenuActivity extends BaseActivity {
                         return;
                     }
                     DocumentSnapshot tournament=task.getResult();
-                    if (!TournamentPromotion.isOpen(tournament,System.currentTimeMillis())) {
+                    if (!TournamentPromotion.isOpenForCurrentFlavour(tournament,System.currentTimeMillis())) {
                         PendingTournamentPromotion.clear(this);
                         if (tournamentPromotionCard!=null) tournamentPromotionCard.start();
                         Toast.makeText(this,R.string.registration_closed,Toast.LENGTH_LONG).show();

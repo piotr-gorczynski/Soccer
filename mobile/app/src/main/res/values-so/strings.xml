@@ -448,4 +448,7 @@
     <string name="help_unknown_date">Taariikh lama hayo</string>
     <string name="sending_invitation">Martiqaadka waa la dirayaa…</string>
     <string name="invite_opponent_unreachable">Ciyaaryahankan hadda ma heli karo casuumaado.</string>
+    <string name="tournament_participants">Ka qaybgalayaasha</string>
+    <string name="no_tournament_participants">Weli ma jiraan ka qaybgalayaal.</string>
+    <string name="participants_load_error">Liiska ka qaybgalayaasha lama soo dejin karin. Mar kale isku day.</string>
 </resources>
