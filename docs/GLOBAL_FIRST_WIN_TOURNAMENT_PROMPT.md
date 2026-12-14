@@ -1,6 +1,7 @@
 # Global first-win tournament invitation
 
-Implemented on dev, 14 December 2026. Not deployed, published or physically tested.
+Implemented on dev, 14 December 2026. Backend deployed to DEV only (receipt below).
+Android changes are not published or physically tested yet.
 
 - Reuses FirstWinTournamentPrompt, GameplayMilestones and PendingTournamentPromotion.
   Global local standalone games (types1/2) use the same first-win opportunity as BD;
@@ -43,8 +44,8 @@ never participant profiles, counts, addresses or tokens. Global uses a single-fi
 status query and the established visibility policy, including legacy Global records.
 
 Deploy the existing tournament-promotion function group via the existing trigger610
-and gcp/cloud-build/deploy_tournament_promotion.yaml, first from dev to DEV after
-approval/commit, then TEST/PROD after promotion/approval. Do not deploy from local
+and gcp/cloud-build/deploy_tournament_promotion.yaml. DEV deployment completed after
+owner approval/commit; TEST/PROD still require promotion/approval. Do not deploy from local
 files. No new callable, index, rules or join-backend deployment is required. Backend
 must be updated before the Android release; an older backend returns BD offers and
 the Global prompt rejects them safely, leaving the ordinary winner dialog.
@@ -69,3 +70,23 @@ source attribution. Do not reset a real user's age/consent or production data.
   in all20 locales. No physical test, live API, DebugView or Ads verification claimed.
 - Earlier unrelated local friends-counter and participant-list changes were retained.
   Version configuration, branches, backend environments and campaigns were not changed.
+
+## DEV deployment receipt — 14 December 2026
+
+- Code commit730c0107f0f0c35256ef1fc55dce3dba190a23f7 pushed to origin/dev.
+  Includes the preceding authorized friends-counter and participant-list work.
+- Corrected the earlier instruction:580 is support-tickets;610 is the relevant
+  tournament-promotion trigger.580 was not run for this change.
+- Trigger610-deploy-tournament-promotion called via CLI with --branch=dev,
+  --substitutions=_ENVIRONMENT=dev, --project=org-service-account-001, --region=global.
+- Build10943af9-90f9-4c51-ba14-6e0af83f37a5 SUCCESS; resolved source and COMMIT_SHA
+  exactly730c0107f0f0c35256ef1fc55dce3dba190a23f7. Build tests11passed/0failed.
+  Deployment log explicitly targets soccer-dev-1744877837. Function ACTIVE.
+- Deployed function source archive index.js, promotion.js and package.json compared
+  byte-for-byte (line endings normalized) against that commit:all matched. Temporary
+  downloaded archive removed after comparison.
+- Unauthenticated read-only callable smoke tests:Global HTTP200/schema OK/1 open
+  offer; default BD HTTP200/schema OK/0 open offers at this checkpoint. No player,
+  tournament, Auth or configuration records written by the smoke tests. These are
+  API checks, not Android onboarding, DebugView or device-delivery verification.
+- No TEST/PROD deployment, Android publication, version bump or campaign edits.
