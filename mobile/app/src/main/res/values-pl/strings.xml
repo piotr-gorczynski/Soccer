@@ -522,4 +522,7 @@
     <string name="help_unknown_date">Data niedostępna</string>
     <string name="sending_invitation">Wysyłanie zaproszenia…</string>
     <string name="invite_opponent_unreachable">Ten gracz nie może teraz odbierać zaproszeń.</string>
+    <string name="tournament_participants">Uczestnicy</string>
+    <string name="no_tournament_participants">Brak uczestników.</string>
+    <string name="participants_load_error">Nie udało się wczytać uczestników. Spróbuj ponownie.</string>
 </resources>

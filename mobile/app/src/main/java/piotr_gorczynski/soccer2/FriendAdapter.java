@@ -65,6 +65,7 @@ public class FriendAdapter extends RecyclerView.Adapter<FriendAdapter.VH> {
     private static final class RtdbSub { final DatabaseReference ref; final ValueEventListener l; RtdbSub(DatabaseReference r, ValueEventListener l){this.ref=r;this.l=l;}}
     private final Map<String,RtdbSub> presSubs = new HashMap<>();
     private final Map<String,String> inviteStatsCache = new HashMap<>();
+    private long inviteStatsGeneration;
     private final Map<String,String> matchStatsCache = new HashMap<>();
     private String currentUserId;
     private final java.util.Set<String> blockedUids = new java.util.HashSet<>();
@@ -310,6 +311,7 @@ public class FriendAdapter extends RecyclerView.Adapter<FriendAdapter.VH> {
             return;
         }
 
+        final long generation = inviteStatsGeneration;
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         
         // Query for invites sent FROM current user TO friend
@@ -329,6 +331,7 @@ public class FriendAdapter extends RecyclerView.Adapter<FriendAdapter.VH> {
         // Wait for both queries to complete
         com.google.android.gms.tasks.Tasks.whenAllSuccess(sentTask, receivedTask)
                 .addOnSuccessListener(results -> {
+                    if (generation != inviteStatsGeneration) return;
                     // Process sent invites
                     com.google.firebase.firestore.QuerySnapshot sentSnapshot = 
                             (com.google.firebase.firestore.QuerySnapshot) results.get(0);
@@ -382,6 +385,7 @@ public class FriendAdapter extends RecyclerView.Adapter<FriendAdapter.VH> {
                     }
                 })
                 .addOnFailureListener(e -> {
+                    if (generation != inviteStatsGeneration) return;
                     String errorText = SafeStringFormatter.safeGetString(context, R.string.invite_stats_format, 0, 0, 0, 0);
                     inviteStatsCache.put(targetUid, errorText);
                     
@@ -392,12 +396,11 @@ public class FriendAdapter extends RecyclerView.Adapter<FriendAdapter.VH> {
                 });
     }
 
-    void invalidateInviteStatsFor(@NonNull String uid) {
-        inviteStatsCache.remove(uid);
-        int idx = indexForUid(uid);
-        if (idx != RecyclerView.NO_POSITION) {
-            notifyItemChanged(idx);
-        }
+    void invalidateInviteStats() {
+        inviteStatsGeneration++;
+        inviteStatsCache.clear();
+        // A full bind reloads visible rows; off-screen rows reload when bound.
+        notifyDataSetChanged();
     }
 
     void invalidateMatchStatsFor(@NonNull String uid) {

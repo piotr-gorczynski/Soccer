@@ -448,4 +448,7 @@
     <string name="help_unknown_date">មិនមានកាលបរិច្ឆេទ</string>
     <string name="sending_invitation">កំពុងផ្ញើការអញ្ជើញ…</string>
     <string name="invite_opponent_unreachable">អ្នកលេងនេះមិនអាចទទួលការអញ្ជើញនៅពេលនេះបានទេ។</string>
+    <string name="tournament_participants">អ្នកចូលរួម</string>
+    <string name="no_tournament_participants">មិនទាន់មានអ្នកចូលរួមទេ។</string>
+    <string name="participants_load_error">មិនអាចផ្ទុកបញ្ជីអ្នកចូលរួមបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
 </resources>

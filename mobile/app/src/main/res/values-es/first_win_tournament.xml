@@ -4,4 +4,5 @@
     <string name="first_win_tournament_message">¿Puedes ganar el torneo de Bangladés?</string>
     <string name="first_win_tournament_join">Unirse al torneo</string>
     <string name="first_win_tournament_not_now">Ahora no</string>
+    <string name="first_win_global_tournament_message">¿Listo para un nuevo desafío? Únete a un torneo y juega contra otros jugadores.</string>
 </resources>

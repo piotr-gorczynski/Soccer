@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">ເລີ່ມຫຼິ້ນ</string>
+    <string name="bd_start_supporting">ບໍ່ຈຳເປັນຕ້ອງໃຫ້ຂໍ້ມູນບັນຊີ.</string>
+    <string name="bd_start_payout_help">ທ່ານຈະຕ້ອງໃຫ້ຂໍ້ມູນການຮັບເງິນກໍຕໍ່ເມື່ອທ່ານຊະນະລາງວັນເທົ່ານັ້ນ.</string>
+</resources>

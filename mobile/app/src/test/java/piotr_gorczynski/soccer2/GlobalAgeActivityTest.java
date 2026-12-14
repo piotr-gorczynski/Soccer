@@ -29,6 +29,8 @@ public class GlobalAgeActivityTest {
     @Before public void reset() {
         assumeTrue(GlobalAgePolicy.applies());
         context = ApplicationProvider.getApplicationContext();
+        // These tests inject Google's SDK factory; explicitly request that path.
+        context.getSharedPreferences("age_debug_test",0).edit().putString("scenario","real").commit();
         PlayAgeAccess.reset();
         play = spy(new com.google.android.play.agesignals.testing.FakeAgeSignalsManager());
         play.setNextApplicableAgeFeaturesResult(com.google.android.play.agesignals.ApplicableAgeFeaturesResult
@@ -40,7 +42,10 @@ public class GlobalAgeActivityTest {
                 .thenReturn(play);
         context.getSharedPreferences("global_age_policy_v1", Context.MODE_PRIVATE).edit().clear().commit();
     }
-    @After public void closeFactory() { if (factory != null) factory.close(); PlayAgeAccess.reset(); }
+    @After public void closeFactory() {
+        if (factory != null) factory.close(); PlayAgeAccess.reset();
+        if (context != null) context.getSharedPreferences("age_debug_test",0).edit().clear().commit();
+    }
 
     @Test public void noAgeIsPreselectedAndContinueIsDisabled() {
         try (var controller = Robolectric.buildActivity(GlobalAgeActivity.class).setup()) {

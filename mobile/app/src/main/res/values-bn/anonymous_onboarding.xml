@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">খেলা শুরু করুন</string>
+    <string name="bd_start_supporting">অ্যাকাউন্টের কোনো তথ্য দিতে হবে না।</string>
+    <string name="bd_start_payout_help">পুরস্কার জিতলেই শুধু টাকা পাওয়ার জন্য প্রয়োজনীয় তথ্য দিতে হবে।</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">Jetzt spielen</string>
+    <string name="bd_start_supporting">Keine Kontodaten erforderlich.</string>
+    <string name="bd_start_payout_help">Angaben zur Auszahlung machst du nur, wenn du einen Preis gewinnst.</string>
+</resources>

@@ -20,7 +20,8 @@ public class AgeSignalsTestActivity extends Activity {
         if (scenario.equals("real")) {
             String original = prefs.getString("original_band", null);
             if (original != null) GlobalAgePolicy.declare(this, GlobalAgePolicy.Band.valueOf(original));
-            prefs.edit().clear().commit();
+            // Explicit override: clearing alone now selects the local-debug default.
+            prefs.edit().clear().putString("scenario", "real").commit();
         } else {
             if (!prefs.contains("original_band")) prefs.edit().putString("original_band", GlobalAgePolicy.band(this).name()).commit();
             prefs.edit().putString("scenario", scenario).commit();

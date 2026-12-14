@@ -4,4 +4,5 @@
     <string name="first_win_tournament_message">के तपाईं बंगलादेशको प्रतियोगिता पनि जित्न सक्नुहुन्छ?</string>
     <string name="first_win_tournament_join">प्रतियोगितामा सहभागी हुनुहोस्</string>
     <string name="first_win_tournament_not_now">अहिले होइन</string>
+    <string name="first_win_global_tournament_message">नयाँ चुनौतीका लागि तयार हुनुहुन्छ? प्रतियोगितामा सहभागी भएर अरू खेलाडीहरूसँग खेल्नुहोस्।</string>
 </resources>

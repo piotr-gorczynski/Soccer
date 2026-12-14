@@ -222,7 +222,8 @@ public class GameActivity extends BaseActivity {
         analyticsManager = ((SoccerApp) getApplicationContext()).getAnalyticsManager();
         gameplayMilestones = new GameplayMilestones(
                 getSharedPreferences(LanguageManager.PREFS_FILE, MODE_PRIVATE), analyticsManager);
-        if (AnalyticsManager.isBangladesh()) {
+        if (AnalyticsManager.isBangladesh() || (getIntent()!=null
+                && (getIntent().getIntExtra("GameType",-1)==1 || getIntent().getIntExtra("GameType",-1)==2))) {
             firstWinTournamentPrompt=FirstWinTournamentPrompt.create(this,analyticsManager,
                     () -> getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
                             && gameEnded && dialogWinner!=null,
@@ -1463,7 +1464,7 @@ public class GameActivity extends BaseActivity {
                     if(task.isSuccessful() && Boolean.TRUE.equals(task.getResult())) gameplayMilestones.won(GameType);
                 });
             }
-            // Global and non-winning results retain their immediate standard result window.
+            // Non-winning results retain their immediate standard result window.
             standard.run();return;
         }
         if (loadingMessageView!=null)loadingMessageView.setText(R.string.menu_loading_message);

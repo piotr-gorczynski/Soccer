@@ -448,4 +448,7 @@
     <string name="help_unknown_date">ရက်စွဲမရှိပါ</string>
     <string name="sending_invitation">ဖိတ်ကြားချက် ပို့နေသည်…</string>
     <string name="invite_opponent_unreachable">ဤကစားသမားသည် ယခု ဖိတ်ကြားချက်များကို လက်ခံရရှိနိုင်ခြင်း မရှိပါ။</string>
+    <string name="tournament_participants">ပါဝင်သူများ</string>
+    <string name="no_tournament_participants">ပါဝင်သူ မရှိသေးပါ။</string>
+    <string name="participants_load_error">ပါဝင်သူစာရင်းကို မဖွင့်နိုင်ပါ။ ထပ်မံကြိုးစားပါ။</string>
 </resources>

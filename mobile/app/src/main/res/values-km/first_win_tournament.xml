@@ -4,4 +4,5 @@
     <string name="first_win_tournament_message">តើអ្នកអាចឈ្នះការប្រកួតបង់ក្លាដែសដែរទេ?</string>
     <string name="first_win_tournament_join">ចូលរួមការប្រកួត</string>
     <string name="first_win_tournament_not_now">មិនមែនឥឡូវទេ</string>
+    <string name="first_win_global_tournament_message">ត្រៀមខ្លួនសម្រាប់ការប្រកួតប្រជែងថ្មីហើយឬនៅ? ចូលរួមការប្រកួត ហើយលេងជាមួយអ្នកលេងផ្សេងទៀត។</string>
 </resources>

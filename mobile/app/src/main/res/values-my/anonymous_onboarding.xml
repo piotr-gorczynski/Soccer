@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">စတင်ကစားမည်</string>
+    <string name="bd_start_supporting">အကောင့်အချက်အလက်များ ပေးရန် မလိုအပ်ပါ။</string>
+    <string name="bd_start_payout_help">ဆုရရှိမှသာ ဆုငွေလက်ခံရန် အချက်အလက်များ ပေးရန်လိုအပ်ပါသည်။</string>
+</resources>

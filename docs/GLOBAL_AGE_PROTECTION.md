@@ -1,5 +1,48 @@
 # Global age protection — implementation in progress
 
+## Local Android Studio testing — 14 December 2026
+
+DEV Global **Debug** now defaults to Google's official FakeAgeSignalsManager with
+optional sharing/NOT_SHARED. This avoids APP_NOT_OWNED for a sideloaded local build.
+It is a simulation, not live Play verification. Local age declaration, under13
+blocking, teen ad/Analytics restrictions and actual UMP decisions remain unchanged;
+no adult declaration is selected or written automatically. Existing declarations
+are preserved. Controlled debug logs identify the simulation.
+
+No manual commenting/uncommenting before release is required. TEST/PROD Debug
+remain real, and every Release variant uses the separate src/release factory that
+always creates the real Play client. The test Activity exists only in debug sources.
+Explicit SDK scenarios remain available in DEV Debug. To request the real service:
+`adb -s <device> shell am start -n piotr_gorczynski.soccer2/.AgeSignalsTestActivity --es scenario real`.
+This override persists; that real API test still needs a legitimate Play install.
+For simulated optional-sharing checks, the existing `scenario optional` entry is
+available; its deliberate scenario reset requires choosing the actual age again.
+
+### Release checklist
+
+- Build the intended `_prodGlobalRelease` with `-Penv=prod`; verify Firebase PROD.
+- Verify Release PlayAgeClientFactory uses the real API and the merged release
+  manifest has no AgeSignalsTestActivity. Debug preferences must have no effect.
+- Verify DEV/TEST audience restriction and absence of that restriction from PROD.
+- Never treat DEV Debug simulation as evidence of live age/parental verification.
+  Use the regular Play testing track for actual SDK integration checks when needed,
+  rather than for every unrelated Android Studio UI change.
+- Do not remove production age checks or change a user's age/consent to test a feature.
+
+Verification:13 targeted DEV tests passed (default/explicit SDK selection, unchanged
+declarations, underage/teen/mandatory behavior). DEV APK built and installed with
+`install -r` on SM-A505FN after matching debug certificate/Firebase DEV checks.
+No app data cleared. Log confirms optional debug simulation; physical UI now shows
+the unselected local age choices instead of APP_NOT_OWNED. Owner must choose their
+age; no selection was made by automation.
+
+PROD Global Release Java compilation passed. Compiled factory contains the real
+client and no FakeAgeSignalsManager/debug-preferences branch; merged PROD manifest
+does not contain AgeSignalsTestActivity. A dedicated Release unit-test task is not
+available in this project, so this is compiled/source/manifest isolation evidence,
+not a live production SDK call. Generated shared Firebase config restored to DEV.
+No version bump, Play upload, backend deployment or production configuration change.
+
 ## Current release preparation — 27 November 2026
 
 Repository version is now 17.32/code 68. Global internal test 17.32-age-test/code 67

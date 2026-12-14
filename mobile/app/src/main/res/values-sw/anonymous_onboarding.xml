@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bd_start_playing">Anza kucheza</string>
+    <string name="bd_start_supporting">Huhitaji kutoa maelezo ya akaunti.</string>
+    <string name="bd_start_payout_help">Utatoa maelezo ya kupokea malipo ikiwa tu utashinda zawadi.</string>
+</resources>

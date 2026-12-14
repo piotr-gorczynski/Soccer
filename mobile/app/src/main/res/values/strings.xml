@@ -518,4 +518,7 @@
     <string name="help_unknown_date">Date unavailable</string>
     <string name="sending_invitation">Sending invitation…</string>
     <string name="invite_opponent_unreachable">This player cannot receive invitations right now.</string>
+    <string name="tournament_participants">Participants</string>
+    <string name="no_tournament_participants">No participants yet.</string>
+    <string name="participants_load_error">Could not load participants. Please try again.</string>
 </resources>

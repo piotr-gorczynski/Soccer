@@ -43,7 +43,6 @@ public class FirstWinTournamentPromptTest {
         clock=new AtomicLong(1000);uid=new AtomicReference<>();visible=true;
     }
     @After public void cleanup() {if(prompt!=null) prompt.stop();activity.finish();}
-    void bd() {Assume.assumeTrue(AnalyticsManager.isBangladesh());}
     void create() {
         prompt=new FirstWinTournamentPrompt(activity,prefs,()->{loads.incrementAndGet();return request.getTask();},
                 uid::get,()->visible,replacements::incrementAndGet,offer->{
@@ -54,11 +53,13 @@ public class FirstWinTournamentPromptTest {
     Object response(String... methods) {
         var r=TournamentPromotionTest.response();
         @SuppressWarnings("unchecked") var offer=(Map<String,Object>)r.get("tournament");
-        offer.put("payoutMethods",List.of(methods));return r;
+        offer.put("payoutMethods",List.of(methods));
+        if (!AnalyticsManager.isBangladesh()) offer.put("market","global");
+        return r;
     }
     void complete(Object response) {request.setResult(response);Shadows.shadowOf(Looper.getMainLooper()).idle();}
     AlertDialog dialog() {return (AlertDialog)ShadowDialog.getLatestDialog();}
-    @Test public void firstWinIsNotFirstCompletedLossAndGlobalDoesNothing() {
+    @Test public void firstWinIsNotFirstCompletedLossInEitherMarket() {
         assertFalse(FirstWinTournamentPrompt.playerWon(2,1,0));
         assertTrue(FirstWinTournamentPrompt.playerWon(2,0,0));
         assertTrue(FirstWinTournamentPrompt.playerWon(3,1,1));
@@ -66,16 +67,12 @@ public class FirstWinTournamentPromptTest {
         assertFalse(FirstWinTournamentPrompt.playerWon(3,-1,-1));
         create();prefs.edit().putBoolean("first_game_completed",true).commit(); // a loss after experiment initialization
         prompt.completedWin();prompt.completedWin();
-        if(!AnalyticsManager.isBangladesh()) {
-            assertEquals(0,loads.get());assertFalse(prefs.contains("first_win_prompt_win_recorded"));
-            verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());return;
-        }
         assertEquals(1,loads.get());complete(response("bkash","rocket"));
         assertTrue(dialog().isShowing());assertEquals(1,replacements.get());
         verify(analytics).trackFirstWinTournamentPrompt(any(),eq("shown"));
     }
     @Test public void joinUsesTheExistingSelectionAndSurvivesLoginBindingAndMenuConsumption() {
-        bd();create();prompt.completedWin();complete(response("bkash","rocket"));
+        create();prompt.completedWin();complete(response("bkash","rocket"));
         assertEquals(activity.getString(R.string.first_win_tournament_join),dialog().getButton(-1).getText());
         dialog().getButton(-1).performClick();Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertEquals(1,joins.get());assertEquals(0,declines.get());
@@ -90,29 +87,32 @@ public class FirstWinTournamentPromptTest {
         assertNull(PendingTournamentPromotion.joinSource(activity,"cup","new-user",now+86400001L));
         verify(analytics).trackFirstWinTournamentPrompt(any(),eq("join"));
     }
-    @Test public void actualFirstWinIsRecordedWithoutAnyActiveTournamentAndDoesNotRepeatAfterRecreation() {
-        bd();create();prompt.completedWin();
+    @Test public void winBeforeTournamentExistsStillPromptsAfterItsCreationWithoutRepeatingFirstWin() {
+        create();prompt.completedWin();
         complete(Map.of("serverTimeMillis",1000000L,"tournaments",List.of()));
         verify(analytics).trackFirstWin(2);
         verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
         prompt.stop();request=new TaskCompletionSource<>();create();prompt.completedWin();
-        verify(analytics,times(1)).trackFirstWin(2);assertEquals(1,loads.get());
+        assertEquals(2,loads.get());complete(response());
+        assertTrue(dialog().isShowing());assertEquals(1,replacements.get());
+        verify(analytics,times(1)).trackFirstWin(2);
+        verify(analytics).trackFirstWinTournamentPrompt(any(),eq("shown"));
     }
     @Test public void rejectedOrFailedOnlineResultCannotRecordFirstWin() {
-        bd();create();var confirmation=new TaskCompletionSource<Boolean>();
+        create();var confirmation=new TaskCompletionSource<Boolean>();
         prompt.completedWin(confirmation.getTask(),()->{},3);
         confirmation.setException(new IllegalStateException("controlled test failure"));
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         verify(analytics,never()).trackFirstWin(anyInt());assertEquals(0,loads.get());
     }
     @Test public void firstWinPrecedesPromptAndKeepsSeparateAnalytics() {
-        bd();create();prompt.completedWin();complete(response());
+        create();prompt.completedWin();complete(response());
         var ordered=inOrder(analytics);
         ordered.verify(analytics).trackFirstWin(2);
         ordered.verify(analytics).trackFirstWinTournamentPrompt(any(),eq("shown"));
     }
     @Test public void freshPrefetchIsReusedWithoutDelayingTheWinAndStalePrefetchIsRefreshed() {
-        bd();create();prompt.prefetch();assertEquals(1,loads.get());complete(response());
+        create();prompt.prefetch();assertEquals(1,loads.get());complete(response());
         assertEquals(0,replacements.get());verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
         prompt.completedWin();Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertEquals(1,loads.get());assertEquals(1,replacements.get());
@@ -121,16 +121,34 @@ public class FirstWinTournamentPromptTest {
         prompt.completedWin();assertEquals(3,loads.get());complete(response());assertEquals(2,replacements.get());
     }
     @Test public void notNowConsumesExposureAcrossRecreationAndNeverStartsJoining() {
-        bd();create();prompt.completedWin();complete(response());
+        create();prompt.completedWin();complete(response());
         dialog().getButton(-2).performClick();Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertEquals(1,declines.get());assertEquals(0,joins.get());
         verify(analytics).trackFirstWinTournamentPrompt(any(),eq("not_now"));
         prompt.stop();request=new TaskCompletionSource<>();create();prompt.completedWin();
-        assertEquals(1,loads.get());assertTrue(prefs.getBoolean("first_win_prompt_shown_cup",false));
+        complete(response());
+        assertEquals(2,loads.get());assertTrue(prefs.getBoolean("first_win_prompt_shown_cup",false));
+        assertEquals(1,replacements.get());
+        verify(analytics,times(1)).trackFirstWinTournamentPrompt(any(),eq("shown"));
+        verify(analytics,times(1)).trackFirstWin(2);
         assertNull(PendingTournamentPromotion.forUser(activity,"user",System.currentTimeMillis()));
     }
+    @Test public void newTournamentCanPromptAfterNotNowForPreviousTournamentWithPrefetchAfterRecordedWin() {
+        create();prompt.completedWin();complete(response());
+        dialog().getButton(-2).performClick();Shadows.shadowOf(Looper.getMainLooper()).idle();
+        prompt.stop();request=new TaskCompletionSource<>();create();prompt.prefetch();
+        assertEquals(2,loads.get());
+        @SuppressWarnings("unchecked") var next=(Map<String,Object>)((Map<?,?>)response()).get("tournament");
+        next.put("id","next-cup");
+        complete(Map.of("serverTimeMillis",1000000L,"tournament",next));
+        prompt.completedWin();Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertEquals(2,loads.get());assertEquals(2,replacements.get());assertTrue(dialog().isShowing());
+        assertTrue(prefs.getBoolean("first_win_prompt_shown_next-cup",false));
+        verify(analytics,times(1)).trackFirstWin(2);
+        verify(analytics,times(2)).trackFirstWinTournamentPrompt(any(),eq("shown"));
+    }
     @Test public void prefetchCannotInviteSomeoneWhoJoinedBeforeTheirWin() {
-        bd();uid.set("owner");create();prompt.prefetch();complete(response());
+        uid.set("owner");create();prompt.prefetch();complete(response());
         var db=mock(com.google.firebase.firestore.FirebaseFirestore.class,RETURNS_DEEP_STUBS);
         var participant=db.collection("tournaments").document("cup").collection("participants").document("owner");
         var snapshot=mock(com.google.firebase.firestore.DocumentSnapshot.class);
@@ -144,7 +162,7 @@ public class FirstWinTournamentPromptTest {
         }
     }
     @Test public void eligibleWinShowsOnlyTournamentDialogWithoutShowingStandardResultFirst() {
-        bd();create();AtomicInteger standard=new AtomicInteger();
+        create();AtomicInteger standard=new AtomicInteger();
         prompt.completedWin(com.google.android.gms.tasks.Tasks.forResult(true),standard::incrementAndGet);
         assertEquals(0,standard.get());assertEquals(0,replacements.get());
         complete(response());
@@ -153,7 +171,7 @@ public class FirstWinTournamentPromptTest {
         assertEquals(0,standard.get());
     }
     @Test public void timeoutShowsStandardOnceAndLatePromotionCannotCoverIt() {
-        bd();create();AtomicInteger standard=new AtomicInteger();
+        create();AtomicInteger standard=new AtomicInteger();
         prompt.completedWin(com.google.android.gms.tasks.Tasks.forResult(true),standard::incrementAndGet);
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(1501));
         assertEquals(1,standard.get());complete(response());
@@ -161,7 +179,7 @@ public class FirstWinTournamentPromptTest {
         assertFalse(prefs.getBoolean("first_win_prompt_shown_cup",false));
     }
     @Test public void noOfferOrFailedConfirmationShowsOnlyStandardResult() {
-        bd();create();AtomicInteger standard=new AtomicInteger();
+        create();AtomicInteger standard=new AtomicInteger();
         prompt.completedWin(com.google.android.gms.tasks.Tasks.forResult(false),standard::incrementAndGet);
         assertEquals(1,standard.get());assertEquals(0,loads.get());verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
         prompt.stop();prefs.edit().clear().commit();create();
@@ -170,7 +188,7 @@ public class FirstWinTournamentPromptTest {
         assertEquals(2,standard.get());assertEquals(0,replacements.get());verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
     }
     @Test public void lateOnlineWinConfirmationNeverReplacesStandardButConsumesTheRealFirstWin() {
-        bd();create();AtomicInteger standard=new AtomicInteger();var confirmation=new TaskCompletionSource<Boolean>();
+        create();AtomicInteger standard=new AtomicInteger();var confirmation=new TaskCompletionSource<Boolean>();
         prompt.completedWin(confirmation.getTask(),standard::incrementAndGet);
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(1501));
         assertEquals(1,standard.get());confirmation.setResult(true);Shadows.shadowOf(Looper.getMainLooper()).idle();
@@ -178,14 +196,14 @@ public class FirstWinTournamentPromptTest {
         assertTrue(prefs.getBoolean("first_win_prompt_win_recorded",false));verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
     }
     @Test public void loadFailureAndNoActiveOfferNeverShowAnInvitation() {
-        bd();create();prompt.completedWin();request.setException(new IllegalStateException("offline"));
+        create();prompt.completedWin();request.setException(new IllegalStateException("offline"));
         Shadows.shadowOf(Looper.getMainLooper()).idle();verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());assertEquals(0,replacements.get());
         prefs.edit().clear().commit();request=new TaskCompletionSource<>();create();prompt.completedWin();
         complete(Map.of("serverTimeMillis",1000000L,"tournaments",List.of()));
         verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());assertEquals(0,replacements.get());
     }
     @Test public void expiredOfferStoppedScreenAndChangedAccountDoNotShow() {
-        bd();
+
         for(String scenario:List.of("expired","stopped","account","hidden")) {
             prefs.edit().clear().commit();request=new TaskCompletionSource<>();uid.set(null);visible=true;clock.set(1000);
             create();prompt.completedWin();
@@ -198,7 +216,7 @@ public class FirstWinTournamentPromptTest {
         verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
     }
     @Test public void alreadyShownTournamentIsExcludedEvenWithFreshWinFlagAndMultipleOffersShowOne() {
-        bd();prefs.edit().putBoolean("first_win_prompt_shown_cup",true).commit();create();prompt.completedWin();complete(response());
+        prefs.edit().putBoolean("first_win_prompt_shown_cup",true).commit();create();prompt.completedWin();complete(response());
         verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
         prefs.edit().clear().commit();request=new TaskCompletionSource<>();create();prompt.completedWin();
         @SuppressWarnings("unchecked") var first=(Map<String,Object>)((Map<?,?>)response()).get("tournament");
@@ -207,7 +225,7 @@ public class FirstWinTournamentPromptTest {
         assertEquals(1,replacements.get());verify(analytics,times(1)).trackFirstWinTournamentPrompt(any(),eq("shown"));
     }
     @Test public void payoutTextUsesOnlyConfiguredPublicMethodsAndBengaliResources() {
-        bd();create();
+        Assume.assumeTrue(AnalyticsManager.isBangladesh());create();
         String both=prompt.message(TournamentPromotion.parse(response("bkash","rocket","nagad")));
         assertTrue(both.contains("2,300 BDT"));assertTrue(both.contains("bKash / Rocket"));assertFalse(both.contains("Nagad"));
         String one=prompt.message(TournamentPromotion.parse(response("bkash")));
@@ -219,9 +237,18 @@ public class FirstWinTournamentPromptTest {
         assertEquals("আপনি জিতেছেন! 🏆",bn.getString(R.string.first_win_tournament_title));
         assertEquals("এখন নয়",bn.getString(R.string.first_win_tournament_not_now));
     }
+    @Test public void globalCopyDoesNotAdvertiseBangladeshCashOrWallets() {
+        Assume.assumeFalse(AnalyticsManager.isBangladesh());create();
+        String text=prompt.message(TournamentPromotion.parse(response("bkash","rocket")));
+        assertTrue(text.contains("Ready for a new challenge?"));assertTrue(text.contains("Kickoff Cup"));
+        assertFalse(text.contains("BDT"));assertFalse(text.contains("bKash"));assertFalse(text.contains("Bangladesh"));
+        prompt.completedWin();complete(response());assertTrue(dialog().isShowing());
+    }
     @Test public void legacyPlayersAreNotMislabelledAsFirstWinAndMenuClicksReplaceAttribution() {
-        bd();prefs.edit().putBoolean("first_game_completed",true).commit();create();prompt.completedWin();
-        assertEquals(0,loads.get());verify(analytics,never()).trackFirstWinTournamentPrompt(any(),anyString());
+        prefs.edit().putBoolean("first_game_completed",true).commit();create();prompt.completedWin();
+        assertEquals(1,loads.get());complete(response());
+        verify(analytics,never()).trackFirstWin(anyInt());
+        verify(analytics).trackFirstWinTournamentPrompt(any(),eq("shown"));
         long now=System.currentTimeMillis();
         PendingTournamentPromotion.select(activity,"cup","user",now,"first_win");
         assertEquals("first_win",PendingTournamentPromotion.joinSource(activity,"cup","user",now));

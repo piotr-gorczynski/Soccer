@@ -483,4 +483,7 @@
     <string name="help_unknown_date">Datum nicht verfügbar</string>
     <string name="sending_invitation">Einladung wird gesendet…</string>
     <string name="invite_opponent_unreachable">Dieser Spieler kann derzeit keine Einladungen empfangen.</string>
+    <string name="tournament_participants">Teilnehmer</string>
+    <string name="no_tournament_participants">Noch keine Teilnehmer.</string>
+    <string name="participants_load_error">Teilnehmer konnten nicht geladen werden. Bitte erneut versuchen.</string>
 </resources>

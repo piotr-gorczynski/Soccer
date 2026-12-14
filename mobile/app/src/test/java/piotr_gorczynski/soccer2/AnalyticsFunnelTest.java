@@ -38,17 +38,20 @@ public class AnalyticsFunnelTest {
     }
     @Test public void firstWinPromptReportsActionsWithoutEverReportingAJoin() {
         withManager((manager,sdk)->{
-            var offer=TournamentPromotion.parse(TournamentPromotionTest.response());
+            var response=TournamentPromotionTest.response();
+            if (!AnalyticsManager.isBangladesh()) ((java.util.Map<String,Object>)response.get("tournament")).put("market","global");
+            var offer=TournamentPromotion.parse(response);
             manager.trackFirstWinTournamentPrompt(offer,"shown");
             manager.trackFirstWinTournamentPrompt(offer,"join");
             manager.trackFirstWinTournamentPrompt(offer,"not_now");
             manager.trackFirstWinTournamentPrompt(offer,"private user input");
-            if(!AnalyticsManager.isBangladesh()) {verifyNoInteractions(sdk);return;}
             ArgumentCaptor<Bundle> params=ArgumentCaptor.forClass(Bundle.class);
             verify(sdk,times(3)).logEvent(eq("first_win_tournament_prompt"),params.capture());
             for(Bundle b:params.getAllValues()) {
                 assertEquals("first_win",b.getString("source"));assertEquals("cup",b.getString("tournament_id"));
-                assertEquals(5,b.size());assertEquals(2300L,b.getLong("prize_bdt"));
+                assertEquals(AnalyticsManager.isBangladesh()?5:3,b.size());
+                if (AnalyticsManager.isBangladesh()) assertEquals(2300L,b.getLong("prize_bdt"));
+                else assertFalse(b.containsKey("prize_bdt"));
             }
             verify(sdk,never()).logEvent(eq("tournament_join_success"),any());
         });
@@ -68,7 +71,7 @@ public class AnalyticsFunnelTest {
                 manager.trackTournamentJoinSuccess("cup");
                 ArgumentCaptor<Bundle> params=ArgumentCaptor.forClass(Bundle.class);
                 verify(sdk).logEvent(eq("tournament_join_success"),params.capture());
-                assertEquals(AnalyticsManager.isBangladesh()?"first_win":null,params.getValue().getString("source"));
+                assertEquals("first_win",params.getValue().getString("source"));
             });
         } finally {context.getSharedPreferences(LanguageManager.PREFS_FILE,0).edit().clear().commit();}
     }

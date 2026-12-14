@@ -448,4 +448,7 @@
     <string name="help_unknown_date">Tsy misy daty</string>
     <string name="sending_invitation">Mandefa fanasana…</string>
     <string name="invite_opponent_unreachable">Tsy afaka mandray fanasana ity mpilalao ity amin’izao fotoana izao.</string>
+    <string name="tournament_participants">Mpandray anjara</string>
+    <string name="no_tournament_participants">Tsy mbola misy mpandray anjara.</string>
+    <string name="participants_load_error">Tsy afaka nampiditra ny lisitry ny mpandray anjara. Andramo indray.</string>
 </resources>

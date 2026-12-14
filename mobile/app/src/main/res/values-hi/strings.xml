@@ -482,4 +482,7 @@
     <string name="help_unknown_date">तारीख उपलब्ध नहीं</string>
     <string name="sending_invitation">निमंत्रण भेजा जा रहा है…</string>
     <string name="invite_opponent_unreachable">यह खिलाड़ी अभी आमंत्रण प्राप्त नहीं कर सकता।</string>
+    <string name="tournament_participants">प्रतिभागी</string>
+    <string name="no_tournament_participants">अभी कोई प्रतिभागी नहीं है।</string>
+    <string name="participants_load_error">प्रतिभागियों की सूची लोड नहीं हो सकी। फिर कोशिश करें।</string>
 </resources>

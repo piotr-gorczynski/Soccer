@@ -65,7 +65,8 @@ final class TournamentPromotionCard {
         return () -> {
             String uid=FirebaseAuth.getInstance().getUid();
             return FirebaseFunctions.getInstance("us-central1")
-                .getHttpsCallable("getBangladeshTournamentPromotion").call()
+                .getHttpsCallable("getBangladeshTournamentPromotion").call(AnalyticsManager.isBangladesh()
+                        ? Map.of() : Map.of("market","global"))
                 .continueWithTask(task -> excludeParticipant(task.getResult().getData(),uid,
                         FirebaseFirestore.getInstance()))
                 .continueWith(task -> Objects.equals(uid,FirebaseAuth.getInstance().getUid())
@@ -87,7 +88,9 @@ final class TournamentPromotionCard {
             for (int i=0;i<offers.size();i++) {
                 if (checks.get(i).isSuccessful() && Boolean.TRUE.equals(checks.get(i).getResult())) {
                     TournamentPromotion offer=offers.get(i);
-                    visible.add(Map.of("id",offer.id,"name",offer.name,"regulationId",offer.regulationId,
+                    if (offer.isGlobal()) visible.add(Map.of("id",offer.id,"name",offer.name,"regulationId",offer.regulationId,
+                            "market","global","registrationDeadlineMillis",offer.deadline));
+                    else visible.add(Map.of("id",offer.id,"name",offer.name,"regulationId",offer.regulationId,
                             "currency",offer.currency,"firstPrize",offer.firstPrize,
                             "registrationDeadlineMillis",offer.deadline,"minimumAge",offer.minimumAge,
                             "payoutMethods",offer.payoutMethods));
@@ -134,7 +137,15 @@ final class TournamentPromotionCard {
             hide();
             List<TournamentPromotion> offers=task.isSuccessful()
                     ? TournamentPromotion.parseAll(task.getResult()) : List.of();
-            for (TournamentPromotion offer:offers) addCard(offer);
+            offers=new ArrayList<>(offers);
+            offers.removeIf(offer -> offer.isGlobal() == AnalyticsManager.isBangladesh());
+            if (!AnalyticsManager.isBangladesh())
+                offers.sort(java.util.Comparator.comparingLong((TournamentPromotion offer)->offer.deadline)
+                        .thenComparing(offer->offer.id));
+            for (TournamentPromotion offer:offers) {
+                addCard(offer);
+                if (offer.isGlobal()) break; // Global menu promotes the nearest eligible registration.
+            }
             hideExpired();
         });
     }
@@ -153,6 +164,10 @@ final class TournamentPromotionCard {
                         context.getResources().getConfiguration().getLocales().get(0)).format(offer.firstPrize),offer.currency));
         ((TextView)card.findViewById(R.id.tournamentPromoEligibility)).setText(context.getString(
                 R.string.tournament_promo_eligibility,offer.minimumAge));
+        if (offer.isGlobal()) {
+            card.findViewById(R.id.tournamentPromoPrize).setVisibility(View.GONE);
+            card.findViewById(R.id.tournamentPromoEligibility).setVisibility(View.GONE);
+        }
         if (!offer.payoutMethods.isEmpty()) {
             List<String> labels = new ArrayList<>();
             for (String method : offer.payoutMethods) {

@@ -1,27 +1,29 @@
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
-const { findPromotion } = require("./promotion");
+const { findPromotion, findGlobalPromotion } = require("./promotion");
 initializeApp();
 
-// Deliberately public; this endpoint has no write path and ignores caller input.
+// Legacy endpoint name retained for installed BD clients. Only a controlled market
+// selector is accepted; both responses are public and have no write path.
 // Cache only this small public projection, never an Auth/Firestore user record.
-let cached;
-let refreshedAt = 0;
-let refresh;
+const caches = new Map();
 exports.getBangladeshTournamentPromotion = onCall({
   region: "us-central1", invoker: "public", maxInstances: 2, timeoutSeconds: 15
-}, async () => {
+}, async request => {
+  const market = request.data?.market === "global" ? "global" : "bangladesh";
+  if (!caches.has(market)) caches.set(market, { cached: undefined, refreshedAt: 0, refresh: null });
+  const cache = caches.get(market);
   const now = Date.now();
   try {
-    if (cached === undefined || now - refreshedAt >= 60_000) {
-      if (!refresh) refresh = findPromotion(getFirestore(), now).then(value => {
-        cached = value; refreshedAt = Date.now();
-      }).finally(() => { refresh = null; });
-      await refresh;
+    if (cache.cached === undefined || now - cache.refreshedAt >= 60_000) {
+      if (!cache.refresh) cache.refresh = (market === "global" ? findGlobalPromotion : findPromotion)(getFirestore(), now).then(value => {
+        cache.cached = value; cache.refreshedAt = Date.now();
+      }).finally(() => { cache.refresh = null; });
+      await cache.refresh;
     }
     const serverTimeMillis = Date.now();
-    const tournaments=cached.filter(offer => offer.registrationDeadlineMillis > serverTimeMillis);
+    const tournaments=cache.cached.filter(offer => offer.registrationDeadlineMillis > serverTimeMillis);
     return {
       // Keep the single-offer field for already installed clients.
       tournament: tournaments[0] || null,
