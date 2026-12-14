@@ -1019,7 +1019,7 @@ public class MenuActivity extends BaseActivity {
         // Get analytics manager for user research
         analyticsManager = app.getAnalyticsManager();
         View promotion=findViewById(R.id.tournamentPromoCard);
-        if (AppFlavourDetector.isBangladeshFlavour(this) && promotion!=null) {
+        if (promotion!=null) {
             tournamentPromotionCard=new TournamentPromotionCard(promotion,
                     TournamentPromotionCard.firebaseLoader(), this::openTournamentPromotion,
                     () -> hasWindowFocus() && (loadingOverlay == null || loadingOverlay.getVisibility() == View.GONE),
@@ -1733,7 +1733,7 @@ public class MenuActivity extends BaseActivity {
     }
 
     private void openTournamentPromotion(TournamentPromotion offer) {
-        if (!AppFlavourDetector.isBangladeshFlavour(this) || tournamentPromotionOpening || tournamentPromotionLoginOpening) return;
+        if (offer.isGlobal() == AppFlavourDetector.isBangladeshFlavour(this) || tournamentPromotionOpening || tournamentPromotionLoginOpening) return;
         String uid=FirebaseAuth.getInstance().getUid();
         PendingTournamentPromotion.select(this,offer.id,uid,System.currentTimeMillis());
         analyticsManager.trackTournamentPromotionClick(offer.id);
@@ -1761,8 +1761,6 @@ public class MenuActivity extends BaseActivity {
                 || isBackendCheckInProgress || !isBackendAvailable || termsCheckInFlight
                 || termsScreenOpen || nicknameScreenOpen || adFlowInProgress || pendingAdContinuation!=null) return;
         String uid=FirebaseAuth.getInstance().getUid();
-        if (!AppFlavourDetector.isBangladeshFlavour(this)
-                && !PendingTournamentPromotion.isFirstWinSelection(this,uid,System.currentTimeMillis())) return;
         if (uid==null && !tournamentPromotionLoginOpening
                 && PendingTournamentPromotion.isFirstWinSelection(this,null,System.currentTimeMillis())) {
             tournamentPromotionLoginOpening=true;

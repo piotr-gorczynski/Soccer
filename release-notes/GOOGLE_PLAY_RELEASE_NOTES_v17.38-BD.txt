@@ -1,0 +1,13 @@
+<en-GB>
+🏆 View tournament participants and their status before joining.
+🎮 Discover tournaments from the menu and after a win.
+✅ Invitations appear only once per tournament.
+🔄 Improved login screen and invitation counter refresh.
+</en-GB>
+
+<bn-BD>
+🏆 যোগ দেওয়ার আগে টুর্নামেন্টের খেলোয়াড় ও তাঁদের অবস্থা দেখুন।
+🎮 মেনুতে এবং জয়ের পর টুর্নামেন্ট খুঁজে নিন।
+✅ প্রতিটি টুর্নামেন্টের আমন্ত্রণ একবারই দেখানো হয়।
+🔄 লগইন স্ক্রিন ও পাঠানো আমন্ত্রণের সংখ্যা হালনাগাদ করার ব্যবস্থায় উন্নতি।
+</bn-BD>

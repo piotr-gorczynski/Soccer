@@ -21,18 +21,23 @@
             android:title="@string/app_name"
             app:titleTextColor="@android:color/white" />
 
-        <LinearLayout
-            android:id="@+id/menu_center_container"
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:fillViewport="true">
+        <LinearLayout
+            android:id="@+id/menu_center_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="12dp"
             android:orientation="vertical"
             android:gravity="center">
 
         <ImageView
             android:id="@+id/menu_running_player"
-            android:layout_width="128dp"
-            android:layout_height="128dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
             android:layout_marginBottom="8dp"
             android:contentDescription="@string/menu_running_player_content_description"
             android:importantForAccessibility="no"
@@ -47,6 +52,14 @@
             android:textColor="@color/colorGreenDark"
             android:textStyle="bold" />
 
+
+
+        <LinearLayout
+            android:id="@+id/tournamentPromoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
 
     <Button
         android:id="@+id/youVsAndroidBtn"
@@ -133,6 +146,7 @@
         android:visibility="gone" />
 
         </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
     </LinearLayout>
 
     <FrameLayout

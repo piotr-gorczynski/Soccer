@@ -16,8 +16,21 @@ Android changes are not published or physically tested yet.
   login/Terms/nickname and resumes existing RegulationActivity/join flow. Membership,
   capacity and deadline are rechecked before entering that flow. No automatic join.
 - BD copy, cash eligibility, configured payouts, first_win Analytics and menu card
-  remain unchanged. Global does not get a new menu card. Existing age and consent
+  remain unchanged. Existing age and consent
   gates remain in place; no additional ad/personalization permission is granted.
+
+## Global menu card (14 December follow-up)
+
+Both flavours now share the scrollable Bangladesh menu layout and 64dp player image.
+Global displays one currently eligible Global registration promotion, choosing the
+earliest registration deadline (ID breaks ties). This is an upcoming tournament
+invitation, not a live-match card. Existing participant filtering, refresh, expiry,
+and the PendingTournamentPromotion login/Terms/nickname/rules flow are reused.
+Global cards omit cash prize, minimum-age and wallet copy; BD cards retain their
+existing content and multiple-offer behaviour. Cross-market offers are rejected.
+Menu clicks keep the existing menu attribution; first-win attribution is unchanged.
+The Global projection requires the existing promotion backend change already
+deployed to DEV; this menu change adds no backend deployment requirement.
 
 ## Copy and analytics
 

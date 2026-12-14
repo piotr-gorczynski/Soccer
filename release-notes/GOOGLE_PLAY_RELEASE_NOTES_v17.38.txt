@@ -1,0 +1,139 @@
+<en-GB>
+🏆 View tournament participants and their status before joining.
+🎮 Discover tournaments from the menu and after a win.
+✅ Invitations appear only once per tournament.
+🔄 Improved login screen and invitation counter refresh.
+</en-GB>
+
+<pl-PL>
+🏆 Zobacz uczestników turnieju i ich status przed dołączeniem.
+🎮 Odkrywaj turnieje w menu i po wygranej.
+✅ Zaproszenie pojawia się tylko raz na turniej.
+🔄 Ulepszony ekran logowania i odświeżanie licznika zaproszeń.
+</pl-PL>
+
+<de-DE>
+🏆 Turnierteilnehmer und ihren Status vor dem Beitritt ansehen.
+🎮 Turniere im Menü und nach einem Sieg entdecken.
+✅ Jede Turniereinladung erscheint nur einmal.
+🔄 Verbesserter Anmeldebildschirm und aktualisierter Einladungszähler.
+</de-DE>
+
+<fr-FR>
+🏆 Consultez les participants et leur statut avant de rejoindre un tournoi.
+🎮 Découvrez les tournois dans le menu et après une victoire.
+✅ Une seule invitation par tournoi.
+🔄 Écran de connexion amélioré et compteur d’invitations actualisé.
+</fr-FR>
+
+<es-ES>
+🏆 Consulta los participantes y su estado antes de unirte.
+🎮 Descubre torneos en el menú y después de ganar.
+✅ La invitación aparece solo una vez por torneo.
+🔄 Mejoras en el inicio de sesión y la actualización del contador de invitaciones.
+</es-ES>
+
+<ur>
+🏆 شامل ہونے سے پہلے ٹورنامنٹ کے کھلاڑی اور ان کی حالت دیکھیں۔
+🎮 مینو میں اور جیت کے بعد ٹورنامنٹ دریافت کریں۔
+✅ ہر ٹورنامنٹ کی دعوت صرف ایک بار دکھائی جاتی ہے۔
+🔄 لاگ اِن اسکرین اور دعوتوں کی گنتی کی تازہ کاری بہتر بنائی گئی۔
+</ur>
+
+<bn-BD>
+🏆 যোগ দেওয়ার আগে টুর্নামেন্টের খেলোয়াড় ও তাঁদের অবস্থা দেখুন।
+🎮 মেনুতে এবং জয়ের পর টুর্নামেন্ট খুঁজে নিন।
+✅ প্রতিটি টুর্নামেন্টের আমন্ত্রণ একবারই দেখানো হয়।
+🔄 লগইন স্ক্রিন ও পাঠানো আমন্ত্রণের সংখ্যা হালনাগাদ করার ব্যবস্থায় উন্নতি।
+</bn-BD>
+
+<ne-NP>
+🏆 सहभागी हुनुअघि प्रतियोगिताका खेलाडी र उनीहरूको स्थिति हेर्नुहोस्।
+🎮 मेनुमा र जितपछि प्रतियोगिता खोज्नुहोस्।
+✅ प्रत्येक प्रतियोगिताको निमन्त्रणा एकपटक मात्र देखाइन्छ।
+🔄 लगइन स्क्रिन र निमन्त्रणाको संख्या अद्यावधिक गर्ने प्रक्रियामा सुधार।
+</ne-NP>
+
+<hi-IN>
+🏆 जुड़ने से पहले टूर्नामेंट के खिलाड़ियों और उनकी स्थिति को देखें।
+🎮 मेन्यू में और जीत के बाद टूर्नामेंट खोजें।
+✅ हर टूर्नामेंट का आमंत्रण केवल एक बार दिखता है।
+🔄 लॉगिन स्क्रीन और आमंत्रणों की संख्या अपडेट करने में सुधार।
+</hi-IN>
+
+<am>
+🏆 ከመቀላቀልዎ በፊት የውድድሩን ተሳታፊዎች እና ሁኔታቸውን ይመልከቱ።
+🎮 በምናሌው እና ካሸነፉ በኋላ ውድድሮችን ያግኙ።
+✅ የእያንዳንዱ ውድድር ግብዣ አንድ ጊዜ ብቻ ይታያል።
+🔄 የመግቢያ ማያ ገጽ እና የግብዣ ቆጣሪ ማደስ ተሻሽለዋል።
+</am>
+
+<ar>
+🏆 شاهد المشاركين في البطولة وحالتهم قبل الانضمام.
+🎮 اكتشف البطولات من القائمة وبعد الفوز.
+✅ تظهر دعوة كل بطولة مرة واحدة فقط.
+🔄 تحسين شاشة تسجيل الدخول وتحديث عداد الدعوات.
+</ar>
+
+<my-MM>
+🏆 မပါဝင်မီ ပြိုင်ပွဲဝင်များနှင့် ၎င်းတို့၏ အခြေအနေကို ကြည့်ပါ။
+🎮 မီနူးနှင့် အနိုင်ရပြီးနောက် ပြိုင်ပွဲများကို ရှာဖွေပါ။
+✅ ပြိုင်ပွဲတစ်ခုစီအတွက် ဖိတ်ကြားချက်ကို တစ်ကြိမ်သာ ပြသသည်။
+🔄 အကောင့်ဝင်မျက်နှာပြင်နှင့် ဖိတ်ကြားမှုအရေအတွက် အပ်ဒိတ်ကို ပိုမိုကောင်းမွန်စေသည်။
+</my-MM>
+
+<km-KH>
+🏆 មើលអ្នកចូលរួមការប្រកួត និងស្ថានភាពរបស់ពួកគេមុនពេលចូលរួម។
+🎮 ស្វែងរកការប្រកួតក្នុងម៉ឺនុយ និងបន្ទាប់ពីឈ្នះ។
+✅ ការអញ្ជើញសម្រាប់ការប្រកួតនីមួយៗបង្ហាញតែម្តងប៉ុណ្ណោះ។
+🔄 កែលម្អអេក្រង់ចូលគណនី និងការធ្វើបច្ចុប្បន្នភាពចំនួនការអញ្ជើញ។
+</km-KH>
+
+<lo-LA>
+🏆 ເບິ່ງຜູ້ເຂົ້າຮ່ວມ ແລະສະຖານະກ່ອນເຂົ້າຮ່ວມການແຂ່ງຂັນ.
+🎮 ຄົ້ນຫາການແຂ່ງຂັນໃນເມນູ ແລະຫຼັງຈາກຊະນະ.
+✅ ຄຳເຊີນຂອງແຕ່ລະການແຂ່ງຂັນສະແດງພຽງຄັ້ງດຽວ.
+🔄 ປັບປຸງໜ້າເຂົ້າລະບົບ ແລະການອັບເດດຈຳນວນຄຳເຊີນ.
+</lo-LA>
+
+<mn-MN>
+🏆 Нэгдэхээсээ өмнө тэмцээний оролцогчид болон төлөвийг нь хараарай.
+🎮 Цэснээс болон хожсоны дараа тэмцээнүүдийг олж үзээрэй.
+✅ Тэмцээн бүрийн урилгыг зөвхөн нэг удаа харуулна.
+🔄 Нэвтрэх дэлгэц болон урилгын тоог шинэчлэх ажиллагааг сайжруулав.
+</mn-MN>
+
+<fa-IR>
+🏆 پیش از پیوستن، شرکت‌کنندگان مسابقات و وضعیت آن‌ها را ببینید.
+🎮 مسابقات را در منو و پس از پیروزی پیدا کنید.
+✅ دعوت هر مسابقه فقط یک بار نمایش داده می‌شود.
+🔄 بهبود صفحهٔ ورود و به‌روزرسانی شمارندهٔ دعوت‌ها.
+</fa-IR>
+
+<si-LK>
+🏆 එක්වීමට පෙර තරගාවලියේ සහභාගිවන්නන් සහ ඔවුන්ගේ තත්ත්වය බලන්න.
+🎮 මෙනුවෙන් සහ ජයග්‍රහණයකින් පසු තරගාවලි සොයාගන්න.
+✅ එක් තරගාවලියක් සඳහා ආරාධනය එක් වරක් පමණක් පෙන්වයි.
+🔄 පිවිසුම් තිරය සහ ආරාධනා ගණන යාවත්කාලීන කිරීම වැඩිදියුණු කර ඇත.
+</si-LK>
+
+<sw>
+🏆 Tazama washiriki wa mashindano na hali zao kabla ya kujiunga.
+🎮 Gundua mashindano kwenye menyu na baada ya kushinda.
+✅ Mwaliko huonekana mara moja tu kwa kila mashindano.
+🔄 Skrini ya kuingia na usasishaji wa hesabu ya mialiko umeboreshwa.
+</sw>
+
+<so>
+🏆 Eeg ka qaybgalayaasha tartanka iyo xaaladdooda ka hor intaadan ku biirin.
+🎮 Ka hel tartamada liiska iyo guul ka dib.
+✅ Casuumaadda tartan kasta hal mar oo keliya ayaa la muujiyaa.
+🔄 Shaashadda gelitaanka iyo cusboonaysiinta tirada casuumaadaha waa la hagaajiyey.
+</so>
+
+<mg>
+🏆 Jereo ny mpandray anjara sy ny satan’izy ireo alohan’ny hidirana amin’ny fifaninanana.
+🎮 Mitadiava fifaninanana ao amin’ny menio sy rehefa avy mandresy.
+✅ Miseho indray mandeha monja ny fanasana isaky ny fifaninanana.
+🔄 Nohatsaraina ny efijery fidirana sy ny fanavaozana ny isan’ny fanasana.
+</mg>
