@@ -1,0 +1,12 @@
+﻿campaign,campaign_id,conversion_action,package,conversions,all_conversions
+Global,21693285723,Google Play installs,piotr_gorczynski.soccer2,231,232
+Global,21693285723,first_open,piotr_gorczynski.soccer2,0,54
+Global,21693285723,first_open,piotr_gorczynski.soccer2.bd,0,3
+Global,21693285723,first_win,piotr_gorczynski.soccer2,0,12
+Global,21693285723,login_success,piotr_gorczynski.soccer2,0,2
+Global,21693285723,tournament_join_success,piotr_gorczynski.soccer2,0,0
+Bangladesh,24360439893,Google Play installs,piotr_gorczynski.soccer2.bd,78,78
+Bangladesh,24360439893,first_open,piotr_gorczynski.soccer2.bd,0,0
+Bangladesh,24360439893,first_win,piotr_gorczynski.soccer2.bd,0,0
+Bangladesh,24360439893,login_success,piotr_gorczynski.soccer2.bd,0,0
+Bangladesh,24360439893,tournament_join_success,piotr_gorczynski.soccer2.bd,0,0

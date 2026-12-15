@@ -269,3 +269,92 @@ migration coverage limits. No production publication or campaign changes occurre
 75 remains reserved for production. Use actual future rollout time as measurement
 baseline; exclude DEV/debug traffic and evaluate genuine Ads conversions separately
 from SDK event collection/GA4 acquisition/session attribution and export delays.
+
+
+## Measurement checkpoint — 15 December 2026
+
+Owner confirmed17.37 /17.37-BD (75) production on14December (reported live since
+13December); exact rollout timestamp not independently reverified in this analysis.
+17.38 /17.38-BD (76) submitted for review, not confirmed published. Do not attribute
+8–14December results to17.38. Early17.37-BD first_open identity/storage improvement
+is observable (BQ3, GA4 9), but BD campaign attribution remains unverified.
+See [report39 analysis](CAMPAIGN_ANALYSIS_2026-12-15.md) for separate Ads8–14Dec,
+GA4 8–14Dec and BQ8–13Dec results and limitations. No campaign settings changed.
+
+
+## Follow-up — 15 December 2026, confirmed rollout and action attribution
+
+This checkpoint supersedes the earlier same-day pending-review/freshness assumptions.
+Play Console confirms76/17.38-BD PROD100%, released15Dec10:45; Global76/17.38
+PROD100%, released15Dec10:55 (console display times; timezone not labeled). Use
+15Dec as transition day and16Dec as first complete calendar baseline; version-filter
+all evaluations. Latest BQ table is now events_20261214 (arrived during investigation).
+
+Ads8–14Dec action segmentation:Global231GooglePlay install Conversions (232Allconv.),
+54Global first_open,12first_win,2login_success,0joins; BD78install,0own first_open/
+win/login/join attributed conversions. Both markets' win/login/join are imported
+Enabled Secondary, as intended. A separate3BD first_open are credited to the Global
+campaign; unresolved cross-app attribution anomaly, not BD-campaign success.
+
+Clean BQ17.37-BD cohort:8identified/consented first_open,1with correct BD24360439893
+session attribution; olderBD85first_open lack identity. This is partial attribution
+improvement, not proof of imported BD action conversions. Genuine newer cohort tiny.
+
+64invitation events:61known owner/test,3other user interacting with owner;0accepted/
+started/completed. Exclude these from spontaneous demand. BD17.36Google logged2
+ERROR_INVALID_CERT_HASH errors for1installation; anonymous fallback succeeded before
+regulation abandonment. Origin follow-up identifies sdk_gphone_arm64 and a short
+exhaustive UI journey, classified as likely automated testing (operator unconfirmed),
+not confirmed genuine-player onboarding failure. All5historical errors are from2
+such installations; none is confirmed external Google Play acquisition or owner
+Samsung testing. Keep raw observations separate from confirmed-player metrics.
+Do not interpret voluntary exits as backend crashes. See
+[origin review](../../docs/BD_CERT_ERROR_ORIGIN_REVIEW_2026-12-15.md).
+
+Champions Cup4participants,1current push target(john),0matches. john has returned
+(activity13Dec,Auth access15Dec), despite prior app_remove. Other3NotRegistered/no
+target. No notification or deadline change. Actual AdMob8–14Dec:Global79impressions/
+~USD0.09/eCPM1.17;BD22/~USD0.01/eCPM0.62. Estimated earnings, not finalized profit.
+
+Full evidence, anonymous journeys, retention limitations and raw-vs-clean distinctions:
+[follow-up report](PRODUCTION_MONITORING_FOLLOWUP_2026-12-15.md).
+[Ads action export](ADS_CONVERSION_ACTIONS_2026-12-08_14.csv).
+No campaign settings, code, production data or budgets modified. No push sent.
+
+
+## Authorized certificate repair and historical sensitivity — 15 December 2026
+
+Historical PROD `INVALID_CERT_HASH`: **low-priority monitoring**, superseding P0.
+Preserve all five errors across two installations as raw observations; classify
+separately as likely automated test activity, operator unknown. No confirmed
+external Google Play-installed player case was found. Do not blanket-exclude
+emulators or `manual_install`; this comparison uses only the two reviewed IDs.
+
+DEV BD repair applied with owner authorization: added the missing local release
+SHA-1/SHA-256 and debug SHA-256. Read-back complete; release/debug public Firebase
+Auth certificate checks both HTTP 200. TEST and PROD certificate sets unchanged.
+Nine targeted tests pass. No app release, backend deployment, OAuth provider
+change, campaign change or production-data mutation.
+
+Sensitivity (raw exports before other known-owner exclusions), 8–14 December BD:
+- sign_up_error: 15 → 13 events; certificate errors specifically 2 → 0.
+- signup_decline_reason: 7 → 2 events (2 → 1 identifiable installations).
+- auth_cancelled: 4 → 2; login_success: 9 → 8.
+- tournament_join_start: 4 → 2 events (3 → 2 installations).
+- tournament_join_success: 1 → 1. No successful registration removed.
+- Active installation IDs: 64 → 63. Measurable first_open D1/D7 unchanged.
+
+Full 15 November–14 December BD: 63 → 58 sign_up_error, 31 → 21 decline
+responses, 28 → 25 join starts, 16 → 16 join successes. Exactly 438 events are
+removed only in the sensitivity scenario. Global aggregates remain unchanged.
+Raw results are retained; neither scenario proves all remaining traffic genuine.
+These BQ counts do not replace GA4 modeled users/retention or Ads conversions.
+
+Previous Play key read-only comparison remains incomplete: export/clipboard
+unavailable through browser tools, existing Play API reads blocked by API/scope
+configuration. Previous key is visible at 100% install base, current quantum key
+at 0%. Public previous-key export/fingerprints are still required; no security
+permissions or API enablement changed to obtain them.
+
+[Recalculated metrics and repair evidence](BD_SUSPECTED_TEST_SENSITIVITY_2026-12-15.md)
+[Aggregate results, both scenarios](BD_SUSPECTED_TEST_SENSITIVITY_2026-12-15.json)
