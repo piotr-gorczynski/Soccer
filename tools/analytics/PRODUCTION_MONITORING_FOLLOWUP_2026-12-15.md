@@ -398,4 +398,3 @@ are explicitly marked; unidentified observations remain aggregate only.
 - 2026-12-08 11:55:55; anonymous_login_warning; method=anonymous; action=shown
 - 2026-12-08 11:55:57; anonymous_login_warning; method=anonymous; action=cancel
 - 2026-12-08 12:41:13; app_remove
-
