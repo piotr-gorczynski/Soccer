@@ -350,11 +350,16 @@ removed only in the sensitivity scenario. Global aggregates remain unchanged.
 Raw results are retained; neither scenario proves all remaining traffic genuine.
 These BQ counts do not replace GA4 modeled users/retention or Ads conversions.
 
-Previous Play key read-only comparison remains incomplete: export/clipboard
-unavailable through browser tools, existing Play API reads blocked by API/scope
-configuration. Previous key is visible at 100% install base, current quantum key
-at 0%. Public previous-key export/fingerprints are still required; no security
-permissions or API enablement changed to obtain them.
+Previous Play key comparison completed 16 December using fingerprints supplied
+by the owner from Previous app signing keys (100% install base): SHA-1
+94a9a24a56ccc3e50b295fcff2d44093cdddfdcf; SHA-256
+451ad58133f68d4c51e2c37e8ee2d3952ca08160c258023e8dd11c513eda5002.
+Fresh read-only PROD checks confirm both Firebase registrations, matching BD
+Android OAuth client and HTTP200 public Auth certificate validation. No PROD/TEST
+configuration change needed. This is fingerprint comparison using owner-provided
+Play values, not independent DER retrieval or verification of new quantum keys.
+Historical errors remain low-priority monitoring with unknown test operator;
+the actual signer of the two historical installations is still unavailable.
 
 [Recalculated metrics and repair evidence](BD_SUSPECTED_TEST_SENSITIVITY_2026-12-15.md)
 [Aggregate results, both scenarios](BD_SUSPECTED_TEST_SENSITIVITY_2026-12-15.json)

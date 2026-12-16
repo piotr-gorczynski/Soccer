@@ -96,11 +96,11 @@ Authorized application added only three missing DEV Bangladesh fingerprints: loc
 
 First SHA-1 POST returned HTTP404 after the certificate had actually persisted. Independent GET confirmed persistence; the idempotent rerun added the remaining SHA-256 entries. The script now handles this partial outcome only after successful certificate read-back, without claiming OAuth side effects. Five repair tests and four sensitivity tests pass. TEST and PROD certificate sets read back unchanged. No OAuth provider or Android application configuration was changed.
 
-## Previous Play certificate — remaining read-only limitation
+## Previous Play certificate — completed 16 December
 
 The previous key is displayed at100% install base, first used11October2026 13:34. The quantum-ready key is displayed at0%. The browser download control did not yield a file (including a native accessibility click); copied fingerprints were not readable. Existing Play API access is disabled/insufficiently scoped, and existing owner credential read also returns403 insufficient scopes. No API or permission changes were made. A final ADB read could not connect to its server, so no additional installed-APK signer was retrieved.
 
-The Digital Asset Links SHA-256 still matches the recorded BD certificate, but is not a substitute for exporting the previous key. Exact previous-certificate SHA-1/SHA-256 verification remains BLOCKED pending that public certificate export/fingerprints. No claim of complete old-key verification is made.
+The owner subsequently supplied the previous-key fingerprints: SHA-1 `94a9a24a56ccc3e50b295fcff2d44093cdddfdcf` and SHA-256 `451ad58133f68d4c51e2c37e8ee2d3952ca08160c258023e8dd11c513eda5002`. Fresh read-only PROD verification on 16 December confirms both registered, a matching BD Android OAuth client, and HTTP200 public Firebase Auth certificate validation. Previous-key fingerprint comparison is complete using owner-supplied Play values; no DER download or independent verification of the new quantum-ready keys is claimed. No configuration change was needed.
 
 ## Reproduction
 

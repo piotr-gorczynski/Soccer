@@ -32,6 +32,8 @@ failures. See the [five-event origin review](BD_CERT_ERROR_ORIGIN_REVIEW_2026-12
 
 Package: `piotr_gorczynski.soccer2.bd`.
 
+Registration state before the authorized DEV repair:
+
 | Certificate | SHA-1 | PROD registered | DEV registered |
 |---|---|---|---|
 | BD Play, recorded from Play on 9 November | `94a9a24a56ccc3e50b295fcff2d44093cdddfdcf` | Yes | No |
@@ -44,11 +46,18 @@ It matches the BD Play SHA-256 in the repository registration script and PROD
 Firebase. Do not confuse this with the Global Play key or the upload key.
 
 Play now displays quantum-ready signing at 0% install base and a previous key at
-100%. Current/previous certificate downloads and clipboard extraction did not
-yield a usable certificate during this investigation. Therefore the exact
-current/previous DER-to-SHA-1 mapping is **not independently reverified** here.
-Android Publisher generated APK metadata could not be read: API disabled in both
-existing quota projects checked. No API was enabled or permissions expanded.
+100%. Browser certificate download/clipboard extraction was unavailable. On
+16 December the owner supplied both fingerprints from the previous-key section:
+SHA-1 `94a9a24a56ccc3e50b295fcff2d44093cdddfdcf`, SHA-256
+`451ad58133f68d4c51e2c37e8ee2d3952ca08160c258023e8dd11c513eda5002`.
+These exactly match the recorded BD Play certificate. Fresh read-only PROD
+Firebase reads confirmed both registered; the BD Android OAuth client
+`249008569891-581df8r507p7jsnglip8jmvistj60pac.apps.googleusercontent.com`
+matches this package/SHA-1. Public Firebase Auth certificate validation returned
+HTTP200. The previous-key fingerprint comparison is complete, using owner-supplied
+Play fingerprints rather than an independently downloaded DER file. The new
+quantum-ready certificates were not independently verified. No API was enabled,
+permissions expanded or PROD/TEST configuration changed.
 
 Live PROD Firebase SDK configuration contains Android OAuth clients for BD Play
 `94a9…`, upload `68d6…` and Global Play `57ac…`; no Android OAuth client for debug
@@ -108,8 +117,9 @@ or version bump. Do not add unknown production APK signatures to bypass validati
 
 ## Remaining production diagnosis
 
-Obtain current/previous BD Play certificate exports and the affected APK's actual
-signer or sanitized device-side signing diagnostic before claiming root cause.
+The previous-key fingerprint comparison is complete as of 16 December. Obtain
+the affected APK's actual signer or sanitized device-side signing diagnostic
+before claiming the historical errors' root cause.
 FirebaseAuthManager already logs public SHA-1/SHA-256 locally on this failure;
 those hashes are not included in the observed GA4 events. Do not infer the remote
 signature from a different local APK. A genuine Play-installed BD Google login
