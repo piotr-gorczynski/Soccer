@@ -66,7 +66,7 @@ steps:
       - '-c'
       - |
         set -euo pipefail
-        python3 -m unittest discover -s /workspace/soccer/gcp/cloud-build -p test_verify_global_tournament_automation.py
+        "$$(gcloud info --format='value(basic.python_location)')" -m unittest discover -s /workspace/soccer/gcp/cloud-build -p test_verify_global_tournament_automation.py
         project=$$(cat /workspace/global-project.txt)
         account="global-tournament-automation@$$project.iam.gserviceaccount.com"
         gcloud services enable cloudfunctions.googleapis.com run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com cloudscheduler.googleapis.com firestore.googleapis.com aiplatform.googleapis.com --project="$$project"
@@ -111,7 +111,7 @@ steps:
       - |
         set -euo pipefail
         project=$$(cat /workspace/global-project.txt)
-        python3 /workspace/soccer/gcp/cloud-build/verify_global_tournament_automation.py "$$project" '${_EXPECTED_REVISION}'
+        "$$(gcloud info --format='value(basic.python_location)')" /workspace/soccer/gcp/cloud-build/verify_global_tournament_automation.py "$$project" '${_EXPECTED_REVISION}'
 
 options:
   logging: CLOUD_LOGGING_ONLY
