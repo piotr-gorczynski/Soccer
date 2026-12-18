@@ -75,7 +75,18 @@ steps:
         fi
         gcloud iam service-accounts add-iam-policy-binding "$$account" --member='serviceAccount:cloud-build-sa@org-service-account-001.iam.gserviceaccount.com' --role=roles/iam.serviceAccountUser --project="$$project" --quiet >/dev/null
         for role in roles/datastore.user roles/aiplatform.user roles/logging.logWriter; do
-          gcloud projects add-iam-policy-binding "$$project" --member="serviceAccount:$$account" --role="$$role" --condition=None --quiet >/dev/null
+          # A new SA can be readable in IAM before project policy validation sees it.
+          # Retry only propagation/concurrent-policy errors, never permission denial.
+          for attempt in $$(seq 1 12); do
+            if gcloud projects add-iam-policy-binding "$$project" --member="serviceAccount:$$account" --role="$$role" --condition=None --quiet >/dev/null 2>/workspace/global-iam-error.txt; then
+              break
+            fi
+            cat /workspace/global-iam-error.txt >&2
+            if [ "$$attempt" -eq 12 ] || ! grep -Eqi 'does not exist|not found|concurrent|ABORTED|409' /workspace/global-iam-error.txt; then
+              exit 1
+            fi
+            sleep 10
+          done
         done
 
   - name: 'node:22-slim'
