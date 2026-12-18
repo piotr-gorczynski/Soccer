@@ -54,3 +54,6 @@ mobile/.tools/
 
 # Local chat screenshot attachments
 /.codex-attachments/
+
+# Reproducible dependency graph for the Global tournament scheduler.
+!firebase/functions/global-tournament-automation/package-lock.json
