@@ -15,10 +15,10 @@ class VerificationTests(unittest.TestCase):
                 "maxInstanceCount": 1, "maxInstanceRequestConcurrency": 1,
                 "uri": "https://test.a.run.app", "service": "projects/test/locations/us-central1/services/test"}},
             "scheduler": {"state": "ENABLED", "schedule": "0 9 * * *", "timeZone": "Europe/Warsaw",
-                "httpTarget": {"uri": "https://test.a.run.app/", "oidcToken": {"serviceAccountEmail": "123-compute@developer.gserviceaccount.com"}}},
+                "httpTarget": {"uri": "https://test.a.run.app/", "oidcToken": {"serviceAccountEmail": "global-tournament-automation@soccer-dev-1744877837.iam.gserviceaccount.com"}}},
             "projects": {"projectNumber": "123"},
             "describe": {"metadata": {"annotations": {}}},
-            "policy": {"bindings": [{"role": "roles/run.invoker", "members": ["serviceAccount:123-compute@developer.gserviceaccount.com"]}]}}
+            "policy": {"bindings": [{"role": "roles/run.invoker", "members": ["serviceAccount:global-tournament-automation@soccer-dev-1744877837.iam.gserviceaccount.com"]}]}}
 
     def reader(self, data):
         def read(args):
@@ -46,3 +46,4 @@ class VerificationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -24,8 +24,7 @@ def verify(project, revision, read):
     assert job["timeZone"] == "Europe/Warsaw", "Wrong timezone"
     target = job["httpTarget"]
     assert target["uri"].rstrip("/") in {config["uri"].rstrip("/"), f"https://us-central1-{project}.cloudfunctions.net/createNextGlobalTournament"}, "Wrong invocation target"
-    number = read(["projects", "describe", project])["projectNumber"]
-    scheduler_account = f"{number}-compute@developer.gserviceaccount.com"
+    scheduler_account = config["serviceAccountEmail"]
     assert target["oidcToken"]["serviceAccountEmail"] == scheduler_account, "Unexpected Scheduler OIDC identity"
     service = config["service"].rsplit("/", 1)[-1]
     service_config = read(["run", "services", "describe", service, "--region=us-central1", f"--project={project}"])
