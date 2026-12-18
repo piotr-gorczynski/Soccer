@@ -33,7 +33,7 @@ async function generateTitle(context, { project, model, location = 'global', cli
       const response = await client.models.generateContent({ model, contents: prompt(context), config: {
         responseMimeType: 'application/json', responseSchema: { type: 'OBJECT',
           properties: { name: { type: 'STRING' } }, required: ['name'] },
-        temperature: 0.9, maxOutputTokens: 512,
+        temperature: 0.9, maxOutputTokens: 512, thinkingConfig: { thinkingLevel: 'MINIMAL' },
         safetySettings: ['HARM_CATEGORY_HATE_SPEECH', 'HARM_CATEGORY_DANGEROUS_CONTENT',
           'HARM_CATEGORY_HARASSMENT', 'HARM_CATEGORY_SEXUALLY_EXPLICIT'].map(category => ({ category, threshold: 'BLOCK_LOW_AND_ABOVE' }))
       } });

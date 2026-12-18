@@ -80,7 +80,7 @@ injected, not presented as live Vertex verification. Dependencies/lockfile are p
 @firebase/util1.15.1 is held for Node22 compatibility (newer transitive releases can
 require Node24). Recheck this override when changing runtime/dependencies.
 
-Verified locally:12 unit/SDK tests,12 real Firestore-emulator tests and3 deployment
+Verified locally:13 unit/SDK tests,12 real Firestore-emulator tests and3 deployment
 verifier tests. Covers parallel calls, manual adoption during generation, AI failure,
 stale leases, policy/deadline changes, rule write denial, timezone/DST/year boundaries,
 schema compatibility with the existing Global promotion and private invocation checks.
@@ -130,3 +130,15 @@ After SUCCESS: compare deployed revision/project and run a controlled DEV due-to
 fixture through `gcloud scheduler jobs run firebase-schedule-createNextGlobalTournament-us-central1 --location=us-central1 --project=soccer-dev-1744877837`.
 Inspect the created name/fields/ledger, invoke again and verify no duplicate.
 That is a real DEV smoke test, distinct from the completed local emulator tests.
+
+
+### Live DEV AI preflight — 18 December 2026
+
+The existing Vertex model is available. The first 512-token structured request
+returned MAX_TOKENS due to default reasoning. Title generation now explicitly uses
+thinkingLevel MINIMAL; incomplete responses remain rejected even if their text is
+parseable JSON. The actual JavaScript SDK generator returned STOP and a valid title
+in a live DEV preflight using existing deployment credentials. The scheduled
+function's own runtime identity still needs its deployment smoke test.
+
+Official model guidance: https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash

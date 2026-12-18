@@ -184,7 +184,7 @@ single-field flavour query and in-memory date/name checks. Do not claim an index
 ready until the implemented query is tested. Restrict automation settings/ledger
 to backend writes and review existing Firestore rules against the new paths.
 
-Local verification passed:12 unit/SDK tests,12 Firestore-emulator tests and3
+Local verification passed:13 unit/SDK tests,12 Firestore-emulator tests and3
 deployment-verifier tests. YAML parsed with Cloud SDK and all7 rendered shell
 steps passed bash -n. Actual deployment, Vertex model availability/live generation,
 IAM/Scheduler checks and live DEV fixtures remain for the deployment stage.

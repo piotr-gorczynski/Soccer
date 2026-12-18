@@ -18,9 +18,20 @@ test('prompt carries previous name, new dates, seasons and approved events as da
 });
 test('malformed response retries once; success returns model provenance', async () => {
   let calls = 0;
-  const client = { models: { generateContent: async () => ++calls === 1 ? response({ name: 'bad', date: 'no' }) : response({ name: '⚽ Aurora Tactics Cup' }) } };
+  const client = { models: { generateContent: async request => {
+    assert.deepEqual(request.config.thinkingConfig, { thinkingLevel: 'MINIMAL' });
+    return ++calls === 1 ? response({ name: 'bad', date: 'no' }) : response({ name: '⚽ Aurora Tactics Cup' });
+  } } };
   const result = await generateTitle(context, { project: 'demo-project', model: 'test-model', client });
   assert.deepEqual(result, { name: '⚽ Aurora Tactics Cup', model: 'test-model' }); assert.equal(calls, 2);
+});
+test('truncated JSON is rejected even when the text happens to parse', async () => {
+  let calls = 0;
+  await assert.rejects(generateTitle(context, { project: 'demo-project', model: 'test-model',
+    client: { models: { generateContent: async () => {
+      calls++; return { ...response({ name: '⚽ Aurora Tactics Cup' }), candidates: [{ finishReason: 'MAX_TOKENS' }] };
+    } } } }), /AI_TITLE_FAILED/);
+  assert.equal(calls, 2);
 });
 test('network failures, blocked and duplicate output never use a fallback title', async () => {
   for (const generate of [async () => { throw Error('private SDK details'); },
