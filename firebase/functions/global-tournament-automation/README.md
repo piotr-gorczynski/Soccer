@@ -1,9 +1,11 @@
 # Global tournament automation
 
-Implemented, locally tested, **not deployed**. No live AI generation, new Cloud
-Scheduler job, Cloud Build trigger, IAM grant or DEV tournament was created during
-implementation. No Android release or existing start/end-function redeployment is
-needed. See [design](../../../docs/GLOBAL_TOURNAMENT_AUTOMATION_DESIGN.md).
+Implemented and deployed to **DEV only** through trigger 620. Real Scheduler
+execution generated a Vertex AI title and one successor tournament; a second run
+returned `not_due` without duplication. See the
+[deployment report](../../../docs/GLOBAL_TOURNAMENT_AUTOMATION_DEV_DEPLOYMENT_2026-12-18.md)
+and [design](../../../docs/GLOBAL_TOURNAMENT_AUTOMATION_DESIGN.md).
+No Android release or existing start/end-function redeployment is needed.
 
 ## Behaviour
 
@@ -114,10 +116,10 @@ and private Cloud Run invocation (including the IAM-disable annotation).
 Before approved execution: review the DEV anchor/regulation, confirm Vertex model
 availability and function/build-service-account permissions. `_AI_MODEL` defaults to
 the repository's existing `gemini-3.5-flash`, `_AI_LOCATION=global`. Availability and a
-genuine title response remain to be tested on DEV; they were not simulated as live.
+genuine title response were verified on DEV with the deployed runtime identity.
 No TEST/PROD run is authorized by implementation.
 
-Example commands for that later stage (not executed):
+Deployment command pattern (executed on DEV; review each environment separately):
 
 ```powershell
 gcloud builds triggers import --source=gcp/cloud-build/trigger_global_tournament_automation.json --project=org-service-account-001 --region=global
@@ -139,6 +141,6 @@ returned MAX_TOKENS due to default reasoning. Title generation now explicitly us
 thinkingLevel MINIMAL; incomplete responses remain rejected even if their text is
 parseable JSON. The actual JavaScript SDK generator returned STOP and a valid title
 in a live DEV preflight using existing deployment credentials. The scheduled
-function's own runtime identity still needs its deployment smoke test.
+function's own runtime identity subsequently passed the deployment smoke test.
 
 Official model guidance: https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash

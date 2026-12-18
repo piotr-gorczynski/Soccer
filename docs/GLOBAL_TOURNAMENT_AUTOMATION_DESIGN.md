@@ -186,8 +186,9 @@ to backend writes and review existing Firestore rules against the new paths.
 
 Local verification passed:13 unit/SDK tests,12 Firestore-emulator tests and3
 deployment-verifier tests. YAML parsed with Cloud SDK and all7 rendered shell
-steps passed bash -n. Actual deployment, Vertex model availability/live generation,
-IAM/Scheduler checks and live DEV fixtures remain for the deployment stage.
+steps passed bash -n. Actual DEV deployment, Vertex generation, private IAM/Scheduler
+checks and repeated invocation are recorded in
+[the deployment report](GLOBAL_TOURNAMENT_AUTOMATION_DEV_DEPLOYMENT_2026-12-18.md).
 
 ## Required tests and DEV acceptance
 
