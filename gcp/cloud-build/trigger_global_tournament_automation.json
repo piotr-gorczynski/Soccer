@@ -1,0 +1,18 @@
+{
+  "name": "620-deploy-global-tournament-automation",
+  "description": "Global-only weekly tournament succession. Manual deployment from matching branch/environment, explicit expected source SHA and reviewed environment-local anchor. Does not publish Android apps.",
+  "gitFileSource": {
+    "path": "gcp/cloud-build/deploy_global_tournament_automation.yaml",
+    "repoType": "GITHUB", "revision": "refs/heads/dev",
+    "uri": "https://github.com/piotr-gorczynski/Soccer"
+  },
+  "sourceToBuild": {
+    "ref": "refs/heads/dev", "repoType": "GITHUB",
+    "uri": "https://github.com/piotr-gorczynski/Soccer"
+  },
+  "serviceAccount": "projects/org-service-account-001/serviceAccounts/cloud-build-sa@org-service-account-001.iam.gserviceaccount.com",
+  "substitutions": {
+    "_ENVIRONMENT": "dev", "_EXPECTED_REVISION": "", "_ANCHOR_TOURNAMENT_ID": "",
+    "_AUTOMATION_ENABLED": "false", "_AI_MODEL": "gemini-3.5-flash", "_AI_LOCATION": "global"
+  }
+}

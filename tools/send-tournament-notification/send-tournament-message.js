@@ -19,14 +19,14 @@ async function run(options, { db, auth, FieldValue, actor, now = Date.now }) {
     fcmSubmissionConfirmed: false, deviceDeliveryConfirmed: false });
   // Separate read-only path: no transaction, write API, or messaging dependency.
   if (options.dryRun) {
-    const preview = await validateRecipient({ ...options, message, dryRun: true }, { db, auth, now });
+    const preview = await validateRecipient({ ...options, message, dryRun: true }, { db, auth, now, allowRegistering: true });
     const existing = await ticketRef.get();
     return { ...summarize(preview), status: existing.exists ? 'already_exists' : 'dry_run', writes: false };
   }
   return db.runTransaction(async tx => {
     // Validate against the same transactional snapshots that guard the write.
     const preview = await validateRecipient({ ...options, message, dryRun: true }, {
-      db: { doc: id => ({ get: () => tx.get(db.doc(id)) }) }, auth, now
+      db: { doc: id => ({ get: () => tx.get(db.doc(id)) }) }, auth, now, allowRegistering: true
     });
     const existing = await tx.get(ticketRef);
     const summary = summarize(preview);

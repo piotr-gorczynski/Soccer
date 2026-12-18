@@ -1,0 +1,129 @@
+substitutions:
+  _ENVIRONMENT: 'dev'
+  _EXPECTED_REVISION: ''
+  _ANCHOR_TOURNAMENT_ID: ''
+  _AUTOMATION_ENABLED: 'false'
+  _AI_MODEL: 'gemini-3.5-flash'
+  _AI_LOCATION: 'global'
+
+steps:
+  - name: 'gcr.io/cloud-builders/git'
+    id: 'verify-and-pin-remote-source'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        case '${_ENVIRONMENT}' in
+          dev) project='soccer-dev-1744877837' ;;
+          test) project='soccer-test-1753740291' ;;
+          prod) project='soccer-prod-1754048346' ;;
+          *) exit 1 ;;
+        esac
+        [[ '${_EXPECTED_REVISION}' =~ ^[a-f0-9]{40}$$ ]]
+        [[ '${_AUTOMATION_ENABLED}' =~ ^(true|false)$$ ]]
+        [[ '${_ANCHOR_TOURNAMENT_ID}' =~ ^[A-Za-z0-9_-]{0,128}$$ ]]
+        [[ '${_AI_MODEL}' =~ ^[a-zA-Z0-9._-]+$$ ]]
+        [[ '${_AI_LOCATION}' =~ ^[a-z0-9-]+$$ ]]
+        if [ -n '${COMMIT_SHA}' ]; then test '${COMMIT_SHA}' = '${_EXPECTED_REVISION}'; fi
+        git init /workspace/soccer
+        cd /workspace/soccer
+        git remote add origin https://github.com/piotr-gorczynski/Soccer.git
+        git fetch --depth=1 origin 'refs/heads/${_ENVIRONMENT}'
+        test "$$(git rev-parse FETCH_HEAD)" = '${_EXPECTED_REVISION}'
+        git checkout --detach FETCH_HEAD
+        printf '%s' "$$project" > /workspace/global-project.txt
+        git rev-parse HEAD > /workspace/global-source-revision.txt
+
+  - name: 'node:22-slim'
+    id: 'locked-dependencies-and-unit-tests'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        cd /workspace/soccer/firebase/functions/global-tournament-automation
+        npm ci --ignore-scripts --no-audit --no-fund
+        npm test
+
+  - name: 'node:22-bookworm'
+    id: 'firestore-emulator-regression'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        apt-get update -qq
+        apt-get install -y --no-install-recommends default-jre-headless curl
+        curl --fail --retry 2 -o /workspace/firestore-emulator.jar https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.19.8.jar
+        cd /workspace/soccer/firebase/functions/global-tournament-automation
+        FIRESTORE_EMULATOR_JAR=/workspace/firestore-emulator.jar node run-emulator-tests.js
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    id: 'runtime-identity-and-required-apis'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        "$$(gcloud info --format='value(basic.python_location)')" -m unittest discover -s /workspace/soccer/gcp/cloud-build -p test_verify_global_tournament_automation.py
+        project=$$(cat /workspace/global-project.txt)
+        account="global-tournament-automation@$$project.iam.gserviceaccount.com"
+        gcloud services enable cloudfunctions.googleapis.com run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com cloudscheduler.googleapis.com firestore.googleapis.com aiplatform.googleapis.com --project="$$project"
+        if ! gcloud iam service-accounts describe "$$account" --project="$$project" >/dev/null 2>&1; then
+          gcloud iam service-accounts create global-tournament-automation --display-name='Global tournament automation' --project="$$project"
+        fi
+        gcloud iam service-accounts add-iam-policy-binding "$$account" --member='serviceAccount:cloud-build-sa@org-service-account-001.iam.gserviceaccount.com' --role=roles/iam.serviceAccountUser --project="$$project" --quiet >/dev/null
+        for role in roles/datastore.user roles/aiplatform.user roles/logging.logWriter; do
+          # A new SA can be readable in IAM before project policy validation sees it.
+          # Retry only propagation/concurrent-policy errors, never permission denial.
+          for attempt in $$(seq 1 12); do
+            if gcloud projects add-iam-policy-binding "$$project" --member="serviceAccount:$$account" --role="$$role" --condition=None --quiet >/dev/null 2>/workspace/global-iam-error.txt; then
+              break
+            fi
+            cat /workspace/global-iam-error.txt >&2
+            if [ "$$attempt" -eq 12 ] || ! grep -Eqi 'does not exist|not found|concurrent|ABORTED|409' /workspace/global-iam-error.txt; then
+              exit 1
+            fi
+            sleep 10
+          done
+        done
+
+  - name: 'node:22-slim'
+    id: 'bootstrap-environment-settings'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        project=$$(cat /workspace/global-project.txt)
+        node /workspace/soccer/firebase/functions/global-tournament-automation/bootstrap.js '${_ENVIRONMENT}' "$$project" '${_ANCHOR_TOURNAMENT_ID}' '${_AUTOMATION_ENABLED}'
+
+  - name: 'node:22-slim'
+    id: 'deploy-new-scheduled-codebase-only'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        project=$$(cat /workspace/global-project.txt)
+        revision=$$(cat /workspace/global-source-revision.txt)
+        cd /workspace/soccer/firebase/functions/global-tournament-automation
+        printf 'GLOBAL_TOURNAMENT_RUNTIME_ACCOUNT=global-tournament-automation@%s.iam.gserviceaccount.com\nGLOBAL_TOURNAMENT_AI_MODEL=%s\nGLOBAL_TOURNAMENT_AI_LOCATION=%s\nGLOBAL_TOURNAMENT_SOURCE_REVISION=%s\n' "$$project" '${_AI_MODEL}' '${_AI_LOCATION}' "$$revision" > ".env.$$project"
+        npm install --prefix /workspace/firebase-cli firebase-tools@14.27.0 --no-audit --no-fund
+        cd /workspace/soccer/firebase
+        /workspace/firebase-cli/node_modules/.bin/firebase deploy --only functions:global-tournament-automation --project="$$project" --non-interactive --force
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    id: 'verify-function-scheduler-and-private-invocation'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        project=$$(cat /workspace/global-project.txt)
+        "$$(gcloud info --format='value(basic.python_location)')" /workspace/soccer/gcp/cloud-build/verify_global_tournament_automation.py "$$project" '${_EXPECTED_REVISION}'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: '1800s'

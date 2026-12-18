@@ -126,6 +126,11 @@
       "source": "functions/tournament-promotion",
       "codebase": "tournament-promotion",
       "runtime": "nodejs22"
+    },
+    {
+      "source": "functions/global-tournament-automation",
+      "codebase": "global-tournament-automation",
+      "runtime": "nodejs22"
     }
   ],
   "firestore": {
