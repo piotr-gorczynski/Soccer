@@ -46,7 +46,7 @@ function readMessage(file) {
 
 // Reuses the data-only tournament_started contract already handled by Android.
 // Deliberately read-only even on send failures: no cleanup or presence mutation.
-async function run(options, { db, auth, messaging, now = () => Date.now() }) {
+async function run(options, { db, auth, messaging, allowRegistering = false, now = () => Date.now() }) {
   const { env, uid, tournamentId, dryRun = false } = options;
   if (!['dev', 'test', 'prod'].includes(env) || !validId(uid) || !validId(tournamentId)) fail('INVALID_ARGUMENTS');
   const message = validateMessage(options.message);
@@ -55,7 +55,7 @@ async function run(options, { db, auth, messaging, now = () => Date.now() }) {
     db.doc(`tournaments/${tournamentId}/participants/${uid}`).get(),
     db.doc(`users/${uid}`).get()
   ]);
-  if (!tournament.exists || tournament.get('status') !== 'running') fail('TOURNAMENT_NOT_RUNNING');
+  if (!tournament.exists || (tournament.get('status') !== 'running' && !(allowRegistering && tournament.get('status') === 'registering'))) fail('TOURNAMENT_NOT_RUNNING');
   const deadline = tournament.get('matchesDeadline')?.toMillis?.();
   if (!Number.isFinite(deadline) || deadline <= now()) fail('TOURNAMENT_DEADLINE_PASSED_OR_MISSING');
   if (!participant.exists) fail('NOT_A_PARTICIPANT');
