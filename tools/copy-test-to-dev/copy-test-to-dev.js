@@ -1,4 +1,5 @@
 const { operation, startProgress } = require('../firebase-copy/progress');
+const { documentDataForCopy } = require('../firebase-copy/document-data');
 // tools/copy-test-to-dev/copy-test-to-dev.js
 const fs = require('fs');
 const path = require('path');
@@ -134,7 +135,8 @@ async function copyDocumentRecursive(sourceDocRef, targetDocRef, bulkWriter) {
   // Copy the document data
   const sourceDoc = await operation('Firestore sourceDocRef.get', () => sourceDocRef.get());
   if (sourceDoc.exists) {
-    await Promise.all([bulkWriter.set(targetDocRef, sourceDoc.data()), bulkWriter.flush()]);
+    const data = documentDataForCopy(sourceDoc, targetDocRef);
+    await Promise.all([bulkWriter.set(targetDocRef, data), bulkWriter.flush()]);
     copiedDocs = 1;
   }
 

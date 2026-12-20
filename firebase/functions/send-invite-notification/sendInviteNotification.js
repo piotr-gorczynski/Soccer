@@ -51,6 +51,7 @@ exports.sendInviteNotification = functions.firestore
   .onCreate(async (snap, context) => {
     const inviteId = context.params.inviteId;
     const inviteData = snap.data();
+    if (typeof inviteData.copiedByEnvironmentSync === 'string') return null;
     
     // Log the start of execution
     console.log(`[sendInviteNotification] Processing invitation ${inviteId}`, {

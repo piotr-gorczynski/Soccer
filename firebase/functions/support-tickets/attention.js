@@ -19,7 +19,8 @@ function handlers(logger) {
     },
     messageCreated: async (snapshot, context) => {
       // Initial payout and moderation messages are covered by ticketCreated.
-      if (!snapshot.exists || context.params.messageId === 'initial'
+      if (!snapshot.exists || typeof snapshot.get('copiedByEnvironmentSync') === 'string'
+          || context.params.messageId === 'initial'
           || snapshot.get('authorType') !== 'user') return null;
       const ticket = await snapshot.ref.parent.parent.get();
       if (!ticket.exists || ['resolved', 'closed'].includes(ticket.get('status'))
