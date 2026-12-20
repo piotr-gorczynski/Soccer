@@ -14,23 +14,30 @@ exports.forceStartStuckMatches = functions
     const cutoff   = Date.now() - 60_000;                       // 60 s ago
     const cutoffTs = admin.firestore.Timestamp.fromMillis(cutoff);
 
-    const snap = await db.collection('matches')
+    const snap = await db.collectionGroup('matches')
       .where('status',        '==', 'active')
       .where('turnStartTime', '==', null)
       .where('updatedAt',     '<',  cutoffTs)
       .limit(500)
       .get();
 
-    if (snap.empty) return null;           // nothing stuck, exit quickly
-
-    const batch = db.batch();
-    snap.forEach(doc => {
-      batch.update(doc.ref, {
-        turnStartTime: admin.firestore.FieldValue.serverTimestamp(),
-        updatedAt    : admin.firestore.FieldValue.serverTimestamp(),
-      });
-    });
-    await batch.commit();
-    console.log(`⏩ Forced-started ${snap.size} stuck match(es).`);
+    const matches = snap.docs.filter(doc =>
+      /^(?:tournaments\/[^/]+\/)?matches\/[^/]+$/.test(doc.ref.path));
+    let started = 0;
+    for (let i = 0; i < matches.length; i += 25) {
+      const results = await Promise.all(matches.slice(i, i + 25).map(async doc => {
+        const now = admin.firestore.FieldValue.serverTimestamp();
+        try {
+          // A player or another invocation might have advanced the match since the query.
+          await doc.ref.update({ turnStartTime: now, updatedAt: now }, { lastUpdateTime: doc.updateTime });
+          return 1;
+        } catch (error) {
+          if (error.code === 9 || error.code === 5) return 0; // Changed or deleted.
+          throw error;
+        }
+      }));
+      started += results.reduce((sum, count) => sum + count, 0);
+    }
+    if (started) console.log(`⏩ Forced-started ${started} stuck match(es).`);
     return null;
   });
