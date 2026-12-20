@@ -9,6 +9,7 @@ if (!getApps().length) initializeApp();
 const db = getFirestore();
 const rtdb = getDatabase();
 const messaging = getMessaging();
+const { generateRoundRobin: generateAtomicRoundRobin } = require('./round-robin');
 
 async function invalidateFcmTarget(user, fcmErrorType, sendStartedAt) {
   const targetField = user.fcmInstallationId ? 'fcmInstallationId' : 'fcmToken';
@@ -110,7 +111,7 @@ exports.startTournament = functions.pubsub
 
       switch (data.format) {
         case 'RoundRobin':
-          await generateRoundRobin(ref);          // implemented below
+          if (!await generateAtomicRoundRobin(db, ref, Timestamp)) continue;
           break;
 
         case 'DoubleElim':
@@ -241,41 +242,4 @@ async function sendNotificationsToParticipants(tournamentRef, tournamentName) {
     console.error(`[sendNotifications] Error for tournament ${tournamentId}: ${error.message}`);
     // Don't throw - we don't want to fail tournament start if notifications fail
   }
-}
-
-/* ────────────────────────────────────────────────────────────── *
- * Helper: create one match for every unique pair of players      *
- * inside tournaments/{tid}/matches.                              *
- * ────────────────────────────────────────────────────────────── */
-async function generateRoundRobin(tournamentRef) {
-  const now   = Timestamp.now();
-  const parts = await tournamentRef.collection('participants').get();
-  const ids   = parts.docs.map(d => d.id);
-
-  // Skip if matches already exist (idempotent behaviour).
-  const existing = await tournamentRef.collection('matches')
-                     .limit(1).get();
-  if (!existing.empty) {
-    console.log(`Matches already exist for ${tournamentRef.id}, skipping`);
-    return;
-  }
-
-  const batch = db.batch();
-  for (let i = 0; i < ids.length; i++) {
-    for (let j = i + 1; j < ids.length; j++) {
-      const mRef = tournamentRef.collection('matches').doc();
-      batch.set(mRef, {
-        player0:   ids[i],
-        player1:   ids[j],
-        status:    'scheduled',
-        createdAt: now
-      });
-    }
-  }
-
-  // Mark tournament as running and save the start timestamp.
-  batch.update(tournamentRef, { status: 'running', startedAt: now });
-  await batch.commit();
-
-  console.log(`Round-robin pairs created for ${tournamentRef.id}`);
 }

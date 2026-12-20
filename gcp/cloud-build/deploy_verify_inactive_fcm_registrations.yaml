@@ -55,6 +55,8 @@ steps:
         mkdir -p /workspace/firebase/functions/verify-inactive-fcm-registrations
         cp /workspace/soccer/firebase/functions/verify-inactive-fcm-registrations/package.json /workspace/firebase/functions/verify-inactive-fcm-registrations/
         cp /workspace/soccer/firebase/functions/verify-inactive-fcm-registrations/index.js /workspace/firebase/functions/verify-inactive-fcm-registrations/
+        cp /workspace/soccer/firebase/functions/verify-inactive-fcm-registrations/verification.js /workspace/firebase/functions/verify-inactive-fcm-registrations/
+        cp /workspace/soccer/firebase/functions/cleanup-inactive-users/incomplete-anonymous.js /workspace/firebase/functions/verify-inactive-fcm-registrations/activity.js
 
   # Step 4: Install Node dependencies
   - name: 'node:22-slim'
