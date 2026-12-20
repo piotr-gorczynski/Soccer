@@ -118,7 +118,7 @@ async function invalidate(uid, targetField, targetValue, errorType, observedActi
       if (current.state === 'offline' && current.last_heartbeat === 0) return;
       return { ...current, state: 'offline', last_heartbeat: 0,
         last_activity_at: Math.max(observedActivity, Number(current.last_activity_at) || 0, Number(current.last_heartbeat) || 0),
-        offline_reason: REASON };
+        offline_reason: 'fcm_not_registered' };
     }, undefined, false);
     if (result.committed && result.snapshot.exists()) summary.presenceMarkedOffline++;
   }

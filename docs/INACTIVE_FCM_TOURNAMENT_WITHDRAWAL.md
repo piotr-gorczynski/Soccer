@@ -1,6 +1,7 @@
 # Inactive anonymous tournament registrations
 
-Implemented on dev; not deployed. Applies equally to Global and Bangladesh.
+Implemented on dev and deployed to DEV on 20 December 2026. Applies equally to
+Global and Bangladesh. No TEST/PROD deployment has been performed.
 
 ## Policy
 
@@ -155,6 +156,13 @@ cleanup and eligibility regression tests passed**. No skipped tests. The initial
 VM-based join harness needed native-realm Promise adaptation for the SDK; this was
 a test-harness correction, and the final full emulator run passed. No live users,
 pushes, tournaments or Firebase configurations were modified.
+
+Subsequent authorized DEV deployment/testing is recorded separately in
+`DEV_INACTIVE_FCM_VERIFICATION_2026-12-20.md`. Live verification found that plain
+console logging split the summary into text lines; the runtime now uses the
+Firebase structured logger, with two additional runtime tests for pagination,
+structured counters and sanitized failures. Presence reason is the generic
+`fcm_not_registered`; the anonymous-specific reason belongs to withdrawal audits.
 
 ## Official references reviewed
 

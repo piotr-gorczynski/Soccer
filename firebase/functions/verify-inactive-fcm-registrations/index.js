@@ -1,5 +1,6 @@
 'use strict';
 const functions = require('firebase-functions/v1');
+const logger = require('firebase-functions/logger');
 const { initializeApp } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
 const { FieldValue, getFirestore } = require('firebase-admin/firestore');
@@ -9,7 +10,7 @@ const { createSummary, probeUser } = require('./verification');
 initializeApp();
 const CONCURRENCY = 20;
 const deps = { auth: getAuth(), db: getFirestore(), messaging: getMessaging(),
-  rtdb: getDatabase(), FieldValue, now: Date.now, logger: console };
+  rtdb: getDatabase(), FieldValue, now: Date.now, logger };
 
 exports.verifyInactiveFcmRegistrations = functions.region('us-central1')
   .runWith({ timeoutSeconds: 540, memory: '256MB' }).pubsub
@@ -28,10 +29,10 @@ exports.verifyInactiveFcmRegistrations = functions.region('us-central1')
       } while (pageToken);
     } catch (error) {
       summary.processingErrors++;
-      console.error('Inactive FCM verification scan failed', { summary });
+      logger.error('Inactive FCM verification scan failed', { summary });
       throw Error('INACTIVE_FCM_SCAN_FAILED');
     }
-    console.log('[verifyInactiveFcmRegistrations] Scheduled run completed', {
+    logger.info('[verifyInactiveFcmRegistrations] Scheduled run completed', {
       inactivityThresholdHours: 24, durationMs: Date.now() - started, summary
     });
     return null;
