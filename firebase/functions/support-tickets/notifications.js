@@ -8,6 +8,8 @@ const INVALID_TOKENS = new Set(['messaging/registration-token-not-registered',
 function handler(db, messaging, FieldValue, logger) {
   return async (change, context) => {
     const before = change.before.data(), after = change.after.data();
+    const copyMarker = after.copiedByEnvironmentSync;
+    if (typeof copyMarker === 'string' && copyMarker !== before.copiedByEnvironmentSync) return null;
     const version = replyVersion(after);
     if (!after.latestSupportReply || (version === replyVersion(before)
       && after.latestSupportReply === before.latestSupportReply)) return null;

@@ -35,6 +35,17 @@ function fixture(user = { fcmToken: 'secret-token' }) {
   return { records, sends, logs, messaging, user, before, after, run, change, context };
 }
 
+test('imported ticket overlays leave pushes and history untouched, then ordinary replies send', async () => {
+  const f = fixture();
+  const imported = { ...f.after, copiedByEnvironmentSync: 'current-copy' };
+  await f.run(f.change(imported, { ...f.before, copiedByEnvironmentSync: 'earlier-copy' }), f.context);
+  assert.equal(f.sends.length, 0);
+  assert.equal(f.records.size, 0);
+  await f.run(f.change({ ...imported, latestSupportReply: 'new reply', supportReplyVersion: 2 }, imported), f.context);
+  assert.equal(f.sends.length, 1);
+  assert.equal(f.records.get('reply-2').outcome, 'sent');
+});
+
 test('moderation reply plus resolution sends one generic conversation push', async () => {
   const f = fixture(); await f.run(f.change(), f.context);
   assert.equal(f.sends.length, 1);

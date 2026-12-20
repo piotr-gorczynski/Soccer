@@ -2,6 +2,14 @@
 
 This script copies data from the PROD Firebase database to the TEST Firebase database.
 
+## Match clocks during import
+
+Before running a copy, deploy the updated `change-player-turn` functions and Firestore rules to TEST. The copy marks imported friendly and tournament moves with `copiedByEnvironmentSync: true` so their creation events cannot recalculate match clocks. Firestore rules reserve the marker for server writes.
+
+## Notifications during import
+
+Before copying, deploy the updated invitation and support triggers to TEST. Imported invitations, tickets, and support messages carry a fresh import marker. The triggers skip copies, including ticket overlays, and continue to handle ordinary replies on imported tickets. Notification history documents are copied as source data.
+
 ## Progress and stalled-operation diagnostics
 
 Every 15 seconds the CLI reports completed operations, pending operations, and the oldest tracked operation with elapsed wait time. Firestore reads, batch commits, Auth cloning and RTDB copying are tracked. Timing uses a monotonic clock. A gap above 60 seconds between progress timer callbacks (for example computer sleep or process suspension) prints `[RESUMED]` and gives pending operations a fresh recovery window. This does not skip or retry writes. An operation still pending after 180 seconds with regular timer callbacks causes immediate process exit with code 2: the copy is incomplete and is not rolled back. This terminates the client; an already submitted remote operation may still finish. Do not start overlapping copy processes.

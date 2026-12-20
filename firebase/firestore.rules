@@ -199,7 +199,8 @@ service cloud.firestore {
         allow read  : if isSignedIn() && allowedPlayer();
 
         /* simple “participant can add” ✅ */
-        allow create: if isSignedIn() && allowedPlayer();
+        allow create: if isSignedIn() && allowedPlayer()
+          && !request.resource.data.keys().hasAny(['copiedByEnvironmentSync']);
 
         allow update, delete: if false;
       }
@@ -224,7 +225,11 @@ service cloud.firestore {
 
       /* ---- moves sub-collection ---- */
       match /moves/{moveId} {
-        allow read, write: if isSignedIn() && isMatchPlayer(matchId);
+        allow read, delete: if isSignedIn() && isMatchPlayer(matchId);
+        allow create: if isSignedIn() && isMatchPlayer(matchId)
+          && !request.resource.data.keys().hasAny(['copiedByEnvironmentSync']);
+        allow update: if isSignedIn() && isMatchPlayer(matchId)
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['copiedByEnvironmentSync']);
       }
     }
 

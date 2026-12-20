@@ -49,11 +49,40 @@ test('copies private recipients, histories, support and missing ancestors withou
   const source = database(fixtures), target = database();
   assert.equal((await copyFirestoreCollection(source, target, 'payments')).failed, 0);
   assert.equal((await copyFirestoreCollection(source, target, 'supportTickets')).failed, 0);
-  assert.deepEqual(target.records, source.records);
+  assert.equal(target.records.size, source.records.size);
+  for (const [path, data] of source.records) {
+    const copied = target.records.get(path);
+    if (path === 'supportTickets/s' || path === 'supportTickets/s/messages/m') {
+      const { copiedByEnvironmentSync, ...businessData } = copied;
+      assert.equal(typeof copiedByEnvironmentSync, 'string');
+      assert.deepEqual(businessData, data);
+    } else {
+      assert.deepEqual(copied, data);
+    }
+  }
   assert.equal(source.writes(), 0);
   assert.equal(target.records.has('payments/missing'), false);
   assert.ok(target.records.get('payments/p').updatedAt instanceof Timestamp);
 });
+test('marks imported moves and preserves the parent match clocks', async () => {
+  const matchPaths = ['matches/friendly', 'tournaments/cup/matches/round'];
+  const match = { remainingTime0: 252, remainingTime1: 242, turnStartTime: timestamp, updatedAt: timestamp };
+  const move = { p: 1, createdAt: timestamp };
+  const source = database(Object.fromEntries(matchPaths.flatMap(path => [
+    [path, match],
+    [path + '/moves/m', move],
+  ])));
+  const target = database();
+  for (const collectionName of ['matches', 'tournaments']) {
+    assert.equal((await copyFirestoreCollection(source, target, collectionName)).failed, 0);
+  }
+  for (const path of matchPaths) {
+    assert.deepEqual(target.records.get(path), match);
+    assert.deepEqual(target.records.get(path + '/moves/m'), { ...move, copiedByEnvironmentSync: true });
+    assert.deepEqual(source.records.get(path + '/moves/m'), move);
+  }
+});
+
 test('clears private descendants including orphaned ancestors and leaves other collections', async () => {
   const target = database(fixtures);
   const result = await clearFirestoreCollection(target, 'payments');
