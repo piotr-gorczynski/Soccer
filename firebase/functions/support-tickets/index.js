@@ -19,6 +19,7 @@ for (const name of ['listSupportConversations', 'getSupportConversation',
 const attention = require('./attention').handlers(require('firebase-functions/logger'));
 exports.onSupportTicketCreated = functions.region('us-central1').firestore
   .document('supportTickets/{ticketId}').onCreate(async (snapshot, context) => {
+    if (typeof snapshot.get('copiedByEnvironmentSync') === 'string') return null;
     if (require('./notifications').isOutboundCreation(snapshot)) {
       return require('./notifications').handler(db, messaging, FieldValue,
         require('firebase-functions/logger'))({ before: { data: () => ({}) }, after: snapshot }, context);

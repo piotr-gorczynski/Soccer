@@ -7,6 +7,7 @@ const db        = admin.firestore();
 /* ── shared business logic ─────────────────────────────── */
 async function handleMove(snap) {
   const move     = snap.data();
+  if (move?.copiedByEnvironmentSync === true) return null;
   const nextTurn = move?.p;
   if (typeof nextTurn !== 'number') return null;
 

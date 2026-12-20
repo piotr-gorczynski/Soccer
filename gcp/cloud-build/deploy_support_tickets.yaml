@@ -1,5 +1,6 @@
 substitutions:
   _ENVIRONMENT: 'dev'
+  _EXPECTED_COMMIT: ''
   _FOLDER_NAME: 'soccer'
   _FIREBASE_TOOLS_VERSION: '15.31.0'
 
@@ -39,6 +40,12 @@ steps:
         set -ex
         git clone -b ${_ENVIRONMENT} --single-branch \
           https://github.com/piotr-gorczynski/Soccer.git /workspace/soccer
+        actual_commit=$$(git -C /workspace/soccer rev-parse HEAD)
+        echo "Source branch ${_ENVIRONMENT}, commit $$actual_commit"
+        if [ -n "${_EXPECTED_COMMIT}" ] && [ "$$actual_commit" != "${_EXPECTED_COMMIT}" ]; then
+          echo "Source branch does not match the reviewed commit ${_EXPECTED_COMMIT}" >&2
+          exit 1
+        fi
         cp /workspace/soccer/firebase/firebase.json /workspace/firebase/firebase.json
         cp /workspace/soccer/firebase/firestore.rules /workspace/firebase/firestore.rules
         cp /workspace/soccer/firebase/firestore.indexes.json /workspace/firebase/firestore.indexes.json
