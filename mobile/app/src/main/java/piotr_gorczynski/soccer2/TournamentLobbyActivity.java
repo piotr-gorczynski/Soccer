@@ -181,7 +181,7 @@ public class TournamentLobbyActivity extends BaseActivity {
     @Override protected void onResume() {
         super.onResume();
         if (mAdapter != null) {
-            mAdapter.invalidateAllInviteStats();
+            mAdapter.refreshAfterResume();
         }
     }
 
