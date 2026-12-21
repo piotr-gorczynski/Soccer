@@ -50,6 +50,7 @@ steps:
         cp /workspace/soccer/firebase/firestore.rules /workspace/firebase/firestore.rules
         cp /workspace/soccer/firebase/firestore.indexes.json /workspace/firebase/firestore.indexes.json
         mkdir -p /workspace/firebase/functions/support-tickets
+        cp /workspace/soccer/firebase/push-observability/tracking.js /workspace/firebase/functions/support-tickets/push-observability.js
         cp /workspace/soccer/firebase/functions/support-tickets/package.json \
           /workspace/firebase/functions/support-tickets/
         cp /workspace/soccer/firebase/functions/support-tickets/index.js \

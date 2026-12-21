@@ -9,6 +9,7 @@ initializeApp();
 const db = getFirestore();
 const messaging = getMessaging();
 const rtdb = getDatabase();
+const { sendTracked } = require('./push-observability');
 
 async function invalidateFcmTarget(userId, targetField, targetValue, fcmErrorType, sendStartedAt) {
   const userRef = db.doc(`users/${userId}`);
@@ -142,7 +143,8 @@ exports.sendInviteNotification = functions.firestore
       // Recheck remaining lifetime after reads; FCM acceptance is not delivery.
       if (deadline <= Date.now()) return null;
       message.android.ttl = Math.min(300000, deadline - Date.now());
-      const result = await messaging.send(message);
+      const result = await sendTracked({ db, messaging, FieldValue, uid: to, kind: 'invite',
+        key: inviteId, tournamentId: inviteData.tournamentId || null, message, logger: functions.logger });
       functions.logger.info('invitation_lifecycle', { stage: 'fcm_submitted', outcome: 'success', reason: 'none',
         invitation_type: inviteData.tournamentId ? 'tournament' : 'friendly', ...(inviteData.tournamentId ? { tournament_id: inviteData.tournamentId } : {}) });
       console.log(`[sendInviteNotification] Successfully sent notification for invitation ${inviteId}`, {

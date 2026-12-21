@@ -105,6 +105,12 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             return;  // ignore legacy start push
         }
 
+        String kind = data.get("type");
+        String channel = "support_ticket_updated".equals(kind) ? "support_channel"
+                : "tournament_started".equals(kind) || "tournament_winner".equals(kind)
+                ? TOURNAMENT_CHANNEL_ID : CHANNEL_ID;
+        piotr_gorczynski.soccer2.PushTelemetry.received(getApplicationContext(), data, channel);
+
         try {
             showNotification(data);
         } catch (Exception e) {
@@ -161,7 +167,8 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
                 .setData(new android.net.Uri.Builder().scheme("soccer-support").authority(context.getPackageName())
                         .appendPath(ticket).build())
                 .putExtra(SupportConversationActivity.TICKET_ID, ticket);
-        PendingIntent pending = PendingIntent.getActivity(context, 0, intent,
+        PendingIntent pending = PendingIntent.getActivity(context, 0,
+                piotr_gorczynski.soccer2.PushTelemetry.wrap(context, intent, data, "support_channel"),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, "support_channel")
                 .setSmallIcon(R.drawable.ic_notifications)
@@ -241,7 +248,8 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
                 tournamentId.hashCode(),
-                piotr_gorczynski.soccer2.TermsEntryActivity.wrap(context, intent),
+                piotr_gorczynski.soccer2.PushTelemetry.wrap(context,
+                        piotr_gorczynski.soccer2.TermsEntryActivity.wrap(context, intent), data, TOURNAMENT_CHANNEL_ID),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
@@ -285,7 +293,8 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context, 0,
-                piotr_gorczynski.soccer2.InvitationNotificationRoute.create(context, inviteId, fromNickname),
+                piotr_gorczynski.soccer2.PushTelemetry.wrap(context,
+                        piotr_gorczynski.soccer2.InvitationNotificationRoute.create(context, inviteId, fromNickname), data, CHANNEL_ID),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         // 5. Build and show the notification
@@ -336,7 +345,8 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
                 tournamentId.hashCode(), // Use unique request code per tournament
-                piotr_gorczynski.soccer2.TermsEntryActivity.wrap(context, tournamentIntent),
+                piotr_gorczynski.soccer2.PushTelemetry.wrap(context,
+                        piotr_gorczynski.soccer2.TermsEntryActivity.wrap(context, tournamentIntent), data, TOURNAMENT_CHANNEL_ID),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 

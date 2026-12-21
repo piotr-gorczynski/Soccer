@@ -1,11 +1,12 @@
 'use strict';
 
 const { replyVersion } = require('./conversation');
+const { sendTracked } = require('./push-observability');
 const INVALID_TOKENS = new Set(['messaging/registration-token-not-registered',
   'messaging/installation-id-not-registered', 'messaging/invalid-registration-token']);
 
 // No ticket body, identity or payout details belong in a lock-screen payload.
-function handler(db, messaging, FieldValue, logger) {
+function handler(db, messaging, FieldValue, logger, send = sendTracked) {
   return async (change, context) => {
     const before = change.before.data(), after = change.after.data();
     const copyMarker = after.copiedByEnvironmentSync;
@@ -37,14 +38,16 @@ function handler(db, messaging, FieldValue, logger) {
       const token = user.get(field);
       if (!token) { await finish('no_token', { terminal: true }); return null; }
       attemptedField = field; attemptedToken = token;
-      await messaging.send({ token, data: {
+      const message = { token, data: {
         type: 'support_ticket_updated', destination: 'help_centre',
         ticketId: context.params.ticketId, replyVersion: String(version),
         // Preserve routing for already released payout clients. Old moderation
         // clients safely ignore a push without tournamentId.
         paymentId: after.paymentId || '', tournamentId: after.tournamentId || '',
         title: 'Help Centre', body: 'You have a new reply in the Help Centre.',
-      }, android: { priority: 'high' } });
+      }, android: { priority: 'high' } };
+      await send({ db, messaging, FieldValue, uid: after.userId, kind: 'support_reply',
+        key: `${context.params.ticketId}:${version}`, tournamentId: after.tournamentId || null, message, logger });
       await finish('sent', { sent: true, sentAt: FieldValue.serverTimestamp() });
     } catch (error) {
       if (INVALID_TOKENS.has(error.code)) {

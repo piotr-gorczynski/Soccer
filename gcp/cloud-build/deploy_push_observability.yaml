@@ -1,0 +1,62 @@
+# Prepared only; requires explicit owner approval before creating/running trigger 630.
+substitutions:
+  _ENVIRONMENT: 'dev'
+  _EXPECTED_REVISION: ''
+steps:
+  - name: 'gcr.io/cloud-builders/git'
+    id: 'verify-and-pin-remote-source'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        case '${_ENVIRONMENT}' in
+          dev) project='soccer-dev-1744877837' ;;
+          test) project='soccer-test-1753740291' ;;
+          prod) project='soccer-prod-1754048346' ;;
+          *) exit 1 ;;
+        esac
+        [[ '${_EXPECTED_REVISION}' =~ ^[a-f0-9]{40}$$ ]]
+        if [ -n '${COMMIT_SHA}' ]; then test '${COMMIT_SHA}' = '${_EXPECTED_REVISION}'; fi
+        git init /workspace/soccer
+        cd /workspace/soccer
+        git remote add origin https://github.com/piotr-gorczynski/Soccer.git
+        git fetch --depth=1 origin 'refs/heads/${_ENVIRONMENT}'
+        test "$$(git rev-parse FETCH_HEAD)" = '${_EXPECTED_REVISION}'
+        git checkout --detach FETCH_HEAD
+        printf '%s' "$$project" > /workspace/push-project.txt
+        git rev-parse HEAD > /workspace/push-source-revision.txt
+  - name: 'node:22-bookworm'
+    id: 'local-emulator-and-regression-tests'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        apt-get update -qq
+        apt-get install -y --no-install-recommends default-jre-headless curl
+        curl --fail --retry 2 -o /workspace/firestore-emulator.jar https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.19.8.jar
+        cd /workspace/soccer/firebase/functions/push-observability
+        npx --yes npm@11.6.4 ci --ignore-scripts --no-audit --no-fund
+        FIRESTORE_EMULATOR_JAR=/workspace/firestore-emulator.jar npm test
+        cd /workspace/soccer
+        node --test tools/push-observability/report.test.js firebase/push-observability/sender-wiring.test.js firebase/functions/support-tickets/notifications.test.js
+  - name: 'node:22-slim'
+    id: 'package-and-deploy-only-push-observability'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        mkdir -p /workspace/firebase/functions/push-observability
+        cd /workspace/firebase
+        node -e 'require("fs").writeFileSync("firebase.json",JSON.stringify({functions:[{source:"functions/push-observability",codebase:"push-observability",runtime:"nodejs22"}]}))'
+        cp /workspace/soccer/firebase/functions/push-observability/{index.js,package.json,package-lock.json} functions/push-observability/
+        cp /workspace/soccer/firebase/push-observability/tracking.js functions/push-observability/tracking.js
+        cd functions/push-observability
+        npx --yes npm@11.6.4 ci --ignore-scripts --no-audit --no-fund
+        cd /workspace/firebase
+        npm install --prefix /workspace/firebase-cli --no-audit --no-fund firebase-tools@15.31.0
+        /workspace/firebase-cli/node_modules/.bin/firebase deploy --only functions:push-observability --project="$$(cat /workspace/push-project.txt)" --non-interactive --force
+options:
+  logging: CLOUD_LOGGING_ONLY

@@ -77,6 +77,7 @@ steps:
         cp /workspace/soccer/firebase/firestore.rules /workspace/firebase/firestore.rules
 
         mkdir -p /workspace/firebase/functions/send-invite-notification
+        cp /workspace/soccer/firebase/push-observability/tracking.js /workspace/firebase/functions/send-invite-notification/push-observability.js
         cp /workspace/soccer/firebase/functions/send-invite-notification/sendInviteNotification.js /workspace/firebase/functions/send-invite-notification/
         echo "exports.sendInviteNotification = require('./sendInviteNotification').sendInviteNotification;" > /workspace/firebase/functions/send-invite-notification/index.js
         cp /workspace/soccer/firebase/functions/send-invite-notification/package.json /workspace/firebase/functions/send-invite-notification/

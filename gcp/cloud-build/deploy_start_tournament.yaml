@@ -53,6 +53,7 @@ steps:
         cp /workspace/soccer/firebase/firestore.rules /workspace/firebase/firestore.rules
 
         mkdir -p /workspace/firebase/functions/start-tournament
+        cp /workspace/soccer/firebase/push-observability/tracking.js /workspace/firebase/functions/start-tournament/push-observability.js
         cp /workspace/soccer/firebase/functions/start-tournament/package.json /workspace/firebase/functions/start-tournament/
         cp /workspace/soccer/firebase/functions/start-tournament/index.js /workspace/firebase/functions/start-tournament/
         cp /workspace/soccer/firebase/functions/start-tournament/round-robin.js /workspace/firebase/functions/start-tournament/

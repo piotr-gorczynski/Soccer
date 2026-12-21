@@ -11,7 +11,7 @@ test('creation routes only supported outbound types to existing push handler', (
     assert.equal(isOutboundCreation({ get: () => type }), false);
 });
 
-function fixture(user = { fcmToken: 'secret-token' }) {
+function fixture(user = { fcmToken: 'secret-token' }, trackedCalls = []) {
   const records = new Map(), sends = [], logs = [];
   const snapshot = data => ({ exists: data != null, get: key => data?.[key] });
   const eventRef = id => ({ id, set: async data => records.set(id, { ...records.get(id), ...data }) });
@@ -26,7 +26,7 @@ function fixture(user = { fcmToken: 'secret-token' }) {
   } };
   const messaging = { send: async payload => { sends.push(payload); return 'accepted'; } };
   const run = handler(db, messaging, { serverTimestamp: () => 'SERVER', delete: () => 'DELETE' },
-    { info: (...args) => logs.push(args) });
+    { info: (...args) => logs.push(args) }, options => { trackedCalls.push(options); return options.messaging.send(options.message); });
   const before = { status: 'open', userId: 'secret-user', type: 'moderation' };
   const after = { ...before, status: 'resolved', latestSupportReply: 'private reply', supportReplyVersion: 1 };
   const change = (a = after, b = before) => ({ before: { data: () => b },
@@ -34,6 +34,14 @@ function fixture(user = { fcmToken: 'secret-token' }) {
   const context = { eventId: 'event', params: { ticketId: 'ticket' } };
   return { records, sends, logs, messaging, user, before, after, run, change, context };
 }
+
+test('reminder tracking keys include recipient, ticket and reply version without changing inbox routing', async () => {
+  const calls=[];const f=fixture(undefined,calls);
+  await f.run(f.change({...f.after,type:'tournament_reminder',tournamentId:'cup'},{}),f.context);
+  assert.equal(calls.length,1);assert.equal(calls[0].uid,'secret-user');assert.equal(calls[0].kind,'support_reply');
+  assert.equal(calls[0].key,'ticket:1');assert.equal(calls[0].tournamentId,'cup');
+  assert.equal(calls[0].message.data.destination,'help_centre');
+});
 
 test('imported ticket overlays leave pushes and history untouched, then ordinary replies send', async () => {
   const f = fixture();

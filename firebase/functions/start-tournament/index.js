@@ -9,6 +9,7 @@ if (!getApps().length) initializeApp();
 const db = getFirestore();
 const rtdb = getDatabase();
 const messaging = getMessaging();
+const { sendTracked } = require('./push-observability');
 const { generateRoundRobin: generateAtomicRoundRobin } = require('./round-robin');
 
 async function invalidateFcmTarget(user, fcmErrorType, sendStartedAt) {
@@ -208,7 +209,8 @@ async function sendNotificationsToParticipants(tournamentRef, tournamentName) {
           android: { priority: 'high' }
         };
 
-        await messaging.send(message);
+        await sendTracked({ db, messaging, FieldValue, uid: user.uid, kind: 'tournament_started',
+          key: tournamentId, tournamentId, message, logger: functions.logger });
         sentCount++;
         console.log(`[sendNotifications] Sent to user ${user.uid} (${user.language}, ${user.fcmInstallationId ? 'fid' : 'legacy-token'})`);
       } catch (error) {
