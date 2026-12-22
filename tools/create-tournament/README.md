@@ -27,6 +27,24 @@ Use this tool to create tournaments that can be:
 
 ## Usage
 
+### Regulation versions for future tournaments
+
+The shared `tournament-config.json` and `tournament-config-bd.json` templates select
+`"regulationVersion": "2026-12-22"`. The CLI resolves this through
+`tools/create-regulation/published-regulations.json` using the requested environment
+and the single market flavour. It writes the actual regulation ID into Firestore.
+Set the new tournament's name and deadlines before using a template.
+
+Publish the rules separately in each environment and record the returned IDs in
+that environment's map entry. Branch sync does not publish Firestore documents.
+An unpublished version fails before any tournament write; there is no fallback to
+DEV or older rules. Existing JSON files and positional arguments with an explicit
+`regulation` ID remain supported and retain their original meaning. Do not provide
+both `regulation` and `regulationVersion`.
+
+Global automation inherits its anchor's regulation rather than consulting this
+local map; see [the publication and transition record](../create-regulation/PUBLICATION_2026-12-22.md).
+
 There are two ways to create a tournament:
 
 ### Method 1: Command-Line Arguments

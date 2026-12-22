@@ -11,6 +11,11 @@ rules. Localized rule text is stored using the existing schema:
 regulations/{nativeId}/{language}/rules
 ```
 
+The dated 2026-12-22 Global and Bangladesh definitions are described in
+[the publication record](PUBLICATION_2026-12-22.md). `published-regulations.json`
+records returned IDs per environment for future tournament templates; it does not
+publish or modify Firestore. The creation CLI still creates a fresh native ID.
+
 ## Install
 
 ```bash

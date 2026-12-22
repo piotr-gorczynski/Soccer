@@ -3,6 +3,27 @@ const fs   = require('fs');
 const path = require('path');
 const admin = require('firebase-admin');
 
+function resolveRegulationId(params, environment, registry) {
+  if (!['dev', 'test', 'prod'].includes(environment)) throw new Error('Invalid regulation environment.');
+  if (params.regulation && params.regulationVersion) {
+    throw new Error('Specify regulation or regulationVersion, not both.');
+  }
+  // Historical and explicitly supplied payloads retain their original regulation.
+  if (params.regulation) return params.regulation;
+  if (typeof params.regulationVersion !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(params.regulationVersion)) {
+    throw new Error('A regulation ID or dated regulationVersion is required.');
+  }
+  const flavours = params.visibleInFlavours || ['global'];
+  if (!Array.isArray(flavours) || flavours.length !== 1 || !['global', 'bangladesh'].includes(flavours[0])) {
+    throw new Error('Versioned regulations require exactly one market flavour.');
+  }
+  const id = registry?.[params.regulationVersion]?.[environment]?.[flavours[0]];
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(id)) {
+    throw new Error(`Regulation ${params.regulationVersion} for ${flavours[0]} has not been published in ${environment}.`);
+  }
+  return id;
+}
+
 function derivePrizePool(regulationData) {
   const prizeRules = regulationData && regulationData.prizeRules;
   if (!prizeRules || prizeRules.cashPrizesEnabled !== true) {
@@ -131,7 +152,15 @@ async function main () {
     process.exit(1);
   }
 
-  const { name, maxParticipants, registrationDeadline, matchesDeadline, regulation, visibleInFlavours } = params;
+  let regulation;
+  try {
+    regulation = resolveRegulationId(params, env, require('../create-regulation/published-regulations.json'));
+  } catch (error) {
+    console.error('Cannot select regulation:', error.message);
+    process.exitCode = 1;
+    return;
+  }
+  const { name, maxParticipants, registrationDeadline, matchesDeadline, visibleInFlavours } = params;
   if (!name || !maxParticipants || !registrationDeadline || !matchesDeadline || !regulation) {
     console.error('Missing required parameters.');
     process.exit(1);
@@ -194,4 +223,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { derivePrizePool, validateEligibilityMetadata };
+module.exports = { derivePrizePool, validateEligibilityMetadata, resolveRegulationId };
