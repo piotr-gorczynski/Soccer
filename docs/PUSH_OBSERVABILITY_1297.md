@@ -1,8 +1,10 @@
 # Push receipt and tap observations — #1297
 
-Implemented on `dev`, shared Android code for Global and Bangladesh. No deployment,
-cloud configuration change, notification send, version bump or publication is part
-of this change. Live end-to-end verification remains pending deployment approval.
+Implemented on `dev`, shared Android code for Global and Bangladesh. The initial
+implementation below predates the subsequently approved DEV deployment and physical
+tests. Current release/deployment results and remaining physical-test limitations
+are recorded in [17.39 release verification](../release-notes/RELEASE_NOTES_17.39.md).
+TEST/PROD deployment and Android publication remain separate approval steps.
 
 ## Meaning of each signal
 
@@ -135,7 +137,7 @@ clients/untracked sends and expired records are outside its denominator. Importe
 DEV/TEST data are not proof of actual delivery in those environments. No live report
 has been run or exported as part of this implementation.
 
-## Deployment preparation — NOT executed
+## Initial deployment preparation — historical plan
 
 Prepared `deploy_push_observability.yaml` and a proposed **630** trigger JSON; no cloud
 trigger has been created. It pins the reviewed full SHA, fetches the matching remote
@@ -175,7 +177,7 @@ new clients continue handling old backend payloads. Version numbers are unchange
   successfully, dependency-lock clean installation succeeds, and the callable package
   loads both exports. This is automated/emulator verification, **not physical FCM delivery**.
 
-Pending live tests after separate approval/deployment: real foreground/background,
+Original physical-test checklist (see current results linked above): real foreground/background,
 cold process, force-stop/uninstall, delayed/offline arrival, consent revoke while queued,
 notification-disabled/channel-disabled, tap to actual lobby/Help Centre and no implicit
 read. Confirm separate Firestore and DEV DebugView observations. Do not equate FCM
