@@ -1,0 +1,346 @@
+{
+  "name": "General Tournament Game Rules v2026-12-22",
+  "status": "active",
+  "translations": {
+    "am": {
+      "rules": [
+        "ግጥሚያዎች በ6×8 ፍርግርግ ላይ ይጫወታሉ። ኳሱ በማዕከል (3,4) ላይ ይጀምራል።",
+        "ተጫዋቾች ኳሱን ወደ ስምንቱ አቅራቢያ ነጥቦች ያንቀሳቅሱታል። መስመሮች መድገም አይችሉም።",
+        "ድንበር ወይም ቀደም ሲል የተጎበኘ ነጥብ ማንካት እንደ ምት ይቆጠራል እና ለተመሳሳይ ተጫዋች ተጨማሪ እንቅስቃሴ ይሰጣል።",
+        "ኳሱ በላይኛው ወይም በታችኛው ጠርዝ ላይ ወደ ተቃዋሚው ግብ ሲገባ ጎል ይመዘገባል።",
+        "አንድ ተጫዋች ኳሱን ከመሆን የሚቻሉ እንቅስቃሴዎች ወደሌለበት ቦታ ካንቀሳቀሰ፣ ያ ተጫዋች ወዲያውኑ ያጣል።",
+        "እያንዳንዱ ተጫዋች የ5 ደቂቃ የቼዝ ሰዓት አለው። ጊዜው የሚሮጠው በእርስዎ ተራ ብቻ ነው። ጊዜ መውጣት ወደ ሽንፈት ያመራል።",
+        "የተጫዋች ስልክ ከተራው በፊት ከተቋረጠ፣ የኋላ ክፍል ከአንድ ደቂቃ በኋላ ሰዓቱን በራስ ሰር ያስጀምራል።",
+        "ግጥሚያውን ቀድመው መልቀቅ ለተቃዋሚው ሽንፈት ያስከትላል።",
+        "ውድድሮች በራውንድ-ሮቢን ቅርጸት ይካሄዳሉ። ምዝገባ ከተዘጋ በኋላ ጥንዶች በራስ ሰር ይፈጠራሉ።",
+        "ከአምስት ደቂቃ በላይ ምንም እንቅስቃሴ በሌለበት የተጨናነቁ ግጥሚያዎች በጊዜ ላይ በራስ ሰር ይወሰናሉ።",
+        "የመጨረሻው ቀን ሲደርስ ውድድሩ ያበቃል።",
+        "ከመጀመሩ በፊት ራስ-ሰር ምዝገባ መሰረዝ — በስም-አልባ (እንግዳ) መለያ የተመዘገበ ተሳታፊ፣ ቢያንስ ለ24 ሰዓታት የመተግበሪያ ወይም የመለያ እንቅስቃሴ ካልተመዘገበ እና የፑሽ አገልግሎቱ የፑሽ ምዝገባው እንደሌለ ካረጋገጠ (NotRegistered)፣ ምዝገባው ሊሰረዝ ይችላል። የፑሽ አድራሻ አለመኖር፣ ማሳወቂያዎችን አለመፍቀድ ወይም ጊዜያዊ የመላክ ስህተት ብቻ በቂ አይደለም። ምርመራው በቀን አንድ ጊዜ ስለሚደረግ፣ ስረዛው በትክክል ከ24 ሰዓታት በኋላ መከሰት አይጠበቅም።",
+        "ወሰን እና ዳግም ምዝገባ — ስረዛው የሚተገበረው ምዝገባ ክፍት ሲሆን እና የጨዋታ ጥንዶች ከመፈጠራቸው በፊት ብቻ ነው። በሂደት ላይ ወይም ከተጠናቀቁ ውድድሮች ተሳታፊዎችን አያስወግድም፤ መለያውን ወይም የጨዋታ ታሪክንም በራሱ አይሰርዝም። አሁንም መለያህን መጠቀም ከቻልክ፣ መደበኛ መስፈርቶችን ካሟላህ እና ቦታ ካለ፣ ከመጨረሻው ጊዜ በፊት እንደገና መመዝገብ ትችላለህ። ከመግቢያ ዘዴ ጋር የተገናኙ መለያዎች በዚህ ሂደት በራስ-ሰር አይወገዱም።"
+      ]
+    },
+    "ar": {
+      "rules": [
+        "تُلعب المباريات على شبكة 6×8. تبدأ الكرة من المركز (3,4).",
+        "يحرك اللاعبون الكرة إلى أي من النقاط الثماني المجاورة. لا يمكن تكرار الخطوط.",
+        "لمس الحدود أو نقطة تمت زيارتها سابقاً يُعد ارتداداً ويمنح نفس اللاعب حركة إضافية.",
+        "يتم تسجيل الهدف عندما تدخل الكرة مرمى الخصم في الحافة العلوية أو السفلية.",
+        "إذا حرك اللاعب الكرة إلى نقطة لا توجد منها حركات ممكنة، يخسر هذا اللاعب على الفور.",
+        "لكل لاعب ساعة شطرنج مدتها 5 دقائق. يعمل الوقت فقط أثناء دورك. نفاد الوقت يؤدي إلى الخسارة.",
+        "إذا انقطع اتصال هاتف اللاعب قبل بدء دوره، سيبدأ الخادم الخلفي ساعته تلقائياً بعد دقيقة واحدة.",
+        "مغادرة المباراة مبكراً تؤدي إلى الاستسلام للخصم.",
+        "تُجرى البطولات بنظام الدوري (راوند روبن). يتم إنشاء الأزواج تلقائياً بعد إغلاق التسجيل.",
+        "المباريات الراكدة التي لا يوجد بها نشاط لأكثر من خمس دقائق يتم تحديدها تلقائياً بناءً على الوقت.",
+        "تنتهي البطولة عندما يتم الوصول إلى الموعد النهائي.",
+        "الانسحاب التلقائي قبل البداية — قد يُلغى تسجيل مشارك يستخدم حسابًا مجهولًا (ضيفًا) إذا لم يُسجَّل أي نشاط للتطبيق أو الحساب لمدة 24 ساعة على الأقل، وأكدت خدمة الإشعارات الفورية أن تسجيله لديها لم يعد موجودًا (NotRegistered). لا يكفي وحده غياب عنوان الإشعارات أو رفضها أو حدوث خطأ مؤقت في الإرسال. يُجرى الفحص مرة يوميًا، لذلك لا يلزم أن يحدث الإلغاء بعد 24 ساعة بالضبط.",
+        "النطاق وإعادة التسجيل — يُطبق الإلغاء فقط أثناء فتح التسجيل وقبل إنشاء مواجهات المباريات. لا يُحذف المشاركون من البطولات الجارية أو المنتهية، ولا تحذف هذه العملية بحد ذاتها الحساب أو سجل المباريات. إذا ظل بإمكانك الوصول إلى حسابك، يمكنك التسجيل مجددًا قبل الموعد النهائي وفق شروط الأهلية المعتادة وتوفر الأماكن. لا تُلغى تلقائيًا بموجب هذه الآلية تسجيلات الحسابات المرتبطة بطريقة لتسجيل الدخول."
+      ]
+    },
+    "bn": {
+      "rules": [
+        "ম্যাচগুলো 6x8 গ্রিডে খেলা হয়। বলটি মাঝখান থেকে (3,4) বিন্দুতে শুরু করে।",
+        "খেলোয়াড়রা বলকে আটটি সংলগ্ন বিন্দুর যেকোনো একটিতে সরাতে পারে। রেখা পুনরাবৃত্তি করা যাবে না।",
+        "সীমানা বা আগে পরিদর্শিত কোনো বিন্দুতে লাগলে সেটি বাউন্স হিসেবে গণ্য হয় এবং একই খেলোয়াড় আরেকটি চাল পায়।",
+        "বল উপরের বা নিচের প্রান্তে প্রতিপক্ষের গোলে ঢুকলে গোল হয়।",
+        "যদি কোনো খেলোয়াড় বলকে এমন জায়গায় নেয় যেখান থেকে আর কোনো সম্ভাব্য চাল নেই, তাহলে সেই খেলোয়াড় তাৎক্ষণিকভাবে হেরে যায়।",
+        "প্রতি খেলোয়াড়ের জন্য 5‑মিনিটের দাবার ঘড়ি থাকে। সময় কেবল নিজের পালায় কমে। সময় শেষ হলে পরাজয়।",
+        "কোনো খেলোয়াড়ের ফোন তার পালা শুরু হওয়ার আগে সংযোগ বিচ্ছিন্ন হলে, এক মিনিট পরে ব্যাকএন্ড স্বয়ংক্রিয়ভাবে তার ঘড়ি শুরু করবে।",
+        "ম্যাচ শেষ হওয়ার আগে ছেড়ে দিলে প্রতিপক্ষের পক্ষে ম্যাচটি বাজেয়াপ্ত হবে।",
+        "টুর্নামেন্টগুলো রাউন্ড‑রবিন ফরম্যাটে হয়। রেজিস্ট্রেশন বন্ধ হওয়ার পরে জোড়া স্বয়ংক্রিয়ভাবে তৈরি হয়।",
+        "টানা পাঁচ মিনিটের বেশি কোনো কার্যকলাপ না থাকলে ম্যাচটি স্বয়ংক্রিয়ভাবে সময়ের ভিত্তিতে নিষ্পত্তি করা হয়।",
+        "সময়সীমা পৌঁছালে টুর্নামেন্ট শেষ হয়।",
+        "শুরুর আগে স্বয়ংক্রিয়ভাবে নিবন্ধন বাতিল — কোনো বেনামী (গেস্ট) অংশগ্রহণকারীর অ্যাপ বা অ্যাকাউন্টে অন্তত ২৪ ঘণ্টা কোনো কার্যকলাপ রেকর্ড না হলে এবং পুশ সেবা তার পুশ নিবন্ধন আর নেই বলে নিশ্চিত করলে (NotRegistered), তার টুর্নামেন্ট নিবন্ধন স্বয়ংক্রিয়ভাবে বাতিল হতে পারে। শুধু পুশ ঠিকানা না থাকা, বিজ্ঞপ্তির অনুমতি না দেওয়া বা পাঠানোর সাময়িক ত্রুটি যথেষ্ট নয়। দিনে একবার পরীক্ষা করা হয়, তাই ঠিক ২৪ ঘণ্টা পরেই নিবন্ধন বাতিল হবে এমন নয়।",
+        "প্রযোজ্য ক্ষেত্র ও আবার নিবন্ধন — নিবন্ধন খোলা থাকা অবস্থায় এবং ম্যাচের জুটি তৈরির আগেই কেবল এভাবে নিবন্ধন বাতিল করা হয়। চলমান বা শেষ হওয়া টুর্নামেন্ট থেকে কাউকে সরানো হয় না এবং এই প্রক্রিয়া নিজে অ্যাকাউন্ট বা ম্যাচের ইতিহাস মুছে দেয় না। অ্যাকাউন্টে এখনও প্রবেশাধিকার থাকলে, যোগ্যতার সাধারণ শর্ত ও খালি আসন সাপেক্ষে শেষ সময়ের আগে আবার নিবন্ধন করা যাবে। কোনো লগইন পদ্ধতির সঙ্গে যুক্ত অ্যাকাউন্টের নিবন্ধন এই প্রক্রিয়ায় স্বয়ংক্রিয়ভাবে বাতিল হয় না।"
+      ]
+    },
+    "de": {
+      "rules": [
+        "Spiele werden auf einem 6×8‑Raster gespielt. Der Ball startet in der Mitte (3,4).",
+        "Die Spieler bewegen den Ball zu einem der acht benachbarten Punkte. Linien dürfen nicht wiederholt werden.",
+        "Ein Treffer an einer Begrenzung oder an einem bereits besuchten Punkt gilt als Abpraller und gewährt demselben Spieler einen weiteren Zug.",
+        "Ein Tor fällt, wenn der Ball an der oberen oder unteren Kante ins gegnerische Tor gelangt.",
+        "Wenn ein Spieler den Ball zu einem Punkt bewegt, von dem aus es keine möglichen Züge mehr gibt, verliert dieser Spieler sofort.",
+        "Jeder Spieler hat eine 5‑Minuten‑Schachuhr. Die Zeit läuft nur während der eigenen Zugphase. Zeitüberschreitung bedeutet eine Niederlage.",
+        "Wenn sich das Telefon eines Spielers vor Beginn seines Zuges trennt, startet das Backend seine Uhr nach einer Minute automatisch.",
+        "Wer das Match vorzeitig verlässt, verliert kampflos; der Sieg geht an den Gegner.",
+        "Turniere werden im Round‑Robin‑Format ausgetragen. Die Paarungen werden automatisch erzeugt, sobald die Registrierung geschlossen ist.",
+        "Partien ohne Aktivität von mehr als fünf Minuten werden automatisch wegen Zeit entschieden.",
+        "Das Turnier endet, wenn die Frist erreicht ist.",
+        "Automatische Abmeldung vor dem Start — Ein Teilnehmer mit anonymem Gastkonto kann abgemeldet werden, wenn seit mindestens 24 Stunden keine App- oder Kontoaktivität erfasst wurde und der Push-Dienst bestätigt, dass seine Push-Registrierung nicht mehr besteht (NotRegistered). Eine fehlende Push-Adresse, abgelehnte Benachrichtigungen oder ein vorübergehender Sendefehler allein reichen nicht aus. Die Prüfung erfolgt einmal täglich, daher muss die Abmeldung nicht genau nach 24 Stunden erfolgen.",
+        "Geltungsbereich und erneute Anmeldung — Die Abmeldung erfolgt nur bei offener Anmeldung und vor Erstellung der Spielpaarungen. Teilnehmer laufender oder beendeter Turniere werden nicht entfernt; Konto und Spielverlauf werden dadurch nicht gelöscht. Wenn du noch Zugang zu deinem Konto hast, kannst du dich vor Ablauf der Frist erneut anmelden, sofern du die Teilnahmebedingungen erfüllst und Plätze frei sind. Mit einer Anmeldemethode verknüpfte Konten werden durch diesen Mechanismus nicht automatisch abgemeldet."
+      ]
+    },
+    "en": {
+      "rules": [
+        "Matches are played on a 6x8 grid. The ball starts at the center (3,4).",
+        "Players move the ball to any of the eight adjacent points. Lines cannot be repeated.",
+        "Hitting a border or a previously visited point counts as a bounce and grants another move to the same player.",
+        "A goal is scored when the ball enters the opponent's goal at the top or bottom edge.",
+        "If a player moves the ball to a point from which there are no possible moves, that player immediately loses.",
+        "Each player has a 5-minute chess clock. Time runs only during your turn. Running out of time results in a loss.",
+        "If a player's phone disconnects before their turn begins, the backend will automatically start their clock after one minute.",
+        "Leaving the match early forfeits the game to the opponent.",
+        "Tournaments run in a round-robin format. Pairings are generated automatically once registration closes.",
+        "Stale matches with no activity for over five minutes are automatically decided on time.",
+        "The tournament ends when the deadline is reached.",
+        "Automatic withdrawal before the start — An anonymous (guest) participant may be withdrawn if no app or account activity has been recorded for at least 24 hours and the push service confirms that their push registration no longer exists (NotRegistered). A missing push address, refusal of notifications or a temporary sending error alone is not sufficient. Checks run once daily, so withdrawal need not happen exactly after 24 hours.",
+        "Scope and rejoining — Withdrawal applies only while registration is open and before match pairings are created. It does not remove participants from running or finished tournaments and does not itself delete the account or match history. If you still have access to your account, you can register again before the deadline, subject to the normal eligibility requirements and available places. Accounts linked to a sign-in method are not automatically withdrawn under this mechanism."
+      ]
+    },
+    "es": {
+      "rules": [
+        "Los partidos se juegan en una cuadrícula de 6×8. La pelota empieza en el centro (3,4).",
+        "Los jugadores mueven la pelota a cualquiera de los ocho puntos adyacentes. No se pueden repetir líneas.",
+        "Golpear un borde o un punto ya visitado cuenta como rebote y concede otro turno al mismo jugador.",
+        "Se marca gol cuando la pelota entra en la portería del oponente en el borde superior o inferior.",
+        "Si un jugador mueve la pelota a un punto desde el cual no hay movimientos posibles, ese jugador pierde inmediatamente.",
+        "Cada jugador dispone de un reloj de ajedrez de 5 minutos. El tiempo solo corre durante su propio turno. Agotar el tiempo implica derrota.",
+        "Si el teléfono de un jugador se desconecta antes de que empiece su turno, el backend iniciará automáticamente su reloj al cabo de un minuto.",
+        "Abandonar el partido antes de que termine supone perder por incomparecencia a favor del oponente.",
+        "Los torneos se disputan en formato todos contra todos (round‑robin). Las parejas se generan automáticamente al cerrarse la inscripción.",
+        "Los partidos sin actividad durante más de cinco minutos se deciden automáticamente por tiempo.",
+        "El torneo finaliza al alcanzarse la fecha límite.",
+        "Retirada automática antes del inicio — Se puede retirar a un participante con cuenta anónima (de invitado) si no se ha registrado actividad en la aplicación o la cuenta durante al menos 24 horas y el servicio push confirma que su registro push ya no existe (NotRegistered). La falta de dirección push, el rechazo de las notificaciones o un error temporal de envío no bastan. Se comprueba una vez al día, por lo que la retirada no tiene por qué producirse exactamente a las 24 horas.",
+        "Alcance y nueva inscripción — La retirada solo se aplica mientras la inscripción esté abierta y antes de crear los emparejamientos. No elimina participantes de torneos en curso o finalizados ni borra por sí misma la cuenta o el historial de partidos. Si conservas acceso a tu cuenta, puedes inscribirte de nuevo antes del plazo, sujeto a los requisitos habituales y las plazas disponibles. Las cuentas vinculadas a un método de inicio de sesión no se retiran automáticamente mediante este mecanismo."
+      ]
+    },
+    "fa": {
+      "rules": [
+        "مسابقات روی شبکه 6×8 انجام می‌شود. توپ از مرکز (3,4) شروع می‌شود.",
+        "بازیکنان توپ را به هر یک از هشت نقطه مجاور منتقل می‌کنند. خطوط نمی‌توانند تکرار شوند.",
+        "برخورد با مرز یا نقطه قبلاً بازدید شده به عنوان پرش محسوب می‌شود و یک حرکت دیگر به همان بازیکن اعطا می‌کند.",
+        "زمانی که توپ وارد دروازه حریف در لبه بالا یا پایین شود، گل به ثبت می‌رسد.",
+        "اگر بازیکن توپ را به نقطه‌ای منتقل کند که از آنجا حرکت ممکنی وجود نداشته باشد، آن بازیکن فوراً می‌بازد.",
+        "هر بازیکن یک ساعت شطرنج 5 دقیقه‌ای دارد. زمان فقط در نوبت شما اجرا می‌شود. اتمام زمان منجر به باخت می‌شود.",
+        "اگر تلفن بازیکن قبل از شروع نوبتش قطع شود، بک‌اند پس از یک دقیقه به طور خودکار ساعت او را راه‌اندازی می‌کند.",
+        "ترک زودهنگام مسابقه منجر به باخت در برابر حریف می‌شود.",
+        "مسابقات به صورت دور رابین برگزار می‌شود. جفت‌ها به طور خودکار پس از بسته شدن ثبت‌نام تولید می‌شوند.",
+        "مسابقات راکد بدون فعالیت بیش از پنج دقیقه به طور خودکار بر اساس زمان تعیین می‌شوند.",
+        "مسابقات با رسیدن به ضرب‌الاجل پایان می‌یابد.",
+        "لغو خودکار ثبت‌نام پیش از شروع — ثبت‌نام شرکت‌کننده با حساب ناشناس (مهمان) ممکن است لغو شود، اگر دست‌کم ۲۴ ساعت هیچ فعالیتی در برنامه یا حساب ثبت نشده باشد و سرویس پوش تأیید کند که ثبت پوش او دیگر وجود ندارد (NotRegistered). نبود نشانی پوش، رد اعلان‌ها یا خطای موقت ارسال به‌تنهایی کافی نیست. بررسی روزی یک بار انجام می‌شود؛ بنابراین لغو لزوماً دقیقاً پس از ۲۴ ساعت رخ نمی‌دهد.",
+        "دامنه و ثبت‌نام دوباره — لغو فقط هنگام باز بودن ثبت‌نام و پیش از تعیین جفت‌های مسابقه اعمال می‌شود. شرکت‌کنندگان از تورنمنت‌های جاری یا پایان‌یافته حذف نمی‌شوند و این فرایند به‌خودی‌خود حساب یا سابقه بازی را پاک نمی‌کند. اگر هنوز به حساب دسترسی دارید، می‌توانید پیش از مهلت، با رعایت شرایط معمول و ظرفیت موجود، دوباره ثبت‌نام کنید. حساب‌های متصل به یک روش ورود با این سازوکار به‌طور خودکار کنار گذاشته نمی‌شوند."
+      ]
+    },
+    "fr": {
+      "rules": [
+        "Les matchs se jouent sur une grille 6×8. Le ballon démarre au centre (3,4).",
+        "Les joueurs déplacent le ballon vers l'un des huit points adjacents. Les lignes ne peuvent pas être répétées.",
+        "Heurter une bordure ou un point déjà visité compte comme un rebond et accorde un nouveau coup au même joueur.",
+        "Un but est marqué lorsque le ballon entre dans la cage adverse sur le bord supérieur ou inférieur.",
+        "Si un joueur déplace le ballon vers un point d'où il n'y a plus de coups possibles, ce joueur perd immédiatement.",
+        "Chaque joueur dispose d'une pendule d'échecs de 5 minutes. Le temps ne s'écoule que pendant son propre tour. Le dépassement du temps entraîne la défaite.",
+        "Si le téléphone d'un joueur se déconnecte avant le début de son tour, le backend démarrera automatiquement sa pendule au bout d'une minute.",
+        "Quitter la partie avant la fin entraîne une défaite par forfait au profit de l'adversaire.",
+        "Les tournois se jouent en système toutes rondes (round‑robin). Les appariements sont générés automatiquement à la fermeture des inscriptions.",
+        "Les matchs sans activité pendant plus de cinq minutes sont automatiquement décidés au temps.",
+        "Le tournoi se termine lorsque l'échéance est atteinte.",
+        "Retrait automatique avant le début — Un participant utilisant un compte anonyme (invité) peut être retiré si aucune activité dans l’application ou sur le compte n’a été enregistrée depuis au moins 24 heures et si le service push confirme que son inscription push n’existe plus (NotRegistered). L’absence d’adresse push, le refus des notifications ou une erreur d’envoi temporaire ne suffit pas. La vérification a lieu une fois par jour ; le retrait ne se produit donc pas nécessairement au bout de 24 heures exactement.",
+        "Portée et réinscription — Le retrait n’est possible que pendant les inscriptions, avant la création des rencontres. Il ne concerne pas les tournois en cours ou terminés et ne supprime pas en lui-même le compte ni l’historique des matchs. Si tu as toujours accès à ton compte, tu peux te réinscrire avant la date limite, sous réserve des conditions habituelles et des places disponibles. Les comptes liés à une méthode de connexion ne sont pas retirés automatiquement par ce mécanisme."
+      ]
+    },
+    "hi": {
+      "rules": [
+        "मैच 6×8 ग्रिड पर खेले जाते हैं। गेंद बीच (3,4) से शुरू होती है।",
+        "खिलाड़ी गेंद को आठों आसन्न बिंदुओं में से किसी एक पर ले जा सकते हैं। रेखाओं को दोहराया नहीं जा सकता।",
+        "सीमा या पहले से देखे गए बिंदु को छूना 'बाउंस' माना जाता है और उसी खिलाड़ी को एक अतिरिक्त चाल मिलती है।",
+        "जब गेंद ऊपर या नीचे की किनारी पर प्रतिद्वंदी के गोल में प्रवेश करती है तो गोल माना जाता है।",
+        "यदि कोई खिलाड़ी गेंद को ऐसे बिंदु पर ले जाता है जहां से कोई संभावित चाल नहीं है, तो वह खिलाड़ी तुरंत हार जाता है।",
+        "प्रत्येक खिलाड़ी के पास 5‑मिनट की शतरंज‑घड़ी होती है। समय केवल अपनी बारी में चलता है। समय समाप्त होने पर हार मानी जाती है।",
+        "यदि किसी खिलाड़ी का फ़ोन उसकी बारी शुरू होने से पहले डिस्कनेक्ट हो जाता है, तो एक मिनट बाद बैकएंड उसकी घड़ी अपने‑आप शुरू कर देगा।",
+        "मैच समाप्त होने से पहले छोड़ने पर प्रतिद्वंदी के पक्ष में वॉकओवर माना जाएगा।",
+        "टूर्नामेंट राउंड‑रॉबिन प्रारूप में खेले जाते हैं। पंजीकरण बंद होते ही जोड़ीकरण स्वचालित रूप से किया जाता है।",
+        "पाँच मिनट से अधिक समय तक कोई गतिविधि न होने पर मैच अपने‑आप समय के आधार पर निपटा दिया जाता है।",
+        "समय‑सीमा पहुँचने पर टूर्नामेंट समाप्त हो जाता है।",
+        "शुरू होने से पहले अपने आप पंजीकरण हटना — अनाम (अतिथि) खाते वाले प्रतिभागी का पंजीकरण हटाया जा सकता है, यदि कम से कम 24 घंटे से ऐप या खाते की कोई गतिविधि दर्ज नहीं हुई हो और पुश सेवा पुष्टि करे कि उसका पुश पंजीकरण अब मौजूद नहीं है (NotRegistered)। केवल पुश पता न होना, सूचनाओं से इनकार या भेजने में अस्थायी त्रुटि पर्याप्त नहीं है। जाँच दिन में एक बार होती है, इसलिए पंजीकरण ठीक 24 घंटे बाद ही हटे, यह ज़रूरी नहीं।",
+        "दायरा और दोबारा पंजीकरण — यह केवल पंजीकरण खुले होने और मैच की जोड़ियाँ बनने से पहले लागू होता है। जारी या समाप्त टूर्नामेंट से प्रतिभागियों को नहीं हटाया जाता और इससे अपने आप खाता या मैच का इतिहास नहीं मिटता। खाते तक पहुँच बनी हो तो सामान्य पात्रता और उपलब्ध स्थानों के अनुसार समयसीमा से पहले फिर पंजीकरण किया जा सकता है। लॉगिन के किसी तरीके से जुड़े खाते इस प्रक्रिया से अपने आप नहीं हटाए जाते।"
+      ]
+    },
+    "km": {
+      "rules": [
+        "ការប្រកួតត្រូវបានលេងនៅលើក្រឡា 6×8។ បាល់ចាប់ផ្តើមនៅកណ្តាល (3,4)។",
+        "អ្នកលេងផ្លាស់ទីបាល់ទៅកាន់ចំណុចដែលនៅជាប់គ្នាទាំងប្រាំបី។ បន្ទាត់មិនអាចធ្វើម្តងទៀតបានទេ។",
+        "ការប៉ះព្រំដែនឬចំណុចដែលបានទៅមកពីមុនត្រូវបានរាប់ថាជាការលោតហើយផ្តល់ឱ្យដំណើរការបន្ថែមមួយទៀតដល់អ្នកលេងដដែល។",
+        "គោលត្រូវបានស្គាល់នៅពេលបាល់ចូលទៅក្នុងទីគោលរបស់គូប្រកួតនៅគែមខាងលើឬខាងក្រោម។",
+        "ប្រសិនបើអ្នកលេងផ្លាស់ទីបាល់ទៅចំណុចដែលគ្មានការផ្លាស់ទីដែលអាចធ្វើបាន អ្នកលេងនោះនឹងចាញ់ភ្លាមៗ។",
+        "អ្នកលេងនីមួយៗមាននាឡិកាអុកចក្ក 5 នាទី។ ពេលវេលារត់តែអំឡុងពេលវេននៃអ្នកប៉ុណ្ណោះ។ ការអស់ពេលវេលានាំឱ្យចាញ់។",
+        "ប្រសិនបើទូរស័ព្ទរបស់អ្នកលេងផ្តាច់ការតភ្ជាប់មុនពេលវេនរបស់គាត់ចាប់ផ្តើម ផ្នែកខាងក្រោយនឹងចាប់ផ្តើមនាឡិការបស់គាត់ដោយស្វ័យប្រវត្តិបន្ទាប់ពីមួយនាទី។",
+        "ការចាកចេញពីការប្រកួតមុនពេលកំណត់នាំឱ្យចាញ់ដល់គូប្រកួត។",
+        "ការប្រកួតត្រូវបានរៀបចំក្នុងទម្រង់រង្វង់វិល។ ការផ្គូផ្គងត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិនៅពេលការចុះឈ្មោះបានបិទ។",
+        "ការប្រកួតដែលគ្មានសកម្មភាពអស់រយៈពេលប្រាំនាទីត្រូវបានសម្រេចដោយស្វ័យប្រវត្តិតាមពេលវេលា។",
+        "ការប្រកួតបញ្ចប់នៅពេលដល់កាលបរិច្ឆេទកំណត់។",
+        "ការដកឈ្មោះដោយស្វ័យប្រវត្តិមុនចាប់ផ្តើម — អ្នកចូលរួមដែលប្រើគណនីអនាមិក (ភ្ញៀវ) អាចត្រូវបានដកឈ្មោះ ប្រសិនបើគ្មានសកម្មភាពកម្មវិធី ឬគណនីត្រូវបានកត់ត្រាយ៉ាងហោចណាស់ ២៤ ម៉ោង ហើយសេវាជូនដំណឹងរុញបញ្ជាក់ថាការចុះបញ្ជីរុញលែងមាន (NotRegistered)។ ការខ្វះអាសយដ្ឋានរុញ ការបដិសេធការជូនដំណឹង ឬកំហុសផ្ញើបណ្ដោះអាសន្នតែឯងមិនគ្រប់គ្រាន់ទេ។ ការត្រួតពិនិត្យធ្វើមួយដងក្នុងមួយថ្ងៃ ដូច្នេះការដកឈ្មោះមិនចាំបាច់កើតឡើងត្រឹម ២៤ ម៉ោងទេ។",
+        "វិសាលភាព និងការចុះឈ្មោះម្ដងទៀត — ការដកឈ្មោះអនុវត្តតែពេលការចុះឈ្មោះនៅបើក និងមុនបង្កើតគូប្រកួត។ វាមិនដកអ្នកចូលរួមពីការប្រកួតដែលកំពុងដំណើរការ ឬបានបញ្ចប់ទេ ហើយមិនលុបគណនី ឬប្រវត្តិការប្រកួតដោយខ្លួនវាទេ។ ប្រសិនបើអ្នកនៅអាចចូលគណនីបាន អ្នកអាចចុះឈ្មោះម្ដងទៀតមុនផុតកំណត់ តាមលក្ខខណ្ឌសិទ្ធិធម្មតា និងកន្លែងទំនេរ។ គណនីដែលភ្ជាប់នឹងវិធីចូលគណនីមិនត្រូវបានដកឈ្មោះដោយស្វ័យប្រវត្តិតាមយន្តការនេះទេ។"
+      ]
+    },
+    "lo": {
+      "rules": [
+        "ການແຂ່ງຂັນເລີ່ນໃນຕາຕະລາງ 6×8. ບານຕີເລີ່ມຈາກກາງ (3,4).",
+        "ຜູ້ຫຼີ້ນເຄື່ອນຍ້າຍບານໄປທີ່ຈຸດໃກ້ຄຽງທັງແປດ. ເສັ້ນບໍ່ສາມາດຊໍ້າໄດ້.",
+        "ການຕີຂອບຫຼືຈຸດທີ່ໄດ້ໄປແລ້ວຖືວ່າເປັນການສະທ້ອນ ແລະ ໃຫ້ການເຄື່ອນທີ່ອີກຄັ້ງແກ່ຜູ້ຫຼີ້ນຄົນດຽວກັນ.",
+        "ໃຫ້ຄະແນນເມື່ອບານເຂົ້າປະຕູຂອງຄູ່ຕໍ່ສູ້ຢູ່ຂອບເທິງຫຼືລຸ່ມ.",
+        "ຖ້າຜູ້ຫຼີ້ນເຄື່ອນບານໄປຍັງຈຸດທີ່ບໍ່ມີການເຄື່ອນທີ່ທີ່ເປັນໄປໄດ້, ຜູ້ຫຼີ້ນນັ້ນຈະແພ້ທັນທີ.",
+        "ຜູ້ຫຼີ້ນແຕ່ລະຄົນມີນາຬິກາໝາກຮຸກ 5 ນາທີ. ເວລາແລ່ນພຽງແຕ່ລະຫວ່າງຕານະຂອງທ່ານເທົ່ານັ້ນ. ການໝົດເວລາເປັນຜົນໃຫ້ແພ້.",
+        "ຖ້າໂທລະສັບຂອງຜູ້ຫຼີ້ນຕັດການເຊື່ອມຕໍ່ກ່ອນການເລີ່ມຕະນະຂອງລາວ, ໜ້າທີ່ຫຼັງຈະເປີດນາຬິກາຂອງລາວໂດຍອັດຕະໂນມັດຫຼັງຈາກໜຶ່ງນາທີ.",
+        "ການອອກຈາກການແຂ່ງຂັນກ່ອນເວລາເປັນການຍອມແພ້ໃຫ້ແກ່ຄູ່ຕໍ່ສູ້.",
+        "ການແຂ່ງຂັນດໍາເນີນໃນຮູບແບບການແຂ່ງຂັນແບບລ້ຽວກັນໝົດ. ການຈັບຄູ່ຖືກສ້າງໂດຍອັດຕະໂນມັດເມື່ອການລົງທະບຽນປິດ.",
+        "ການແຂ່ງຂັນທີ່ບໍ່ມີກິດຈະກໍາເກີນຫ້ານາທີຖືກຕັດສິນໂດຍອັດຕະໂນມັດຕາມເວລາ.",
+        "ການແຂ່ງຂັນສິ້ນສຸດເມື່ອເຖິງກໍານົດເວລາ.",
+        "ການຖອນຊື່ອັດຕະໂນມັດກ່ອນເລີ່ມ — ຜູ້ເຂົ້າຮ່ວມທີ່ໃຊ້ບັນຊີນິລະນາມ (ແຂກ) ອາດຖືກຖອນຊື່ ຖ້າບໍ່ມີກິດຈະກຳໃນແອັບ ຫຼືບັນຊີທີ່ບັນທຶກໄວ້ຢ່າງໜ້ອຍ 24 ຊົ່ວໂມງ ແລະບໍລິການພຸຊຢືນຢັນວ່າການລົງທະບຽນພຸຊບໍ່ມີອີກແລ້ວ (NotRegistered). ການບໍ່ມີທີ່ຢູ່ພຸຊ, ການປະຕິເສດແຈ້ງເຕືອນ ຫຼືຂໍ້ຜິດພາດການສົ່ງຊົ່ວຄາວຢ່າງດຽວບໍ່ພຽງພໍ. ກວດສອບມື້ລະໜຶ່ງຄັ້ງ ຈຶ່ງບໍ່ຈຳເປັນຕ້ອງຖອນຊື່ເມື່ອຄົບ 24 ຊົ່ວໂມງພໍດີ.",
+        "ຂອບເຂດ ແລະການລົງທະບຽນໃໝ່ — ການຖອນຊື່ເຮັດໄດ້ສະເພາະຕອນທີ່ຍັງເປີດລົງທະບຽນ ແລະກ່ອນສ້າງຄູ່ແຂ່ງ. ບໍ່ຖອນຜູ້ເຂົ້າຮ່ວມອອກຈາກທົວນາເມັນທີ່ກຳລັງແຂ່ງ ຫຼືຈົບແລ້ວ ແລະຂັ້ນຕອນນີ້ບໍ່ລຶບບັນຊີ ຫຼືປະຫວັດແຂ່ງ. ຖ້າຍັງເຂົ້າບັນຊີໄດ້ ສາມາດລົງທະບຽນອີກກ່ອນກຳນົດ ຕາມເງື່ອນໄຂປົກກະຕິ ແລະບ່ອນວ່າງ. ບັນຊີທີ່ເຊື່ອມກັບວິທີເຂົ້າລະບົບຈະບໍ່ຖືກຖອນຊື່ອັດຕະໂນມັດດ້ວຍກົນໄກນີ້."
+      ]
+    },
+    "mg": {
+      "rules": [
+        "Ny lalao dia atao amin'ny grid 6×8. Ny baolina dia manomboka eo afovoany (3,4).",
+        "Ny mpilalao dia mamindra ny baolina mankany amin'ny teboka valo mifanakaiky. Ny tsipika dia tsy azo averina.",
+        "Ny fipohana ny sisintany na teboka efa notsidihina dia isaina ho bounce ary manome fihetsiketsehana fanampiny ho an'ny mpilalao mitovy.",
+        "Baolina dia voatendry rehefa miditra ao amin'ny baolina kitra ny mpifanandrina eo amin'ny sisiny ambony na ambany.",
+        "Raha mamindra ny baolina ho any amin'ny teboka izay tsy misy fihetsiketsehana azo atao ny mpilalao iray, dia very miaraka amin'izay io mpilalao io.",
+        "Ny mpilalao tsirairay dia manana famantaranandro echecs 5 minitra. Ny fotoana dia mihazakazaka amin'ny filaharanao ihany. Ny fahataperan'ny fotoana dia mitarika faharesena.",
+        "Raha tapaka ny telefaonin'ny mpilalao alohan'ny hanombohan'ny filaharany, dia hanomboka ho azy ny famantaranandro rehefa afaka iray minitra ny backend.",
+        "Ny fandaozana ny lalao aloha dia manome faharesena ho an'ny mpifanandrina.",
+        "Ny fifaninanana dia tanterahina amin'ny endrika faribolana. Ny fampifandraisana dia noforonina ho azy rehefa mihidy ny fisoratana anarana.",
+        "Ny lalao tsy misy hetsika mihoatra ny dimy minitra dia tapahina ho azy araka ny fotoana.",
+        "Ny fifaninanana dia mifarana rehefa tonga ny fe-potoana.",
+        "Fanesorana ho azy alohan’ny fanombohana — Azo esorina ny mpandray anjara mampiasa kaonty tsy mitonona anarana (vahiny) raha tsy nisy hetsika tao amin’ny rindranasa na kaonty voarakitra nandritra ny 24 ora farafahakeliny ary nohamarinin’ny serivisy push fa tsy misy intsony ny fisoratana push-ny (NotRegistered). Tsy ampy irery ny tsy fisian’ny adiresy push, ny fandavana fampandrenesana na ny hadisoana fandefasana vonjimaika. Indray mandeha isan’andro ny fanamarinana, ka tsy voatery hitranga rehefa feno 24 ora katroka ny fanesorana.",
+        "Fetran’ny fampiharana sy fisoratana indray — Mandritra ny fisoratana mbola misokatra sy alohan’ny hamoronana ny mpifaninana isaky ny lalao ihany no azo esorina ny mpandray anjara. Tsy esorina amin’ny fifaninanana efa mandeha na vita izy ireo, ary tsy mamafa ny kaonty na ny tantaran’ny lalao ho azy io dingana io. Raha mbola afaka miditra amin’ny kaontinao ianao dia afaka misoratra indray alohan’ny fe-potoana, araka ny fepetra mahazatra sy ny toerana malalaka. Tsy esorina ho azy amin’ity fomba ity ny kaonty mifandray amin’ny fomba fidirana."
+      ]
+    },
+    "mn": {
+      "rules": [
+        "Тоглолтууд 6×8 торон дээр явагдана. Бөмбөг төвөөс (3,4) эхэлнэ.",
+        "Тоглогчид бөмбөгийг найман зэргэлдээ цэг рүү шилжүүлнэ. Шугамыг давтах боломжгүй.",
+        "Хил эсвэл өмнө нь зочилсон цэгийг хүрэх нь үсрэлт гэж тооцогдож, тэр тоглогчид нэмэлт нүүдэл өгнө.",
+        "Бөмбөг дээд эсвэл доод ирмэг дээрх өрсөлдөгчийн хаалга руу орох үед гол оруулна.",
+        "Хэрэв тоглогч бөмбөгийг боломжит нүүдэл байхгүй цэг рүү шилжүүлбэл, тэр тоглогч шууд хожигдоно.",
+        "Тоглогч бүр 5 минутын шатрын цаг байна. Цаг таны ээлжинд л ажиллана. Цаг дуусвал хожигдоно.",
+        "Тоглогчийн утас ээлж эхлэхээс өмнө салвал, нэг минутын дараа backend автоматаар цагийг нь эхлүүлнэ.",
+        "Тоглолтоос эрт гарах нь өрсөлдөгчид ялагдал болно.",
+        "Тэмцээнүүд бүх хүнтэй бүх хүн (round-robin) хэлбэрээр явагдана. Бүртгэл хаагдсаны дараа хосууд автоматаар үүснэ.",
+        "Таван минутаас дээш үйл ажиллагаагүй тоглолтууд автоматаар цагаар шийдэгдэнэ.",
+        "Хугацаа дуусахад тэмцээн дуусна.",
+        "Эхлэхээс өмнө автоматаар бүртгэлээс хасах — Нэргүй (зочин) данстай оролцогчийн апп эсвэл дансны идэвх дор хаяж 24 цаг бүртгэгдээгүй бөгөөд пуш үйлчилгээ түүний пуш бүртгэл байхгүй болсныг баталсан үед (NotRegistered) бүртгэлээс хасаж болно. Пуш хаяггүй байх, мэдэгдлээс татгалзах эсвэл түр зуурын илгээлтийн алдаа дангаараа хангалтгүй. Өдөрт нэг удаа шалгадаг тул яг 24 цагийн дараа хасах албагүй.",
+        "Хамрах хүрээ ба дахин бүртгүүлэх — Бүртгэл нээлттэй, тоглолтын хослол үүсээгүй үед л хасна. Үргэлжилж буй эсвэл дууссан тэмцээнээс оролцогчийг хасахгүй бөгөөд энэ үйлдэл данс, тоглолтын түүхийг өөрөө устгахгүй. Дансандаа нэвтрэх боломжтой хэвээр бол ердийн шаардлага, сул орон тооны нөхцөлийг ханган хугацаа дуусахаас өмнө дахин бүртгүүлж болно. Нэвтрэх аргатай холбосон дансыг энэ механизмаар автоматаар хасахгүй."
+      ]
+    },
+    "my": {
+      "rules": [
+        "ပွဲစဉ်များကို 6×8 ဂရစ်ပေါ်တွင် ကစားသည်။ ဘောလုံးသည် အလယ် (3,4) တွင် စတင်သည်။",
+        "ကစားသမားများသည် ဘောလုံးကို ကပ်လျက်ရှိသော အမှတ်ရှစ်ခုမှ တစ်ခုသို့ ရွှေ့သည်။ လိုင်းများကို ထပ်ခါထပ်ခါ သုံးခြင်း မပြုနိုင်ပါ။",
+        "အနားသတ် သို့မဟုတ် ယခင်က သွားခဲ့ဖူးသော အမှတ်ကို ထိခြင်းသည် ဘောင်းပြန်ခြင်း အဖြစ် သတ်မှတ်ပြီး အလားတူ ကစားသမားအား နောက်ထပ် တစ်ကြိမ် ရွှေ့နိုင်ခွင့် ပေးသည်။",
+        "ဘောလုံးသည် အပေါ် သို့မဟုတ် အောက်ခြမ်းတွင် ပြိုင်ဘက်၏ ဂိုးသို့ ဝင်သောအခါ ဂိုးသွင်းသည်။",
+        "အကယ်၍ ကစားသမားတစ်ဦးက ဘောလုံးကို ဖြစ်နိုင်သော ရွှေ့လျားမှု မရှိသော နေရာသို့ ရွှေ့လျှင်၊ ထို ကစားသမားသည် ချက်ချင်း ရှုံးနိမ့်ပါမည်။",
+        "ကစားသမားတစ်ဦးစီတွင် ၅ မိနစ် စစ်တုရင် နာရီရှိသည်။ အချိန်သည် သင့်အလှည့်တွင်သာ လုပ်ဆောင်သည်။ အချိန်ကုန်ဆုံးခြင်းသည် ရှုံးနိမ့်မှုဖြစ်သည်။",
+        "ကစားသမား၏ ဖုန်းသည် သူ့အလှည့် စတင်မီ ချိတ်ဆက်မှု ပြတ်သွားပါက backend သည် တစ်မိနစ်အကြာတွင် သူ့နာရီကို အလိုအလျောက် စတင်လိုက်ပါမည်။",
+        "ပွဲစဉ်ကို စောစောစီး စွန့်ခွာခြင်းသည် ပြိုင်ဘက်အား အနိုင်ပေးခြင်း ဖြစ်သည်။",
+        "ပြိုင်ပွဲများသည် round-robin ပုံစံဖြင့် လုပ်ဆောင်သည်။ မှတ်ပုံတင်မှု ပိတ်သည်နှင့် တွဲစုံများကို အလိုအလျောက် ဖန်တီးပေးသည်။",
+        "ငါးမိနစ်ထက် ပိုကြာအောင် လှုပ်ရှားမှု မရှိသော တိုက်ပွဲများကို အချိန်အပေါ် အလိုအလျောက် ဆုံးဖြတ်သည်။",
+        "နောက်ဆုံးသတ်မှတ်ချိန် ရောက်ရှိသောအခါ ပြိုင်ပွဲ ပြီးဆုံးသည်။",
+        "မစတင်မီ အလိုအလျောက် စာရင်းပယ်ဖျက်ခြင်း — အမည်မဖော်သော ဧည့်သည်အကောင့်၏ အက်ပ် သို့မဟုတ် အကောင့်လှုပ်ရှားမှုကို အနည်းဆုံး ၂၄ နာရီ မတွေ့ရှိဘဲ ပုရှ်ဝန်ဆောင်မှုက ပုရှ်မှတ်ပုံတင် မရှိတော့ကြောင်း အတည်ပြုပါက (NotRegistered) ပြိုင်ပွဲစာရင်းမှ ပယ်ဖျက်နိုင်သည်။ ပုရှ်လိပ်စာမရှိခြင်း၊ အကြောင်းကြားချက်ကို ငြင်းပယ်ခြင်း သို့မဟုတ် ယာယီပေးပို့မှုအမှားတစ်ခုတည်းဖြင့် မပယ်ဖျက်ပါ။ တစ်ရက်တစ်ကြိမ် စစ်ဆေးသဖြင့် ၂၄ နာရီတိတိတွင် ပယ်ဖျက်မည်ဟု မဆိုလိုပါ။",
+        "သက်ရောက်မှုနှင့် ပြန်လည်စာရင်းသွင်းခြင်း — စာရင်းသွင်းချိန်ဖွင့်ထားပြီး ပွဲစဉ်အတွဲများ မဖန်တီးရသေးမီသာ ပယ်ဖျက်သည်။ စတင်နေသော သို့မဟုတ် ပြီးဆုံးသွားသော ပြိုင်ပွဲများမှ မဖယ်ရှားသကဲ့သို့ အကောင့်နှင့် ပွဲမှတ်တမ်းကိုလည်း ဤလုပ်ငန်းစဉ်က မဖျက်ပါ။ အကောင့်သို့ ဝင်ရောက်နိုင်သေးပါက ပုံမှန်အရည်အချင်းသတ်မှတ်ချက်နှင့် နေရာလွတ်ရှိမှုအရ နောက်ဆုံးအချိန်မတိုင်မီ ပြန်လည်စာရင်းသွင်းနိုင်သည်။ ဝင်ရောက်မှုနည်းလမ်းတစ်ခုနှင့် ချိတ်ဆက်ထားသော အကောင့်များကို ဤနည်းလမ်းဖြင့် အလိုအလျောက် မပယ်ဖျက်ပါ။"
+      ]
+    },
+    "ne": {
+      "rules": [
+        "खेलहरू 6×8 ग्रिडमा खेलिन्छन्। बल केन्द्र (3,4) बाट सुरु हुन्छ।",
+        "खेलाडीले बललाई आठवटै छिमेकी बिन्दुमध्ये कुनै एकतर्फ सार्छन्। रेखा पुनः प्रयोग गर्न पाइँदैन।",
+        "सीमा वा पहिले भ्रमण गरिएको बिन्दु छोएमा त्यसलाई 'बाउन्स' मानिन्छ र त्यही खेलाडीलाई अर्को चाल मिल्छ।",
+        "माथिल्लो वा तल्लो किनारको विपक्षीको गोलमा बल प्रवेश गरेमा गोल हुन्छ।",
+        "यदि खेलाडीले बललाई कुनै सम्भावित चालहरू नभएको बिन्दुमा सार्छ भने, त्यो खेलाडी तुरुन्तै हार्छ।",
+        "हरेक खेलाडीसँग ५‑मिनेटको चेस घडी हुन्छ। समय केवल आफ्नै पालामा चालु रहन्छ। समय सकिएमा हार हुन्छ।",
+        "खेलाडीको पालो सुरु हुनु अघि फोन डिस्कनेक्ट भएमा, एक मिनेटपछि ब्याकएन्डले उसको घडी स्वचालित रूपमा सुरु गर्छ।",
+        "म्याच सकिनु अघि छोडेमा प्रतिद्वन्द्वीको पक्षमा वाकओभर मानिन्छ।",
+        "टूर्नामेन्टहरू राउन्ड‑रोबिन ढाँचामा खेलिन्छन्। दर्ता बन्द भएपछि जोडीहरू स्वचालित रूपमा बनाइन्छन्।",
+        "पाँच मिनेटभन्दा बढी समयसम्म कुनै गतिविधि नभएमा खेल स्वचालित रूपमा समयका आधारमा टुंग्याइन्छ।",
+        "समयसीमा पुगेपछि टूर्नामेन्ट समाप्त हुन्छ।",
+        "सुरु हुनुअघि स्वतः दर्ता रद्द — कम्तीमा २४ घण्टादेखि एप वा खातामा कुनै गतिविधि रेकर्ड नभएको र पुश सेवाले पुश दर्ता अब नरहेको पुष्टि गरेको अवस्थामा (NotRegistered), बेनामी (अतिथि) सहभागीको दर्ता रद्द हुन सक्छ। पुश ठेगाना नहुनु, सूचना अस्वीकार गर्नु वा पठाउँदा अस्थायी त्रुटि हुनु मात्र पर्याप्त हुँदैन। जाँच दिनमा एक पटक हुन्छ, त्यसैले ठीक २४ घण्टामै दर्ता रद्द हुनुपर्छ भन्ने छैन।",
+        "दायरा र पुनः दर्ता — दर्ता खुला हुँदा र खेलका जोडी बनाइनुअघि मात्र यो लागू हुन्छ। चलिरहेका वा सकिएका प्रतियोगिताबाट सहभागी हटाइँदैनन् र यस प्रक्रियाले आफैं खाता वा खेलको इतिहास मेटाउँदैन। खातामा अझै पहुँच छ भने सामान्य योग्यता र खाली स्थानअनुसार समयसीमाअघि फेरि दर्ता गर्न सकिन्छ। लगइन विधिसँग जोडिएका खाताहरू यस प्रक्रियाबाट स्वतः हटाइँदैनन्।"
+      ]
+    },
+    "pl": {
+      "rules": [
+        "Mecze są rozgrywane na siatce 6x8. Piłka startuje ze środka (3,4).",
+        "Gracze przesuwają piłkę do jednego z ośmiu sąsiednich punktów. Linie nie mogą być powtarzane.",
+        "Uderzenie w granicę lub wcześniej odwiedzony punkt liczy się jako odbicie i zapewnia kolejny ruch dla tego samego gracza.",
+        "Gol pada, gdy piłka wejdzie do bramki przeciwnika na górnej lub dolnej krawędzi.",
+        "Jeśli gracz przesunie piłkę do punktu, z którego nie ma możliwych ruchów, ten gracz natychmiast przegrywa.",
+        "Każdy gracz ma 5-minutowy zegar szachowy. Czas biegnie tylko w trakcie tury gracza. Przekroczenie czasu oznacza przegraną.",
+        "Jeśli telefon gracza odłączy się przed rozpoczęciem jego tury, backend automatycznie uruchomi jego zegar po minucie.",
+        "Opuszczenie meczu przed jego zakończeniem oznacza walkower na rzecz przeciwnika.",
+        "Turnieje rozgrywane są systemem każdy z każdym (round-robin). Pary zostają wygenerowane automatycznie po zamknięciu rejestracji.",
+        "Mecze bez aktywności przez ponad pięć minut są automatycznie rozstrzygane na czas.",
+        "Turniej kończy się po upływie terminu.",
+        "Automatyczne wycofanie przed rozpoczęciem — Uczestnik korzystający z konta anonimowego (gościa) może zostać wycofany, jeśli od co najmniej 24 godzin nie odnotowano aktywności w aplikacji ani na koncie, a usługa push potwierdzi, że jego rejestracja push już nie istnieje (NotRegistered). Sam brak adresu push, odmowa powiadomień lub przejściowy błąd wysyłki nie wystarcza. Kontrola odbywa się raz dziennie, więc wycofanie nie musi nastąpić dokładnie po 24 godzinach.",
+        "Zakres i ponowny zapis — Wycofanie jest możliwe tylko podczas otwartych zapisów, przed utworzeniem par meczowych. Nie usuwa uczestników z trwających ani zakończonych turniejów i samo w sobie nie usuwa konta ani historii meczów. Jeśli nadal masz dostęp do konta, możesz zapisać się ponownie przed terminem, spełniając zwykłe warunki uczestnictwa i dostępności miejsc. Konta powiązane z metodą logowania nie są automatycznie wycofywane przez ten mechanizm."
+      ]
+    },
+    "si": {
+      "rules": [
+        "තරඟ 6×8 ජාලයක් මත ක්‍රීඩා කෙරේ. බෝලය මධ්‍යයෙන් (3,4) ආරම්භ වේ.",
+        "ක්‍රීඩකයින් බෝලය යාබද ලක්ෂ්‍ය අටෙන් එකකට ගෙන යති. රේඛා පුනරාවර්තනය කළ නොහැක.",
+        "මායිමක් හෝ කලින් සංචාරය කළ ලක්ෂ්‍යයක් පහර දීම බවුන්ස් එකක් ලෙස ගණන් ගන්නා අතර එම ක්‍රීඩකයාට තවත් චලනයක් ලබා දේ.",
+        "බෝලය ඉහළ හෝ පහළ කෙළවරේ ප්‍රතිවාදියාගේ ගෝලයට ඇතුළු වන විට ගෝලයක් ලකුණු කරයි.",
+        "ක්‍රීඩකයෙකු බෝලය කිසිදු හැකියාවක් නොමැති චලන ඇති ලක්ෂ්‍යයකට ගෙන ගියහොත්, එම ක්‍රීඩකයා වහාම පරාජය වේ.",
+        "එක් එක් ක්‍රීඩකයෙකුට මිනිත්තු 5ක චෙස් ඔරලෝසුවක් ඇත. කාලය ක්‍රියාත්මක වන්නේ ඔබේ වාරය තුළ පමණි. කාලය අවසන් වීම පරාජයට හේතු වේ.",
+        "ක්‍රීඩකයෙකුගේ දුරකථනය ඔහුගේ වාරය ආරම්භ වීමට පෙර විසන්ධි වුවහොත්, පසු කොටස විනාඩියකට පසු ඔහුගේ ඔරලෝසුව ස්වයංක්‍රීයව ආරම්භ කරනු ඇත.",
+        "තරඟය කලින් අත්හැරීම ප්‍රතිවාදියාට පරාජයක් ලබා දේ.",
+        "තරඟාවලි වට-රොබින් ආකෘතියෙන් ක්‍රියාත්මක වේ. ලියාපදිංචි වීම වසා දැමූ පසු යුගල ස්වයංක්‍රීයව ජනනය වේ.",
+        "මිනිත්තු පහකට වැඩි කාලයක් ක්‍රියාකාරකම් නොමැති ස්ථාවර තරඟ ස්වයංක්‍රීයව කාලය මත තීරණය වේ.",
+        "අවසාන දිනය ළඟා වූ විට තරඟාවලිය අවසන් වේ.",
+        "ආරම්භයට පෙර ස්වයංක්‍රීයව ලියාපදිංචිය ඉවත් කිරීම — අවම වශයෙන් පැය 24ක් යෙදුමේ හෝ ගිණුමේ ක්‍රියාකාරකමක් සටහන් වී නොමැති නම් සහ පුෂ් සේවාව එම පුෂ් ලියාපදිංචිය තවදුරටත් නොපවතින බව තහවුරු කරන්නේ නම් (NotRegistered), නිර්නාමික (ආගන්තුක) ගිණුමක් භාවිත කරන සහභාගිවන්නකු ඉවත් කළ හැක. පුෂ් ලිපිනයක් නැති වීම, දැනුම්දීම් ප්‍රතික්ෂේප කිරීම හෝ තාවකාලික යැවීමේ දෝෂයක් පමණක් ප්‍රමාණවත් නොවේ. දිනකට වරක් පරීක්ෂා කරන බැවින් හරියටම පැය 24කට පසු ඉවත් කිරීම සිදු විය යුතු නැත.",
+        "අදාළත්වය සහ නැවත ලියාපදිංචිය — ලියාපදිංචිය විවෘතව ඇති විට සහ තරග යුගල සෑදීමට පෙර පමණක් මෙය අදාළ වේ. පැවැත්වෙන හෝ අවසන් තරගාවලිවලින් සහභාගිවන්නන් ඉවත් නොකරන අතර මෙම ක්‍රියාවලියම ගිණුම හෝ තරග ඉතිහාසය මකා නොදමයි. තවමත් ගිණුමට ප්‍රවේශ විය හැකි නම්, සාමාන්‍ය සුදුසුකම් හා පුරප්පාඩුවලට යටත්ව අවසන් වේලාවට පෙර නැවත ලියාපදිංචි විය හැක. පිවිසුම් ක්‍රමයකට සම්බන්ධ ගිණුම් මෙම ක්‍රමයෙන් ස්වයංක්‍රීයව ඉවත් නොකෙරේ."
+      ]
+    },
+    "so": {
+      "rules": [
+        "Ciyaaraha waxaa lagu ciyaaraa xuub 6×8 ah. Kubadda waxay ka bilaabataa bartamaha (3,4).",
+        "Ciyaartoydu waxay kubadda u wareejiyaan hal ka mid ah siddeedda dhibic ee u dhow. Xariiqyada lama celin karo.",
+        "Ku dhufashada xuduudka ama dhibic hore loo booqday waxaa loo tixgeliyaa soo noqosho waxayna siisaa ciyaartoy isku mid ah dhaq dhaqaaq kale.",
+        "Goal waa la dhaliyaa marka kubaddu gasho garoonka mucaaradka ee ku yaal cidhifka sare ama hoose.",
+        "Haddii ciyaartoy kubadda u wareejiso dhibic aan lahayn dhaq-dhaqaaq suurtogal ah, ciyaartoyga taasi wuxuu si degdeg ah u lumayaa.",
+        "Ciyaartoy kastaa wuxuu leeyahay saacad chess oo 5 daqiiqo ah. Waqtigu wuxuu socdaa inta lagu jiro wakhtigaaga oo keliya. Waqtiga dhamaadkiisu wuxuu keenaa khasaare.",
+        "Haddii taleefoonka ciyaartoyga uu xiriirkiisu gooysto ka hor inta uusan bilaabin wadiiqadiisa, backend wuxuu si toos ah u bilaabaayaa saacaddiisa hal daqiiqo ka dib.",
+        "Ciyaarta ka bixitaanka hore wuxuu keenaa lumid mucaarad ahaan.",
+        "Tartamadu wuxuu ku socdaa qaab wareeg-ku-wareejin ah. Lammaanaynta waxaa si toos ah loo abuuraa marka diiwaangelinta la xiro.",
+        "Ciyaaraha aan wax dhaqdhaqaaq lahayn in ka badan shan daqiiqo ayaa si toos ah loogu go'aamiyaa waqti ahaan.",
+        "Tartanku wuu dhammaadaa marka xilliga ugu dambeeya la gaaro.",
+        "Ka saarid toos ah ka hor bilowga — Ka qaybgalaha isticmaala akoon aan magac lahayn (marti) waa laga saari karaa haddii aan wax dhaqdhaqaaq ah oo abka ama akoonka ah la diiwaangelin ugu yaraan 24 saacadood, adeegga push-kuna xaqiijiyo in diiwaangelintiisa push aysan jirin mar dambe (NotRegistered). Cinwaan push oo maqan, diidmada ogeysiisyada ama khalad diris oo ku meel gaar ah keliya kuma filna. Hubintu waxay dhacdaa hal mar maalintii, sidaas darteed ka saariddu khasab ma aha inay dhacdo marka 24 saacadood sax ahi dhammaadaan.",
+        "Xadka iyo dib isu diiwaangelinta — Ka saariddu waxay khusaysaa oo keliya inta diiwaangelintu furan tahay iyo ka hor inta aan la samayn lammaanaha kulamada. Lagama saaro ka qaybgalayaasha tartamada socda ama dhammaaday, habkani keligiisna ma tirtiro akoonka ama taariikhda kulamada. Haddii aad weli geli karto akoonkaaga, waad is diiwaangelin kartaa mar kale ka hor waqtiga kama dambaysta ah, adigoo buuxinaya shuruudaha caadiga ah iyo boosaska bannaan. Akoonnada ku xiran hab gelitaan si toos ah loogama saaro habkan."
+      ]
+    },
+    "sw": {
+      "rules": [
+        "Mechi zinachezwa kwenye gridi ya 6×8. Mpira unaanza katikati (3,4).",
+        "Wachezaji huhamisha mpira hadi moja ya pointi nane zilizo karibu. Mistari haiwezi kurudiwa.",
+        "Kugonga mpaka au sehemu iliyotembelewa zamani huhesabiwa kama bounce na kumpatia mchezaji huyo huyo mwendo mwingine.",
+        "Goli linafungwa wakati mpira unaingia kwenye goli la mpinzani kwenye ukingo wa juu au chini.",
+        "Ikiwa mchezaji anahamisha mpira hadi sehemu ambapo hakuna mihamio inayowezekana, mchezaji huyo anashindwa mara moja.",
+        "Kila mchezaji ana saa ya chess ya dakika 5. Muda unakimbia wakati wa zamu yako tu. Muda kuisha kunasababisha kushindwa.",
+        "Ikiwa simu ya mchezaji itakatika kabla ya zamu yake kuanza, backend itaanza saa yake kiotomatiki baada ya dakika moja.",
+        "Kuondoka kwenye mchezo mapema kunasababisha kushindwa kwa mpinzani.",
+        "Mashindano yanafanyika kwa muundo wa raundi-raundi. Uwiano hutengenezwa kiotomatiki usajili unapofungwa.",
+        "Mechi za kustaafu zisizo na shughuli zaidi ya dakika tano huamuliwa kiotomatiki kwa muda.",
+        "Mashindano yanaisha wakati muda unapofika.",
+        "Kuondolewa kiotomatiki kabla ya kuanza — Mshiriki mwenye akaunti isiyojulikana (ya mgeni) anaweza kuondolewa ikiwa hakuna shughuli ya programu au akaunti iliyorekodiwa kwa angalau saa 24 na huduma ya push imethibitisha kwamba usajili wake wa push haupo tena (NotRegistered). Kukosa anwani ya push, kukataa arifa au hitilafu ya muda ya kutuma pekee haitoshi. Ukaguzi hufanyika mara moja kwa siku, hivyo kuondolewa si lazima kutokee baada ya saa 24 kamili.",
+        "Mipaka na kujiandikisha tena — Kuondolewa hufanyika tu wakati usajili uko wazi na kabla ya kupanga jozi za mechi. Washiriki hawaondolewi kwenye mashindano yanayoendelea au yaliyomalizika, na utaratibu huu wenyewe haufuti akaunti au historia ya mechi. Ikiwa bado unaweza kufikia akaunti yako, unaweza kujiandikisha tena kabla ya muda kuisha, kulingana na masharti ya kawaida ya kustahiki na nafasi zilizopo. Akaunti zilizounganishwa na njia ya kuingia haziondolewi kiotomatiki kwa utaratibu huu."
+      ]
+    },
+    "ur": {
+      "rules": [
+        "میچ 6×8 گرڈ پر کھیلے جاتے ہیں۔ گیند مرکز (3,4) سے شروع ہوتی ہے۔",
+        "کھلاڑی گیند کو آٹھ ملحقہ نقطوں میں سے کسی ایک تک لے جاتے ہیں۔ لائنوں کو دہرایا نہیں جا سکتا۔",
+        "سرحد یا پہلے سے دیکھے گئے نقطے کو چھونا 'باؤنس' شمار ہوگا اور اسی کھلاڑی کو ایک اور چال ملے گی۔",
+        "جب گیند اوپری یا نچلی کنارے پر حریف کے گول میں داخل ہو جائے تو گول ہو جاتا ہے۔",
+        "اگر کوئی کھلاڑی گیند کو ایسے نقطے پر لے جائے جہاں سے کوئی ممکنہ چال نہ ہو، تو وہ کھلاڑی فوری طور پر ہار جاتا ہے۔",
+        "ہر کھلاڑی کے پاس 5 منٹ کی شطرنج کی گھڑی ہوتی ہے۔ وقت صرف اپنی باری میں چلتا ہے۔ وقت ختم ہونے پر شکست ہوتی ہے۔",
+        "اگر کسی کھلاڑی کا فون اس کی باری شروع ہونے سے پہلے منقطع ہو جائے تو ایک منٹ بعد بیک اینڈ خودکار طور پر اس کی گھڑی شروع کر دے گا۔",
+        "میچ ختم ہونے سے پہلے چھوڑنے پر حریف کے حق میں واک اوور شمار ہوگا۔",
+        "ٹورنامنٹس راؤنڈ رابن فارمیٹ میں ہوتے ہیں۔ رجسٹریشن بند ہوتے ہی جوڑیاں خودکار طور پر بنائی جاتی ہیں۔",
+        "پانچ منٹ سے زیادہ غیر فعالیت کی صورت میں میچ خودکار طور پر وقت کی بنیاد پر فیصلہ کیا جاتا ہے۔",
+        "جب ڈیڈ لائن آ جاتی ہے تو ٹورنامنٹ ختم ہو جاتا ہے۔",
+        "آغاز سے پہلے خودکار اخراج — گمنام (مہمان) اکاؤنٹ استعمال کرنے والے شریک کی رجسٹریشن ختم کی جا سکتی ہے اگر کم از کم 24 گھنٹے سے ایپ یا اکاؤنٹ کی کوئی سرگرمی ریکارڈ نہ ہوئی ہو اور پش سروس تصدیق کرے کہ اس کی پش رجسٹریشن اب موجود نہیں (NotRegistered)۔ صرف پش ایڈریس نہ ہونا، اطلاعات کی اجازت نہ دینا یا عارضی ارسال کی خرابی کافی نہیں۔ جانچ روزانہ ایک بار ہوتی ہے، اس لیے اخراج عین 24 گھنٹے بعد ہونا ضروری نہیں۔",
+        "دائرہ اور دوبارہ رجسٹریشن — یہ اخراج صرف رجسٹریشن کھلی ہونے اور میچوں کی جوڑیاں بننے سے پہلے ہوتا ہے۔ جاری یا ختم شدہ ٹورنامنٹس سے شرکا نہیں ہٹائے جاتے، اور اس عمل سے خود اکاؤنٹ یا میچوں کی تاریخ حذف نہیں ہوتی۔ اگر اکاؤنٹ تک رسائی برقرار ہو تو آخری وقت سے پہلے عام اہلیت کی شرائط اور خالی جگہوں کے مطابق دوبارہ رجسٹریشن کی جا سکتی ہے۔ لاگ اِن کے کسی طریقے سے منسلک اکاؤنٹس اس عمل سے خودکار طور پر خارج نہیں ہوتے۔"
+      ]
+    }
+  }
+}
