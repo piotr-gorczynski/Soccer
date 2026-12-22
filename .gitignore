@@ -57,3 +57,4 @@ mobile/.tools/
 
 # Reproducible dependency graph for the Global tournament scheduler.
 !firebase/functions/global-tournament-automation/package-lock.json
+!firebase/functions/push-observability/package-lock.json

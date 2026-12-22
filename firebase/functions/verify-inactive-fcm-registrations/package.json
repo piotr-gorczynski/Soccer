@@ -3,6 +3,7 @@
   "description": "Scheduled silent FCM registration verification for inactive users",
   "version": "1.0.0",
   "main": "index.js",
+  "scripts": { "test": "node --test runtime.test.js && node run-emulator-tests.js" },
   "engines": {
     "node": "22"
   },

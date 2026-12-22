@@ -1,0 +1,13 @@
+{
+  "name": "630-deploy-push-observability",
+  "description": "Prepared #1297 callable receipt/tap observations and retention. Manual approval required before creating/running. Explicit reviewed SHA and matching branch/environment.",
+  "gitFileSource": {
+    "path": "gcp/cloud-build/deploy_push_observability.yaml", "repoType": "GITHUB", "revision": "refs/heads/dev",
+    "uri": "https://github.com/piotr-gorczynski/Soccer"
+  },
+  "sourceToBuild": {
+    "ref": "refs/heads/dev", "repoType": "GITHUB", "uri": "https://github.com/piotr-gorczynski/Soccer"
+  },
+  "serviceAccount": "projects/org-service-account-001/serviceAccounts/cloud-build-sa@org-service-account-001.iam.gserviceaccount.com",
+  "substitutions": { "_ENVIRONMENT": "dev", "_EXPECTED_REVISION": "" }
+}
