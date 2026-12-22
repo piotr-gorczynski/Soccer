@@ -4,7 +4,13 @@
       "global": "8xCUl6KlZtKuPkJXTCWG",
       "bangladesh": "1t9OobwdRvPRUIiqYIg1"
     },
-    "test": {},
-    "prod": {}
+    "test": {
+      "global": "uX5wK1Kc67rb1oDAyGwd",
+      "bangladesh": "9opnhzHKzsK6kpdr6K3V"
+    },
+    "prod": {
+      "global": "Gaz94Ghgnm0qzuxWFSWa",
+      "bangladesh": "WVuw9bnw7fQ3pd7XM7Cw"
+    }
   }
 }
