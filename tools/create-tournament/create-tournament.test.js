@@ -1,7 +1,32 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 
-const { derivePrizePool, validateEligibilityMetadata } = require('./create-tournament');
+const { derivePrizePool, validateEligibilityMetadata, resolveRegulationId } = require('./create-tournament');
+
+const regulationRegistry = { '2026-12-22': {
+  dev: { global: 'devGlobalRules', bangladesh: 'devBdRules' },
+  test: { global: 'testGlobalRules', bangladesh: 'testBdRules' }, prod: {}
+} };
+test('versioned templates select the correct environment and market regulation', () => {
+  for (const env of ['dev', 'test']) for (const market of ['global', 'bangladesh']) {
+    assert.equal(resolveRegulationId({ regulationVersion: '2026-12-22', visibleInFlavours: [market] }, env, regulationRegistry),
+      regulationRegistry['2026-12-22'][env][market]);
+  }
+});
+test('unpublished target environment never falls back to DEV or old regulation', () => {
+  for (const market of ['global', 'bangladesh']) {
+    assert.throws(() => resolveRegulationId({ regulationVersion: '2026-12-22', visibleInFlavours: [market] }, 'prod', regulationRegistry), /not been published in prod/);
+  }
+});
+test('explicit historical regulation IDs remain unchanged', () => {
+  assert.equal(resolveRegulationId({ regulation: 'originalRules' }, 'prod', regulationRegistry), 'originalRules');
+});
+test('ambiguous market, version and environment inputs fail before tournament writes', () => {
+  assert.throws(() => resolveRegulationId({ regulation: 'old', regulationVersion: '2026-12-22' }, 'dev', regulationRegistry), /not both/);
+  assert.throws(() => resolveRegulationId({ regulationVersion: '2026-12-22', visibleInFlavours: ['global', 'bangladesh'] }, 'dev', regulationRegistry), /exactly one/);
+  assert.throws(() => resolveRegulationId({ regulationVersion: '../rules' }, 'dev', regulationRegistry), /dated/);
+  assert.throws(() => resolveRegulationId({ regulation: 'old' }, 'other', regulationRegistry), /Invalid regulation environment/);
+});
 
 test('derives a backward-compatible prize pool from regulation metadata', () => {
   assert.deepEqual(derivePrizePool({
