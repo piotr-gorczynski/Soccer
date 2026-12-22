@@ -1,6 +1,6 @@
 # Regulaminy turniejowe v2026-12-22 — przygotowanie publikacji
 
-Stan: opublikowane i aktywowane na **DEV**; **bez publikacji i zmian w TEST/PROD**.
+Stan: opublikowane i aktywowane na **DEV i TEST**; **bez publikacji i zmian w PROD**.
 
 ## Wykonane na DEV
 
@@ -9,7 +9,8 @@ Stan: opublikowane i aktywowane na **DEV**; **bez publikacji i zmian w TEST/PROD
 - BD: `1t9OobwdRvPRUIiqYIg1`, en/bn.
 - Publikacja istniejącym `create-regulation.js dev ...` utworzyła dwa nowe dokumenty.
 - `published-regulations.json` zawiera ID według wersji, środowiska i wariantu.
-  TEST/PROD pozostają puste do osobnej publikacji. Sync gałęzi nie kopiuje Firestore.
+  TEST uzupełniono po osobnej publikacji opisanej poniżej; PROD pozostaje puste.
+  Sync gałęzi nie kopiuje Firestore.
 - Przyszłe ręczne turnieje ze wspólnych szablonów mają `regulationVersion=2026-12-22`.
   CLI dobiera właściwe ID dla środowiska i rynku. Brak publikacji zatrzymuje tworzenie
   zamiast używać ID DEV. Jawne ID w historycznych JSON-ach zachowują dawną obsługę.
@@ -29,6 +30,35 @@ Stan: opublikowane i aktywowane na **DEV**; **bez publikacji i zmian w TEST/PROD
   Kontrola automatu zwróciła `not_due`, bez utworzenia kolejnego turnieju.
 - Testy importerów i wyboru regulaminu: 20 passed, 0 failed. Zmiany nie wymagają
   kompilacji Androida ani wdrożenia backendu.
+
+## Wykonane na TEST — 22 grudnia 2026
+
+- Zweryfikowany sync: `test@0ec4318b9e884ed8f6b64836007d031677630cf3`, zawierający
+  commit `71cbaaa1`; pliki regulaminów i narzędzi zgodne z przygotowaną wersją.
+- Projekt: `soccer-test-1753740291`. Nie znaleziono wcześniejszej publikacji tych
+  wersji przed utworzeniem dokumentów.
+- Global: `uX5wK1Kc67rb1oDAyGwd`; BD: `9opnhzHKzsK6kpdr6K3V`.
+  Oba opublikowano przez `create-regulation.js test ...`, bez nadpisywania starych.
+- `published-regulations.json` zawiera właściwe ID TEST dla przyszłych szablonów;
+  brak fallbacku na DEV. Te ID są wynikiem publikacji po syncu, więc należy zachować
+  aktualizację mapy również w kolejnych syncach repozytorium.
+- Nowy przejściowy turniej: `global_rules_20261222_b207ab7d99408ad302f9`,
+  `❄️ Frostbite Gridiron Cup`, regulamin Global TEST. Koniec zapisów
+  2027-01-09T22:59:00Z, koniec meczów 2027-01-16T22:59:00Z; 10 uczestników,
+  bez nagród pieniężnych. Nazwę wygenerował Vertex AI TEST, `gemini-3.5-flash`.
+- Utworzenie nowego turnieju i przełączenie anchoru odbyło się w jednej transakcji,
+  z kontrolą kontekstu, dat, aktywnej generacji i potencjalnego następcy.
+- Ponowne odczyty potwierdziły zgodność obu dokumentów głównych i 22 tłumaczeń.
+- Próbny turniej BD utworzony zwykłym CLI z `regulationVersion` otrzymał właściwe
+  ID TEST, pulę 1000 BDT i pierwszą nagrodę 1000 BDT. Zweryfikowane metadane:
+  BD, minimum 18 lat, bKash/Rocket. Usunięto tylko ten pusty rekord próbny po teście.
+- 20 testów narzędzi przeszło, zero błędów. Rzeczywiste wywołanie istniejącego
+  schedulera `firebase-schedule-createNextGlobalTournament-us-central1` na TEST
+  zakończyło się `not_due`, nowy anchor w logu, brak przedwczesnego następcy.
+  Log: 2026-12-22T14:40:20.481187Z. Scheduler nadal włączony, 09:00 Europe/Warsaw.
+- Po porównaniu ze stanem sprzed publikacji: wszystkie 34 istniejące turnieje
+  i 5 wcześniejszych dokumentów regulaminów bez zmian i usunięć.
+- Bez nowej publikacji Androida, bez deployu backendu i bez zmian w PROD.
 
 ## Podstawa i zakres
 
@@ -138,12 +168,13 @@ Przy późniejszej, osobno zatwierdzonej migracji można użyć obecnego mechani
 Na DEV zamiast oddzielnej pauzy wykonano atomową transakcję tworzącą nowy turniej
 i przełączającą anchor. Ponowne odczyty oraz wykrycie aktywnej generacji chronią
 przed wyścigiem z automatem; dotychczasowe turnieje nie są modyfikowane.
-Ten sposób nie wymaga nowej wersji aplikacji ani backendu. Na TEST/PROD migracja
-pozostaje osobnym krokiem po publikacji właściwych dokumentów w danym środowisku.
+Ten sposób nie wymaga nowej wersji aplikacji ani backendu. Na PROD migracja
+pozostaje osobnym krokiem po publikacji właściwych dokumentów; na TEST została
+wykonana i zweryfikowana jak opisano powyżej.
 
 ## Granice przygotowania
 
-Nie zmieniono danych TEST/PROD ani istniejących regulaminów/turniejów. Nie wykonano
+Nie zmieniono danych PROD ani istniejących regulaminów/turniejów. Nie wykonano
 deployu backendu ani publikacji aplikacji. Wcześniej wdrożony verifier nie ma bramki po wersji regulaminu i nadal
 sprawdza wszystkie kwalifikujące się turnieje `registering`; nowe dokumenty nie
 zmieniają tego zakresu. Sama publikacja nie jest retroaktywną zgodą uczestników.
