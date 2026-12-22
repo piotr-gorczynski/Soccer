@@ -5,6 +5,7 @@ const { FieldValue, getFirestore, Timestamp } = require('firebase-admin/firestor
 const { getMessaging } = require('firebase-admin/messaging');
 const { getDatabase } = require('firebase-admin/database');
 const { calculatePayouts } = require('./prize-allocation');
+const { sendTracked } = require('./push-observability');
 
 // Only initialize if not already initialized
 if (!getApps().length) {
@@ -301,7 +302,8 @@ async function notifyWinner(userId, tournamentId, tournamentName) {
       android: { priority: 'high' },
     };
 
-    await messaging.send(message);
+    await sendTracked({ db, messaging, FieldValue, uid: userId, kind: 'tournament_winner',
+      key: tournamentId, tournamentId, message, logger: functions.logger });
     console.log(`[notifyWinner] Notification sent to user ${userId}`);
   } catch (error) {
     // Notification failure must never prevent payment record creation.

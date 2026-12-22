@@ -89,6 +89,22 @@ public class MatchAdapterTest {
         assertEquals(context.getString(R.string.presence_online),holder.presence.getText().toString());
     }
 
+    @Test public void resumingLobbyRebindsPresenceEvenWithoutCachedInviteStats() throws Exception {
+        Context context = RuntimeEnvironment.getApplication();
+        MatchAdapter adapter = new MatchAdapter(context, "self", "tournament");
+        cache(adapter, "presCache", "online");
+        var observer = mock(androidx.recyclerview.widget.RecyclerView.AdapterDataObserver.class);
+        adapter.registerAdapterDataObserver(observer);
+
+        adapter.refreshAfterResume();
+
+        verify(observer).onChanged();
+        MatchAdapter.VH holder = adapter.onCreateViewHolder(new FrameLayout(context), 0);
+        holder.oppUid = "technical-uid";
+        adapter.onBindViewHolder(holder, 0, java.util.List.of("presence"));
+        assertEquals(context.getString(R.string.presence_online), holder.presence.getText().toString());
+    }
+
     @Test public void offlineInviteTracksPushAndPresenceChanges() throws Exception {
         Context context=RuntimeEnvironment.getApplication();
         MatchAdapter adapter=new MatchAdapter(context,"self","tournament");

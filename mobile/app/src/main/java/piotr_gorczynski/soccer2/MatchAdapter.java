@@ -190,45 +190,11 @@ public class MatchAdapter
         }
 
         /* ---------- PRESENCE (now from RTDB) ---------- */
+        subscribeToPresence(oppUid);
         String pState = presCache.get(oppUid);
         if (pState == null) {
             h.presence.setText(context.getString(R.string.menu_loading_message));                // quick placeholder
 
-            if (!presSubs.containsKey(oppUid)) {
-                DatabaseReference ref = FirebaseDatabase.getInstance()
-                        .getReference("status").child(Objects.requireNonNull(oppUid));
-
-                // one ValueEventListener per UID
-                ValueEventListener l = new ValueEventListener() {
-                    @Override public void onDataChange(@NonNull DataSnapshot snap) {
-                        String stateStr   = snap.child("state").getValue(String.class);
-                        Long   lastHbBox  = snap.child("last_heartbeat").getValue(Long.class);
-                        long   lastHb     = usableHeartbeat(lastHbBox) ? lastHbBox : 0L;
-
-                        String state = "offline";
-                        if ("online".equals(stateStr)) {
-                            state = "online";
-                        } else if (lastHb > 0L) {
-                            state = "active";
-                        }
-
-                        presCache.put(oppUid, state);
-                        hbCache.put(oppUid, lastHb);    // for “Last seen …”
-
-                        int idx = indexForUid(oppUid);
-                        if (idx != RecyclerView.NO_POSITION) {
-                            notifyItemChanged(idx, "presence");   // 🔄 partial update
-                        }
-                    }
-                    @Override public void onCancelled(@NonNull DatabaseError e) {
-                        handlePresenceReadFailure(oppUid);
-                        Log.w("TAG_Soccer", "Tournament presence read cancelled; code=" + e.getCode());
-                    }
-                };
-
-                presSubs.put(oppUid, new RtdbSub(ref, l));
-                ref.addValueEventListener(l);
-            }
         } else {                                    // we already have cached data
             String label;
             int colour = switch (pState) {
@@ -412,19 +378,28 @@ public class MatchAdapter
         }
     }
 
-    /** Clear all cached invite statistics so they will be refreshed on the next bind. */
-    void invalidateAllInviteStats() {
-        if (inviteStatsCache.isEmpty()) return;
+    void refreshAfterResume() {
+        // Keep the last known label while resumed rows resubscribe to RTDB.
+        unsubscribeFromPresence();
         inviteStatsCache.clear();
         notifyDataSetChanged();
     }
 
-    /* tidy-up to avoid leaks */
+    private boolean isCurrentPresenceListener(String uid, ValueEventListener listener) {
+        RtdbSub subscription = presSubs.get(uid);
+        return subscription != null && subscription.l == listener;
+    }
+
+    private void unsubscribeFromPresence() {
+        for (RtdbSub sub : presSubs.values()) {
+            sub.ref.removeEventListener(sub.l);
+        }
+        presSubs.clear();
+    }
+
     @Override public void onDetachedFromRecyclerView(@NonNull RecyclerView rv) {
         super.onDetachedFromRecyclerView(rv);
-        for (RtdbSub sub : presSubs.values())      // remove RTDB listeners
-            sub.ref.removeEventListener(sub.l);
-        presSubs.clear();
+        unsubscribeFromPresence();
         for (com.google.firebase.firestore.ListenerRegistration listener : nameListeners.values()) listener.remove();
         nameListeners.clear();
         nickCache.clear();
@@ -518,6 +493,45 @@ public class MatchAdapter
             holder.availability.setText(explanation);
             holder.availability.setVisibility(View.VISIBLE);
         }
+    }
+
+    private void subscribeToPresence(String oppUid) {
+        if (presSubs.containsKey(oppUid)) return;
+        DatabaseReference ref = FirebaseDatabase.getInstance()
+                .getReference("status").child(Objects.requireNonNull(oppUid));
+
+        // one ValueEventListener per UID
+        ValueEventListener l = new ValueEventListener() {
+            @Override public void onDataChange(@NonNull DataSnapshot snap) {
+                if (!isCurrentPresenceListener(oppUid, this)) return;
+                String stateStr   = snap.child("state").getValue(String.class);
+                Long   lastHbBox  = snap.child("last_heartbeat").getValue(Long.class);
+                long   lastHb     = usableHeartbeat(lastHbBox) ? lastHbBox : 0L;
+
+                String state = "offline";
+                if ("online".equals(stateStr)) {
+                    state = "online";
+                } else if (lastHb > 0L) {
+                    state = "active";
+                }
+
+                presCache.put(oppUid, state);
+                hbCache.put(oppUid, lastHb);    // for “Last seen …”
+
+                int idx = indexForUid(oppUid);
+                if (idx != RecyclerView.NO_POSITION) {
+                    notifyItemChanged(idx, "presence");   // 🔄 partial update
+                }
+            }
+            @Override public void onCancelled(@NonNull DatabaseError e) {
+                if (!isCurrentPresenceListener(oppUid, this)) return;
+                handlePresenceReadFailure(oppUid);
+                Log.w("TAG_Soccer", "Tournament presence read cancelled; code=" + e.getCode());
+            }
+        };
+
+        presSubs.put(oppUid, new RtdbSub(ref, l));
+        ref.addValueEventListener(l);
     }
 
     private void handlePresenceReadFailure(String uid) {

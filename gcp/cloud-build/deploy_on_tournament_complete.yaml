@@ -57,6 +57,7 @@ steps:
         mkdir -p /workspace/firebase/functions/on-tournament-complete
         cp /workspace/soccer/firebase/functions/on-tournament-complete/package.json /workspace/firebase/functions/on-tournament-complete/
         cp /workspace/soccer/firebase/functions/on-tournament-complete/*.js /workspace/firebase/functions/on-tournament-complete/
+        cp /workspace/soccer/firebase/push-observability/tracking.js /workspace/firebase/functions/on-tournament-complete/push-observability.js
 
   # Step 4: Install dependencies
   - name: 'node:22-slim'

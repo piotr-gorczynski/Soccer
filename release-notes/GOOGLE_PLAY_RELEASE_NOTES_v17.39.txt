@@ -1,0 +1,99 @@
+<en-GB>
+📬 Added tracking of push notification receipt and taps when Analytics is allowed.
+🔄 Player statuses refresh when returning to the tournament lobby.
+</en-GB>
+
+<pl-PL>
+📬 Dodano śledzenie odbioru powiadomień push i kliknięć za zgodą na Analytics.
+🔄 Statusy graczy odświeżają się po powrocie do lobby turnieju.
+</pl-PL>
+
+<de-DE>
+📬 Empfang und Antippen von Push-Benachrichtigungen werden mit Analytics-Einwilligung erfasst.
+🔄 Spielerstatus werden bei der Rückkehr zur Turnierlobby aktualisiert.
+</de-DE>
+
+<fr-FR>
+📬 Ajout du suivi de la réception des notifications push et des appuis, avec votre consentement à Analytics.
+🔄 Le statut des joueurs est actualisé au retour dans le salon du tournoi.
+</fr-FR>
+
+<es-ES>
+📬 Se registra la recepción de notificaciones push y los toques cuando se permite Analytics.
+🔄 Los estados de los jugadores se actualizan al volver a la sala del torneo.
+</es-ES>
+
+<ur>
+📬 Analytics کی اجازت ہونے پر پش اطلاعات کی وصولی اور ان پر ٹیپ کو ریکارڈ کیا جاتا ہے۔
+🔄 ٹورنامنٹ لابی میں واپس آنے پر کھلاڑیوں کی حیثیت تازہ ہو جاتی ہے۔
+</ur>
+
+<bn-BD>
+📬 Analytics-এর অনুমতি থাকলে পুশ বিজ্ঞপ্তি পাওয়া ও তাতে ট্যাপ করার তথ্য রেকর্ড করা হয়।
+🔄 টুর্নামেন্ট লবিতে ফিরে এলে খেলোয়াড়দের স্ট্যাটাস আপডেট হয়।
+</bn-BD>
+
+<ne-NP>
+📬 Analytics को अनुमति हुँदा पुश सूचना प्राप्त भएको र ट्याप गरिएको विवरण रेकर्ड गरिन्छ।
+🔄 प्रतियोगिताको लबीमा फर्किँदा खेलाडीहरूको स्थिति अद्यावधिक हुन्छ।
+</ne-NP>
+
+<hi-IN>
+📬 Analytics की अनुमति होने पर पुश सूचनाएँ मिलने और उन पर टैप करने का रिकॉर्ड रखा जाता है।
+🔄 टूर्नामेंट लॉबी में लौटने पर खिलाड़ियों की स्थिति अपडेट होती है।
+</hi-IN>
+
+<am>
+📬 Analytics ሲፈቀድ የፑሽ ማሳወቂያዎች መድረስና መነካት ይመዘገባል።
+🔄 ወደ ውድድሩ መጠበቂያ ሲመለሱ የተጫዋቾች ሁኔታ ይዘምናል።
+</am>
+
+<ar>
+📬 أضفنا تتبّع استلام الإشعارات الفورية والنقر عليها عند السماح بخدمة Analytics.
+🔄 تُحدَّث حالات اللاعبين عند العودة إلى ردهة البطولة.
+</ar>
+
+<my-MM>
+📬 Analytics ကို ခွင့်ပြုထားလျှင် ပုရှ်အသိပေးချက် လက်ခံရရှိမှုနှင့် နှိပ်မှုကို မှတ်တမ်းတင်ပါသည်။
+🔄 ပြိုင်ပွဲလော်ဘီသို့ ပြန်လာချိန်တွင် ကစားသမားများ၏ အခြေအနေကို အပ်ဒိတ်လုပ်ပါသည်။
+</my-MM>
+
+<km-KH>
+📬 កត់ត្រាការទទួល និងការចុចលើការជូនដំណឹងរុញ នៅពេលអនុញ្ញាត Analytics។
+🔄 ស្ថានភាពអ្នកលេងត្រូវបានធ្វើបច្ចុប្បន្នភាព ពេលត្រឡប់ទៅបន្ទប់រង់ចាំការប្រកួត។
+</km-KH>
+
+<lo-LA>
+📬 ບັນທຶກການຮັບ ແລະການແຕະແຈ້ງເຕືອນແບບພຸຊ ເມື່ອອະນຸຍາດ Analytics.
+🔄 ອັບເດດສະຖານະຜູ້ຫຼິ້ນເມື່ອກັບເຂົ້າຫ້ອງລໍຖ້າການແຂ່ງຂັນ.
+</lo-LA>
+
+<mn-MN>
+📬 Analytics зөвшөөрсөн үед түлхэх мэдэгдэл хүлээн авсан болон товшсон үйлдлийг бүртгэнэ.
+🔄 Тэмцээний хүлээлгийн өрөөнд буцаж ороход тоглогчдын төлөв шинэчлэгдэнэ.
+</mn-MN>
+
+<fa-IR>
+📬 با اجازهٔ Analytics، دریافت اعلان‌های پوش و لمس آن‌ها ثبت می‌شود.
+🔄 با بازگشت به لابی مسابقات، وضعیت بازیکنان به‌روز می‌شود.
+</fa-IR>
+
+<si-LK>
+📬 Analytics සඳහා අවසර දී ඇති විට පුෂ් දැනුම්දීම් ලැබීම සහ ඒවා තට්ටු කිරීම සටහන් කෙරේ.
+🔄 තරගාවලි ලොබියට ආපසු පැමිණෙන විට ක්‍රීඩක තත්ත්ව යාවත්කාලීන වේ.
+</si-LK>
+
+<sw>
+📬 Tumeongeza ufuatiliaji wa kupokea na kugusa arifa zinazotumwa wakati Analytics imeruhusiwa.
+🔄 Hali za wachezaji husasishwa unaporudi kwenye ukumbi wa mashindano.
+</sw>
+
+<so>
+📬 Marka Analytics la oggolaado, waxaa la diiwaangeliyaa helitaanka ogeysiisyada push iyo taabashadooda.
+🔄 Xaaladda ciyaartoyda waa la cusboonaysiiyaa marka lagu soo noqdo qolka tartanka.
+</so>
+
+<mg>
+📬 Voarakitra ny fandraisana sy ny fanindriana fampandrenesana push rehefa avela ny Analytics.
+🔄 Havaozina ny satan'ny mpilalao rehefa miverina ao amin'ny efitra fiandrasana ny fifaninanana.
+</mg>

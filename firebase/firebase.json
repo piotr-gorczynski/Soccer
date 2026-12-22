@@ -128,6 +128,11 @@
       "runtime": "nodejs22"
     },
     {
+      "source": "functions/push-observability",
+      "codebase": "push-observability",
+      "runtime": "nodejs22"
+    },
+    {
       "source": "functions/global-tournament-automation",
       "codebase": "global-tournament-automation",
       "runtime": "nodejs22"

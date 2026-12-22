@@ -142,6 +142,9 @@ public class ConsentUtils {
     }
 
     private static void refreshClients(Context ctx) {
+        if (!AnalyticsRuntime.hasCurrentConsentInfo() || !isAnalyticsAllowed(ctx)) {
+            try { PushTelemetry.clear(ctx); } catch (RuntimeException ignored) { }
+        }
         AnalyticsUserIdentity.sync(ctx);
         if (ctx.getApplicationContext() instanceof SoccerApp app && app.getAnalyticsManager() != null)
             app.getAnalyticsManager().refreshAnalytics();
