@@ -1,9 +1,11 @@
 <en-GB>
 📬 Added tracking of push notification receipt and taps when Analytics is allowed.
 🔄 Player statuses refresh when returning to the tournament lobby.
+⏳ New game invitations are valid for 3 minutes.
 </en-GB>
 
 <bn-BD>
 📬 Analytics-এর অনুমতি থাকলে পুশ বিজ্ঞপ্তি পাওয়া ও তাতে ট্যাপ করার তথ্য রেকর্ড করা হয়।
 🔄 টুর্নামেন্ট লবিতে ফিরে এলে খেলোয়াড়দের স্ট্যাটাস আপডেট হয়।
+⏳ ম্যাচ খেলার নতুন আমন্ত্রণ ৩ মিনিট পর্যন্ত কার্যকর থাকে।
 </bn-BD>
