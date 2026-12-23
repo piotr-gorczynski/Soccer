@@ -106,13 +106,13 @@ test('unavailable accounts and individual player blocks keep separate existing r
   await assert.rejects(f.api.create({ toUid: 'b' }, context('a')), reason('player_blocked'));
 });
 
-test('create, inspect and accept initialize one match and five-minute invitation', async () => {
+test('create, inspect and accept initialize one match and three-minute invitation', async () => {
   const f = fixture();
   const created = await f.api.create(data, context('a'));
   const invite = f.records.get('invitations/' + created.inviteId);
-  assert.equal(invite.expireAt.toMillis() - invite.createdAt.toMillis(), 300000);
+  assert.equal(invite.expireAt.toMillis() - invite.createdAt.toMillis(), 180000);
   const status = await f.api.inspect({ invitationId: created.inviteId }, context('a'));
-  assert.equal(status.isSender, true); assert.equal(status.expireAtMs, 1300000);
+  assert.equal(status.isSender, true); assert.equal(status.expireAtMs, 1180000);
   const accepted = await f.api.accept({ invitationId: created.inviteId }, context('b'));
   assert.equal(accepted.matchPath, data.matchPath);
   assert.equal(f.records.get(data.matchPath).status, 'active');
@@ -160,11 +160,32 @@ test('duplicate acceptance is idempotent and preserves game state', async () => 
 test('premature expiry is rejected; expiry and acceptance use server clock', async () => {
   const f = fixture(), created = await f.api.create(data, context('a'));
   await assert.rejects(f.api.expire({ invitationId: created.inviteId }, context('a')), reason('not_expired'));
-  f.advance(300000);
+  f.advance(179999);
+  await assert.rejects(f.api.expire({ invitationId: created.inviteId }, context('a')), reason('not_expired'));
+  f.advance(1);
   await assert.rejects(f.api.accept({ invitationId: created.inviteId }, context('b')), reason('invitation_expired'));
   await f.api.expire({ invitationId: created.inviteId }, context('a'));
   await f.api.expire({ invitationId: created.inviteId }, context('b'));
   assert.equal(f.records.get('invitations/' + created.inviteId).status, 'expired');
+});
+
+test('friendly and tournament invitations both last three minutes and accept until the boundary', async () => {
+  for (const request of [{ toUid: 'b' }, data]) {
+    const f = fixture(), created = await f.api.create(request, context('a'));
+    const invite = f.records.get('invitations/' + created.inviteId);
+    assert.equal(invite.expireAt.toMillis() - invite.createdAt.toMillis(), 180000);
+    f.advance(179999);
+    assert.ok((await f.api.accept({ invitationId: created.inviteId }, context('b'))).matchPath);
+  }
+});
+
+test('existing five-minute invitations retain their stored server deadline', async () => {
+  const f = fixture(), created = await f.api.create(data, context('a'));
+  const invite = f.records.get('invitations/' + created.inviteId);
+  invite.expireAt = { toMillis: () => 1300000 };
+  f.advance(180001);
+  await assert.rejects(f.api.expire({ invitationId: created.inviteId }, context('a')), reason('not_expired'));
+  assert.ok((await f.api.accept({ invitationId: created.inviteId }, context('b'))).matchPath);
 });
 
 test('accept/cancel races preserve the winner of the serialized transition', async () => {

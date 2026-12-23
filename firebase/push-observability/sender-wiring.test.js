@@ -30,7 +30,7 @@ test('invite sender retains expiry/routing and uses tracked recipient/logical in
     ref:{get:async()=>f.snap({status:'pending',expireAt:{toMillis:()=>Date.now()+300000}})}},{params:{inviteId:'inv'}});
   assert.equal(f.calls.length,1);const call=f.calls[0];
   assert.equal(call.uid,'u');assert.equal(call.kind,'invite');assert.equal(call.key,'inv');assert.equal(call.tournamentId,'cup');
-  assert.equal(call.message.data.inviteId,'inv');assert.ok(call.message.android.ttl>0);assert.ok(call.message.android.ttl<=300000);
+  assert.equal(call.message.data.inviteId,'inv');assert.ok(call.message.android.ttl>0);assert.ok(call.message.android.ttl<=180000);
 });
 test('tournament start sender retains localized data-only payload and tracks each participant',async()=>{
   const f=load('start-tournament','sendNotificationsToParticipants');

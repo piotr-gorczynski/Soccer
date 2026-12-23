@@ -1,8 +1,8 @@
 {
-  "name": "🎆 Midnight Madness Cup",
+  "name": "❄️ January Tactical Snowbowl",
   "maxParticipants": 10,
-  "registrationDeadline": "2026-12-19T22:59:00Z",
-  "matchesDeadline": "2027-01-02T22:59:00Z",
+  "registrationDeadline": "2026-12-31T22:59:00Z",
+  "matchesDeadline": "2027-01-07T22:59:00Z",
   "regulationVersion": "2026-12-22",
   "visibleInFlavours": ["global"]
 }

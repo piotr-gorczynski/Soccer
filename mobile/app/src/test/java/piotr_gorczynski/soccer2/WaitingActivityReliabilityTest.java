@@ -87,7 +87,7 @@ public class WaitingActivityReliabilityTest {
     private HttpsCallableResult result(String status) {
         HttpsCallableResult result = mock(HttpsCallableResult.class);
         Map<String, Object> values = new HashMap<>(Map.of("status", status, "isSender", true,
-                "expireAtMs", 300000L, "serverNowMs", 0L, "matchPath", "tournaments/cup/matches/m", "tournamentId", "cup"));
+                "expireAtMs", 180000L, "serverNowMs", 0L, "matchPath", "tournaments/cup/matches/m", "tournamentId", "cup"));
         when(result.getData()).thenReturn(values); return result;
     }
     private WaitingActivity start() {
@@ -182,7 +182,12 @@ public class WaitingActivityReliabilityTest {
     }
     @Test public void countdownExpiresUsingServerAnchor() {
         WaitingActivity activity = start();
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(301));
+        assertEquals("03:00", ((android.widget.TextView) activity.findViewById(R.id.countdown)).getText().toString());
+        // The clock boundary is tested independently; UI updates poll once per second.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(179));
+        assertFalse(activity.isFinishing());
+        verify(expireCall, never()).call(any());
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2));
         verify(expireCall).call(any()); assertTrue(activity.isFinishing());
     }
 }

@@ -19,7 +19,7 @@ Run scenarios below in order. Cancel or expire each pending invitation before cr
 ### 1. Both players online — sending and waiting (do not accept yet)
 
 - Open the tournament lobby on A and B. On A tap Invite several times quickly.
-- Expect immediate blocking sending overlay, disabled relevant controls and exactly one created pending invitation. A opens one waiting screen showing B and a countdown near05:00.
+- Expect immediate blocking sending overlay, disabled relevant controls and exactly one created pending invitation. A opens one waiting screen showing B and a countdown near03:00.
 - B should see the incoming invitation. A creation success alone is not delivery confirmation.
 - Press Home on A, wait10 seconds and reopen the app. Expect the same invitation and reduced countdown, not another invitation or automatic cancellation.
 - Rotate/recreate A's Activity where supported (UI is portrait), then background/foreground again. Expect the same pending invitation.
@@ -36,13 +36,13 @@ Run scenarios below in order. Cancel or expire each pending invitation before cr
 ### 3. B ordinarily closed and offline
 
 - Close B normally (leave/remove the task; do not force-stop initially). A sends a fresh invitation. Expect sending/waiting to work; offline/unknown opponent gets an explanation and Invite stays visible where backend rules permit.
-- Open B within five minutes and inspect incoming invitations; delivery timing depends on Android/FCM. Do not accept in this round; A cancels.
-- Put B in airplane mode, send another invitation from A, wait30 seconds and reconnect B. Open the notification/list within five minutes. Expect the still-valid invitation and server-based remaining time. Cancel from A.
+- Open B within three minutes and inspect incoming invitations; delivery timing depends on Android/FCM. Do not accept in this round; A cancels.
+- Put B in airplane mode, send another invitation from A, wait30 seconds and reconnect B. Open the notification/list within three minutes. Expect the still-valid invitation and server-based remaining time. Cancel from A.
 - Optional force-stop control:force-stop B, send a fresh invitation, then manually launch B. Do not require push delivery while force-stopped. Confirm backend invitation/list recovery is still safe. Cancel from A.
 
 ### 4. Expiry and incorrect device time
 
-- Send a fresh invitation while B remains offline. Do not cancel. Wait more than five minutes.
+- Send a fresh invitation while B remains offline. Do not cancel. Wait more than three minutes.
 - A must leave waiting or report expired after server confirmation; the server must reject acceptance. Bring B online and tap any retained old notification:expired/unavailable, no game.
 - In a separate fresh round, temporarily set A's wall clock ahead/behind (restore automatic time afterwards). Countdown uses server/elapsed time; no premature backend expiry. Do not accept during this control; cancel it. A large clock error can itself prevent TLS/authentication, which is not an invitation-expiry result.
 
