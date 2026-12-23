@@ -1,99 +1,119 @@
 <en-GB>
 📬 Added tracking of push notification receipt and taps when Analytics is allowed.
 🔄 Player statuses refresh when returning to the tournament lobby.
+⏳ New game invitations are valid for 3 minutes.
 </en-GB>
 
 <pl-PL>
 📬 Dodano śledzenie odbioru powiadomień push i kliknięć za zgodą na Analytics.
 🔄 Statusy graczy odświeżają się po powrocie do lobby turnieju.
+⏳ Nowe zaproszenia do meczu są ważne przez 3 minuty.
 </pl-PL>
 
 <de-DE>
 📬 Empfang und Antippen von Push-Benachrichtigungen werden mit Analytics-Einwilligung erfasst.
 🔄 Spielerstatus werden bei der Rückkehr zur Turnierlobby aktualisiert.
+⏳ Neue Spieleinladungen sind 3 Minuten gültig.
 </de-DE>
 
 <fr-FR>
 📬 Ajout du suivi de la réception des notifications push et des appuis, avec votre consentement à Analytics.
 🔄 Le statut des joueurs est actualisé au retour dans le salon du tournoi.
+⏳ Les nouvelles invitations à jouer sont valables 3 minutes.
 </fr-FR>
 
 <es-ES>
 📬 Se registra la recepción de notificaciones push y los toques cuando se permite Analytics.
 🔄 Los estados de los jugadores se actualizan al volver a la sala del torneo.
+⏳ Las nuevas invitaciones para jugar son válidas durante 3 minutos.
 </es-ES>
 
 <ur>
 📬 Analytics کی اجازت ہونے پر پش اطلاعات کی وصولی اور ان پر ٹیپ کو ریکارڈ کیا جاتا ہے۔
 🔄 ٹورنامنٹ لابی میں واپس آنے پر کھلاڑیوں کی حیثیت تازہ ہو جاتی ہے۔
+⏳ کھیل کے نئے دعوت نامے 3 منٹ تک کارآمد رہتے ہیں۔
 </ur>
 
 <bn-BD>
 📬 Analytics-এর অনুমতি থাকলে পুশ বিজ্ঞপ্তি পাওয়া ও তাতে ট্যাপ করার তথ্য রেকর্ড করা হয়।
 🔄 টুর্নামেন্ট লবিতে ফিরে এলে খেলোয়াড়দের স্ট্যাটাস আপডেট হয়।
+⏳ ম্যাচ খেলার নতুন আমন্ত্রণ ৩ মিনিট পর্যন্ত কার্যকর থাকে।
 </bn-BD>
 
 <ne-NP>
 📬 Analytics को अनुमति हुँदा पुश सूचना प्राप्त भएको र ट्याप गरिएको विवरण रेकर्ड गरिन्छ।
 🔄 प्रतियोगिताको लबीमा फर्किँदा खेलाडीहरूको स्थिति अद्यावधिक हुन्छ।
+⏳ खेलका नयाँ निमन्त्रणाहरू ३ मिनेटसम्म मान्य हुन्छन्।
 </ne-NP>
 
 <hi-IN>
 📬 Analytics की अनुमति होने पर पुश सूचनाएँ मिलने और उन पर टैप करने का रिकॉर्ड रखा जाता है।
 🔄 टूर्नामेंट लॉबी में लौटने पर खिलाड़ियों की स्थिति अपडेट होती है।
+⏳ मैच खेलने के नए निमंत्रण 3 मिनट तक मान्य रहते हैं।
 </hi-IN>
 
 <am>
 📬 Analytics ሲፈቀድ የፑሽ ማሳወቂያዎች መድረስና መነካት ይመዘገባል።
 🔄 ወደ ውድድሩ መጠበቂያ ሲመለሱ የተጫዋቾች ሁኔታ ይዘምናል።
+⏳ አዲስ የጨዋታ ግብዣዎች ለ3 ደቂቃዎች የሚቆዩ ናቸው።
 </am>
 
 <ar>
 📬 أضفنا تتبّع استلام الإشعارات الفورية والنقر عليها عند السماح بخدمة Analytics.
 🔄 تُحدَّث حالات اللاعبين عند العودة إلى ردهة البطولة.
+⏳ دعوات اللعب الجديدة صالحة لمدة 3 دقائق.
 </ar>
 
 <my-MM>
 📬 Analytics ကို ခွင့်ပြုထားလျှင် ပုရှ်အသိပေးချက် လက်ခံရရှိမှုနှင့် နှိပ်မှုကို မှတ်တမ်းတင်ပါသည်။
 🔄 ပြိုင်ပွဲလော်ဘီသို့ ပြန်လာချိန်တွင် ကစားသမားများ၏ အခြေအနေကို အပ်ဒိတ်လုပ်ပါသည်။
+⏳ ဂိမ်းဖိတ်ခေါ်ချက်အသစ်များသည် ၃ မိနစ်အထိ အကျုံးဝင်ပါသည်။
 </my-MM>
 
 <km-KH>
 📬 កត់ត្រាការទទួល និងការចុចលើការជូនដំណឹងរុញ នៅពេលអនុញ្ញាត Analytics។
 🔄 ស្ថានភាពអ្នកលេងត្រូវបានធ្វើបច្ចុប្បន្នភាព ពេលត្រឡប់ទៅបន្ទប់រង់ចាំការប្រកួត។
+⏳ ការអញ្ជើញលេងថ្មីមានសុពលភាពរយៈពេល ៣ នាទី។
 </km-KH>
 
 <lo-LA>
 📬 ບັນທຶກການຮັບ ແລະການແຕະແຈ້ງເຕືອນແບບພຸຊ ເມື່ອອະນຸຍາດ Analytics.
 🔄 ອັບເດດສະຖານະຜູ້ຫຼິ້ນເມື່ອກັບເຂົ້າຫ້ອງລໍຖ້າການແຂ່ງຂັນ.
+⏳ ຄຳເຊີນຫຼິ້ນເກມໃໝ່ມີອາຍຸ 3 ນາທີ.
 </lo-LA>
 
 <mn-MN>
 📬 Analytics зөвшөөрсөн үед түлхэх мэдэгдэл хүлээн авсан болон товшсон үйлдлийг бүртгэнэ.
 🔄 Тэмцээний хүлээлгийн өрөөнд буцаж ороход тоглогчдын төлөв шинэчлэгдэнэ.
+⏳ Тоглох шинэ урилга 3 минутын хугацаанд хүчинтэй.
 </mn-MN>
 
 <fa-IR>
 📬 با اجازهٔ Analytics، دریافت اعلان‌های پوش و لمس آن‌ها ثبت می‌شود.
 🔄 با بازگشت به لابی مسابقات، وضعیت بازیکنان به‌روز می‌شود.
+⏳ دعوت‌های جدید بازی به مدت ۳ دقیقه معتبر هستند.
 </fa-IR>
 
 <si-LK>
 📬 Analytics සඳහා අවසර දී ඇති විට පුෂ් දැනුම්දීම් ලැබීම සහ ඒවා තට්ටු කිරීම සටහන් කෙරේ.
 🔄 තරගාවලි ලොබියට ආපසු පැමිණෙන විට ක්‍රීඩක තත්ත්ව යාවත්කාලීන වේ.
+⏳ නව ක්‍රීඩා ආරාධනා මිනිත්තු 3ක් සඳහා වලංගු වේ.
 </si-LK>
 
 <sw>
 📬 Tumeongeza ufuatiliaji wa kupokea na kugusa arifa zinazotumwa wakati Analytics imeruhusiwa.
 🔄 Hali za wachezaji husasishwa unaporudi kwenye ukumbi wa mashindano.
+⏳ Mialiko mipya ya kucheza ni halali kwa dakika 3.
 </sw>
 
 <so>
 📬 Marka Analytics la oggolaado, waxaa la diiwaangeliyaa helitaanka ogeysiisyada push iyo taabashadooda.
 🔄 Xaaladda ciyaartoyda waa la cusboonaysiiyaa marka lagu soo noqdo qolka tartanka.
+⏳ Martiqaadyada cusub ee ciyaartu waxay shaqaynayaan 3 daqiiqo.
 </so>
 
 <mg>
 📬 Voarakitra ny fandraisana sy ny fanindriana fampandrenesana push rehefa avela ny Analytics.
 🔄 Havaozina ny satan'ny mpilalao rehefa miverina ao amin'ny efitra fiandrasana ny fifaninanana.
+⏳ Manan-kery mandritra ny 3 minitra ny fanasana hilalao vaovao.
 </mg>
