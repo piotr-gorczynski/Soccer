@@ -1,0 +1,7 @@
+<en-GB>
+⏳ New game invitations are valid for 3 minutes.
+</en-GB>
+
+<bn-BD>
+⏳ ম্যাচ খেলার নতুন আমন্ত্রণ ৩ মিনিট পর্যন্ত কার্যকর থাকে।
+</bn-BD>

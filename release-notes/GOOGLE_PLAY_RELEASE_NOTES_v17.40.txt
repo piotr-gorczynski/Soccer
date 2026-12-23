@@ -1,0 +1,79 @@
+<en-GB>
+⏳ New game invitations are valid for 3 minutes.
+</en-GB>
+
+<pl-PL>
+⏳ Nowe zaproszenia do meczu są ważne przez 3 minuty.
+</pl-PL>
+
+<de-DE>
+⏳ Neue Spieleinladungen sind 3 Minuten gültig.
+</de-DE>
+
+<fr-FR>
+⏳ Les nouvelles invitations à jouer sont valables 3 minutes.
+</fr-FR>
+
+<es-ES>
+⏳ Las nuevas invitaciones para jugar son válidas durante 3 minutos.
+</es-ES>
+
+<ur>
+⏳ کھیل کے نئے دعوت نامے 3 منٹ تک کارآمد رہتے ہیں۔
+</ur>
+
+<bn-BD>
+⏳ ম্যাচ খেলার নতুন আমন্ত্রণ ৩ মিনিট পর্যন্ত কার্যকর থাকে।
+</bn-BD>
+
+<ne-NP>
+⏳ खेलका नयाँ निमन्त्रणाहरू ३ मिनेटसम्म मान्य हुन्छन्।
+</ne-NP>
+
+<hi-IN>
+⏳ मैच खेलने के नए निमंत्रण 3 मिनट तक मान्य रहते हैं।
+</hi-IN>
+
+<am>
+⏳ አዲስ የጨዋታ ግብዣዎች ለ3 ደቂቃዎች የሚቆዩ ናቸው።
+</am>
+
+<ar>
+⏳ دعوات اللعب الجديدة صالحة لمدة 3 دقائق.
+</ar>
+
+<my-MM>
+⏳ ဂိမ်းဖိတ်ခေါ်ချက်အသစ်များသည် ၃ မိနစ်အထိ အကျုံးဝင်ပါသည်။
+</my-MM>
+
+<km-KH>
+⏳ ការអញ្ជើញលេងថ្មីមានសុពលភាពរយៈពេល ៣ នាទី។
+</km-KH>
+
+<lo-LA>
+⏳ ຄຳເຊີນຫຼິ້ນເກມໃໝ່ມີອາຍຸ 3 ນາທີ.
+</lo-LA>
+
+<mn-MN>
+⏳ Тоглох шинэ урилга 3 минутын хугацаанд хүчинтэй.
+</mn-MN>
+
+<fa-IR>
+⏳ دعوت‌های جدید بازی به مدت ۳ دقیقه معتبر هستند.
+</fa-IR>
+
+<si-LK>
+⏳ නව ක්‍රීඩා ආරාධනා මිනිත්තු 3ක් සඳහා වලංගු වේ.
+</si-LK>
+
+<sw>
+⏳ Mialiko mipya ya kucheza ni halali kwa dakika 3.
+</sw>
+
+<so>
+⏳ Martiqaadyada cusub ee ciyaartu waxay shaqaynayaan 3 daqiiqo.
+</so>
+
+<mg>
+⏳ Manan-kery mandritra ny 3 minitra ny fanasana hilalao vaovao.
+</mg>
