@@ -1,5 +1,10 @@
 # Invitation banner lifecycle fixes — DEV, 8 December 2026
 
+Historical physical-test results below used the then-current five-minute invitation
+validity. New invitations are shortened to three minutes by the later
+[23 December change](INVITATION_VALIDITY_2026-12-23.md); retain these original
+measurements as historical evidence.
+
 ## Scope and baseline
 
 Android fixes on `dev`, using the existing DEV backend deployed from `91055678`.
