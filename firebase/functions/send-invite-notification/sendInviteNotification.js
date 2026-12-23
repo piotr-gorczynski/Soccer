@@ -3,6 +3,7 @@ const { initializeApp } = require("firebase-admin/app");
 const { FieldValue, getFirestore } = require("firebase-admin/firestore");
 const { getMessaging } = require("firebase-admin/messaging");
 const { getDatabase } = require("firebase-admin/database");
+const MAX_INVITATION_PUSH_TTL_MS = 3 * 60 * 1000;
 
 initializeApp();
 
@@ -128,7 +129,7 @@ exports.sendInviteNotification = functions.firestore
           title: 'Game Invitation',
           body:  `${fromNickname} invited you to play!`
         },
-        android: { priority: 'high', ttl: Math.min(300000, Math.max(0, deadline - Date.now())) }
+        android: { priority: 'high', ttl: Math.min(MAX_INVITATION_PUSH_TTL_MS, Math.max(0, deadline - Date.now())) }
       };
 
       attemptedTargetField = fcmInstallationId ? 'fcmInstallationId' : 'fcmToken';
@@ -142,7 +143,7 @@ exports.sendInviteNotification = functions.firestore
 
       // Recheck remaining lifetime after reads; FCM acceptance is not delivery.
       if (deadline <= Date.now()) return null;
-      message.android.ttl = Math.min(300000, deadline - Date.now());
+      message.android.ttl = Math.min(MAX_INVITATION_PUSH_TTL_MS, deadline - Date.now());
       const result = await sendTracked({ db, messaging, FieldValue, uid: to, kind: 'invite',
         key: inviteId, tournamentId: inviteData.tournamentId || null, message, logger: functions.logger });
       functions.logger.info('invitation_lifecycle', { stage: 'fcm_submitted', outcome: 'success', reason: 'none',

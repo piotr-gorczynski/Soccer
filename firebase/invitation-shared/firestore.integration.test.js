@@ -27,9 +27,31 @@ beforeEach(async () => {
 after(async () => { if (app) await require('firebase-admin/app').deleteApp(app); });
 
 test('real Firestore concurrent sends create one pending invite', { skip: !enabled }, async () => {
+  const before = Date.now();
   const results = await Promise.all(Array.from({ length: 5 }, () => api.create(payload, context('a'))));
   assert.equal(new Set(results.map(r => r.inviteId)).size, 1);
   assert.equal((await db.collection('invitations').get()).size, 1);
+  const invite = await db.doc('invitations/' + results[0].inviteId).get();
+  assert.ok(invite.get('expireAt').toMillis() >= before + 180000);
+  assert.ok(invite.get('expireAt').toMillis() <= Date.now() + 180000);
+});
+
+test('real Firestore rejects acceptance exactly at three minutes for friendly and tournament invites', { skip: !enabled }, async () => {
+  let time = Date.now();
+  const controlled = handlers({ db, readPresence: async () => ({ state: 'online' }),
+    Timestamp: { now: () => Timestamp.fromMillis(time), fromMillis: n => Timestamp.fromMillis(n) },
+    FieldValue: require('firebase-admin/firestore').FieldValue, HttpsError });
+  for (const data of [{ toUid: 'b' }, payload]) {
+    const created = await controlled.create(data, context('a'));
+    const ref = db.doc('invitations/' + created.inviteId);
+    assert.equal((await ref.get()).get('expireAt').toMillis(), time + 180000);
+    time += 179999;
+    await assert.rejects(controlled.expire({ invitationId: created.inviteId }, context('a')), e => e.details.reason === 'not_expired');
+    time++;
+    await assert.rejects(controlled.accept({ invitationId: created.inviteId }, context('b')), e => e.details.reason === 'invitation_expired');
+    await controlled.expire({ invitationId: created.inviteId }, context('a'));
+    assert.equal((await ref.get()).get('status'), 'expired');
+  }
 });
 test('real Firestore simultaneous acceptance creates one move and never resets an active game', { skip: !enabled }, async () => {
   const created = await api.create(payload, context('a'));

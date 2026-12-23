@@ -1,6 +1,7 @@
 'use strict';
 
 const ACTIVE = new Set(['active', 'playing']); // Read legacy alias; write only active.
+const INVITATION_VALIDITY_MS = 3 * 60 * 1000;
 const id = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(value);
 const millis = value => typeof value?.toMillis === 'function' ? value.toMillis() : NaN;
 const source = value => ['back', 'button', 'timer', 'scheduler'].includes(value) ? value : 'unknown';
@@ -89,7 +90,7 @@ function handlers({ db, Timestamp, FieldValue, HttpsError, readPresence = async 
       await notPlaying(tx, [from, to]);
       const ref = db.collection('invitations').doc();
       tx.set(ref, { from, to, tournamentId, matchPath, status: 'pending',
-        expireAt: Timestamp.fromMillis(now.toMillis() + 300000), createdAt: FieldValue.serverTimestamp() });
+        expireAt: Timestamp.fromMillis(now.toMillis() + INVITATION_VALIDITY_MS), createdAt: FieldValue.serverTimestamp() });
       // Shared participant documents serialize competing creations/acceptances,
       // including friendly invitations where no scheduled match doc exists.
       refs.forEach(user => tx.update(user, { invitationRevision: FieldValue.increment(1) }));

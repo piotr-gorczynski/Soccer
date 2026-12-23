@@ -27,6 +27,28 @@ Use this tool to create tournaments that can be:
 
 ## Usage
 
+### Current PROD creation payloads — synchronized 23 December 2026
+
+The dated files below reflect the actual creation parameters of the current PROD
+tournaments, including their original regulation IDs. Dates are stored in UTC.
+Their filenames use the registration deadline date.
+
+| File | PROD tournament ID | Status at synchronization |
+| --- | --- | --- |
+| `GLOBAL-2026-12-19-midnight-madness-cup.json` | `jyMdy03nLS11qqtahaDM` | running |
+| `GLOBAL-2026-12-24-new-year-gridiron-cup.json` | `global_next_fe870e528dd1af21cb06833ffa9dc531d861cfd3` | registering |
+| `GLOBAL-2026-12-31-january-tactical-snowbowl.json` | `global_rules_20261222_b207ab7d99408ad302f9` | registering |
+| `BD-2026-12-28-winter-victory-cup.json` | `xVwh7kSHAUx8EjMrNXaD` | registering |
+
+Winter Victory replaces the old `BD-2026-12-23-winter-victory-cup.json` filename.
+The shared `tournament-config*.json` templates also carry current names/deadlines:
+January Tactical Snowbowl for Global and Winter Victory for BD. They remain
+templates for **new** tournaments and retain `regulationVersion=2026-12-22`.
+In particular, the BD template selects the new rules, while the dated Winter
+Victory payload correctly preserves the older rules accepted for that PROD cup.
+The CLI creates a new tournament; these files do not update an existing document
+or restore participants, generated matches or automation metadata.
+
 ### Regulation versions for future tournaments
 
 The shared `tournament-config.json` and `tournament-config-bd.json` templates select

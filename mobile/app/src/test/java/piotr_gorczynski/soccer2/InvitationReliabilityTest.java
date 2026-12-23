@@ -190,12 +190,21 @@ public class InvitationReliabilityTest {
     }
     @Test public void countdownUsesServerAnchorAndElapsedTimeNotWallClock() {
         InvitationClock clock = new InvitationClock();
-        clock.synchronize(1000000, 700000, 55);
-        assertEquals(300000, clock.remaining(55));
-        assertEquals("05:00", InvitationClock.format(clock.remaining(55)));
-        assertEquals("04:59", InvitationClock.format(clock.remaining(1055)));
+        clock.synchronize(1000000, 820000, 55);
+        assertEquals(180000, clock.remaining(55));
+        assertEquals("03:00", InvitationClock.format(clock.remaining(55)));
+        assertEquals("02:59", InvitationClock.format(clock.remaining(1055)));
+        assertEquals(1, clock.remaining(180054));
+        assertEquals("00:01", InvitationClock.format(clock.remaining(180054)));
+        assertEquals(0, clock.remaining(180055));
         assertEquals(0, clock.remaining(500000));
         assertEquals("00:00", InvitationClock.format(-1000));
+    }
+    @Test public void oldPendingInvitationStillUsesItsActualServerDeadline() {
+        InvitationClock clock = new InvitationClock();
+        clock.synchronize(1000000, 700000, 55);
+        assertEquals("05:00", InvitationClock.format(clock.remaining(55)));
+        assertEquals("02:00", InvitationClock.format(clock.remaining(180055)));
     }
     @Test public void notificationIdentitiesSurviveHashCollisionsAndPreserveTermsGate() {
         Context context = ApplicationProvider.getApplicationContext();
