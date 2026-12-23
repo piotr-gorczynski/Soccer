@@ -7,10 +7,6 @@
   retain their navigation. No new consent grants or advertising conversions.
 - Refresh tournament presence subscriptions when returning to the lobby, avoiding
   stale player statuses and callbacks.
-- New friendly and tournament invitations expire after three minutes, using the
-  server deadline. Existing invitations retain their stored deadline; match clocks
-  are unchanged. The waiting layout no longer has a fixed five-minute placeholder.
-  Existing published clients already read the authoritative server deadline.
 - `push_observation` records independent `received` and `tapped` stages, after
   authenticated server validation and current Analytics/age checks. Queued work
   rechecks consent and account identity; revocation clears pending observations.
@@ -39,7 +35,7 @@
 - Public notes retain all 20 Global locales and BD en-GB/bn-BD, with emoji bullets.
 - Release preparation: both DEV Debug APKs built successfully with versionCode 77
   and names 17.39 / 17.39-BD. Locale sets match the preceding release; BD sections
-  match their Global counterparts. Longest public section is 255 UTF-16 characters,
+  match their Global counterparts. Longest public section is 191 UTF-16 characters,
   below the 500-character limit. `git diff --check` passes.
 
 ## Release and backend dependency
@@ -61,20 +57,3 @@ clients/payloads remain compatible, but complete observations need both new side
 No TEST/PROD deployment, branch promotion or Play publication is performed as part
 of this release preparation. Earlier unrelated backend changes require their own
 promotion/deployment review; this version bump does not deploy them.
-
-### Three-minute invitation follow-up — 23 December 2026
-
-- Change `5d0dcdec` and physical-test report `5a21f352` were promoted through TEST
-  (`ec19de6a`) to PROD (`16aefd64`). Existing triggers **350 → 270** succeeded in
-  both environments; deployed source files matched the respective remote commits.
-  PROD `createInvite` version 11 and `sendInviteNotification` version 13 are ACTIVE.
-- Backend rollout does not require waiting for a new Android release: verified
-  published client code uses `expireAtMs` and `serverNowMs`. Existing PROD status
-  and acceptance handlers were also checked to use the stored invitation deadline.
-- Physical DEV Global and BD checks passed on SM-A505FN and SM-A405FN: real
-  three-minute expiry, background notification routing, acceptance before expiry
-  and completed test matches. Physical checks used friendly invitations;
-  tournament deadlines and exact-boundary rejection have automated coverage.
-  See `docs/INVITATION_VALIDITY_2026-12-23.md` for evidence and limitations.
-- Public notes add a translated emoji bullet in all 20 Global locales and both BD
-  locales. Version names and versionCode remain unchanged.
