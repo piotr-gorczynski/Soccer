@@ -92,6 +92,56 @@ bundled with 240/360/390 on their next normal deployment.
   clean full suite; targeted tasks are executed separately. No unrelated fixes
   were made and no full-suite pass is claimed.
 
-Physical two-device three-minute testing remains a later DEV deployment step;
-the current manual procedure has been updated. Dated December 8 physical results
-document the earlier five-minute policy and must not be rewritten as new evidence.
+## Physical DEV verification — 23 December 2026
+
+Source: `5d0dcdec0c65e3c66c7d567f57068def875aff03`. Built both DEV debug APKs
+successfully: Global 17.39 / Bangladesh 17.39-BD, versionCode 77. Verified target
+Firebase project `soccer-dev-1744877837`. Devices: Samsung SM-A505FN (Android 11)
+and SM-A405FN (Android 9). Only DEV accounts and the deployed DEV backend were used.
+
+| Physical scenario | Global | Bangladesh |
+| --- | --- | --- |
+| Send friendly invitation through the normal UI | PASS | PASS |
+| Server deadline approximately 180 seconds after committed creation | PASS: 179,700 ms | PASS: 179,565 ms |
+| Sender countdown follows server deadline | PASS: 02:47, then 01:03 | PASS: 02:57, 01:52, 00:37 |
+| Push visible with recipient app backgrounded using Home | PASS, SM-A405FN | PASS, SM-A505FN |
+| Notification tap opens the correct pending invitation/countdown | PASS | PASS |
+| Wait the actual three minutes without editing deadline or system clock | PASS | PASS |
+| Expiry removes Accept; recipient shows expired; sender leaves waiting | PASS | PASS |
+| Firestore invitation becomes expired without creating a match | PASS | PASS |
+| New invitation accepted before deadline; game opens on both phones | PASS: accepted after 24.689 s | PASS: accepted after 3.875 s |
+| Accepted test match finished through normal UI forfeit | PASS: completed | PASS: completed |
+| Explicit cancellation of a fresh invitation | Not repeated | PASS: cancelled, removed from pending list |
+
+Actual expiry deadlines were 11:02:17.857 UTC (Global) and 11:14:01.888 UTC (BD).
+The small difference from exactly 180,000 ms above is expected: `expireAt` is
+calculated before the Firestore server timestamp used by `createdAt` commits.
+No expiry field or device clock was shortened to accelerate these physical tests.
+Global background/foreground also preserved the same outgoing invitation and
+reduced countdown; it did not restart or cancel it. Sent counters refreshed after
+expiry (1 sent) and BD cancellation (3 sent, 1 accepted).
+
+FCM accepted all five submissions. Global's background test additionally recorded
+client receipt and tap acknowledgements. On SM-A505FN the BD install started
+without an authenticated session, so a new anonymous DEV account was created via
+the normal Terms/nickname flow. Optional Analytics consent was declined; push was
+visibly delivered and tapped, while receipt/tap telemetry remained absent. These
+are separate observations: FCM acceptance alone was not treated as device delivery.
+Existing consent choices on the other restored sessions were left unchanged.
+
+Both phones are left with BD DEV installed. Global DEV was removed with Android's
+keep-data option while switching market flavours. The temporary USB keep-awake
+setting was restored to its original value (0) on both phones. Production data,
+TEST/PROD deployments and application versions were not changed during testing.
+
+Scope limitation: these new physical checks exercised **friendly** invitations.
+Tournament-specific three-minute creation and exact-boundary acceptance rejection
+are covered by the automated tests above, not claimed as new physical tournament
+verification. Network-loss, incorrect-clock and process-kill scenarios were not
+repeated in this pass. Dated December 8 physical results remain evidence of the
+earlier five-minute policy, not of this change.
+
+Two unrelated observations were not changed: immediately returning before an
+asynchronous Add Friend request finished showed the old friend list until reopened;
+the focused status for a previously tapped expired invitation remained above newer
+rows until another notification was opened. Neither prevented the TTL tests.
