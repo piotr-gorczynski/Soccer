@@ -1,5 +1,19 @@
 # PROD acquisition campaign monitoring
 
+## BD Everywhere early checkpoint — 28 December 2026
+
+[Read-only production follow-up](BD_EVERYWHERE_FOLLOWUP_2026-12-28.md): BQ ends
+27 December, GA4 has incomplete 28 December data. Treat 27–28 December as the
+activation transition, not a clean post-change cohort. Pre-change 20–26 December
+BD first_open: 54/56 both storage signals Yes; transition 27 December: 4/4.
+For Bangladesh-country traffic these are 41/42 and 4/4. Exact BD campaign session
+attribution existed before activation (three first_open) and on 27 December (two).
+Today's GA4 has two first_open, one explicitly associated with campaign 24360439893.
+No causal uplift or Ads conversion-import success is established. BQ does not
+expose ad_user_data/ad_personalization; known test identities were not joined in
+this aggregate checkpoint. GA4/BQ 27 December attribution differs and needs recheck.
+See the report for scope, version detail and remaining verification.
+
 ## Current baseline — owner changes on 6 December 2026
 
 This section supersedes the older active-campaign table below. Verified read-only
