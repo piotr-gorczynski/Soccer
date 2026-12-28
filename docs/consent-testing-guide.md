@@ -1,5 +1,10 @@
 # ConsentUtils Enhanced Framework - Testing Guide
 
+> Historical guide: the legacy fallback examples below do not describe the current
+> four-purpose policy. In particular NOT_REQUIRED is **not** an advertiser consent
+> grant. Use [the current policy](firebase-analytics-consent.md) and
+> [24 December SDK verification](DEV_CONSENT_INVESTIGATION_2026-12-24.md).
+
 ## Current real-device verification — PASS (2026-10-11)
 
 The user verified `piotr_gorczynski.soccer2.bd` after enabling **Consent mode for

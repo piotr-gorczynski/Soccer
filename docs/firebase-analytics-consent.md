@@ -1,5 +1,58 @@
 # Firebase Analytics consent lifecycle — Global and Bangladesh
 
+## Production BD activation and retained-refusal check — 28 December2026
+
+The owner accepted English-only and authorized Everywhere for production BD.
+[Activation/read-back and final device evidence](BD_UMP_PROD_ACTIVATION_2026-12-28.md).
+Global retains its previous scope/content/settings. The final SM-A505FN DEV test
+uses the production BD AdMob App ID with Firebase DEV; cold-start UMP refresh
+succeeded at11:56Z without any reset/choice change. Existing2224/TCF refusal
+remained: SDK Analytics/ad storage denied, DMA denied, `_npa=1`, collection=false.
+SDK initialization occurred disabled; no app-instance ID/event sending while
+denied was reported. This verifies the tested returning refusal, not all devices
+or Google Ads attribution. No Android/backend deployment is needed for targeting.
+
+## BD Everywhere prototype — 27 December 2026
+
+Later same-day follow-up passed through free BBVPN Dhaka with independently
+checked **BD** egress and UMP geography0: actual first-launch form, first-page
+refusal D/D/D/D, acceptance G/G/G/G, restart persistence, withdrawal D/D/D/D and
+denied restart. SDK logs and country-only screenshots are recorded in the report
+below. VPN disconnected afterward. This is a VPN result, not a physical local
+carrier or Google Ads attribution verification. PROD/Global settings unchanged.
+
+[Isolated test message and physical SDK results](BD_UMP_EVERYWHERE_DEV_2026-12-27.md).
+DEV and PROD currently share market-level AdMob IDs, so the prototype uses a new
+unlisted DEV-only AdMob App ID in a temporary local debug artifact. No production
+or Global settings were changed. Four-signal accept/refuse/withdraw/restart passed
+on the actual current network (gdprApplies=1). Genuine non-EEA delivery is pending;
+debug NOT_EEA/OTHER suppresses messaging and cannot certify Everywhere delivery.
+The first-page refusal initially lagged publication, then appeared and passed
+with all four denials at20:07; granular refusal/withdrawal also worked. Bengali
+is absent from the European-message language list.
+
+## New DEV checkpoint — 24 December 2026
+
+[Controlled investigation and actual SDK evidence](DEV_CONSENT_INVESTIGATION_2026-12-24.md).
+BD fresh simulated non-EEA returns NOT_REQUIRED/3334: storage granted, advertiser
+data and personalization denied. AdMob message targeting is EEA/UK/Switzerland;
+advertising Consent Mode ON, Analytics purposes OFF, both packages selected.
+This is not a real Bangladesh-region test or proof of Ads conversion attribution.
+
+**Correction to earlier startup claims below:** normal BD DEV with a previously
+enabled/accepted state initialized Measurement after an offline UMP refresh failure,
+despite no AnalyticsRuntime authorization marker. MobileAds also initialized.
+Application-level gating alone is not proof of no SDK collection initialization.
+No refusal override or network delivery was observed. Global reproduced the same
+offline startup on26 December; the exact internal SDK caller remains untraced.
+
+EEA reject/accept/withdraw/restart were reverified with SDK logs in BD. Global adult
+physical testing completed26 December: fresh/returning non-EEA G/G/D/D, EEA
+acceptance G/G/G/G, withdrawal/restart and refusal-to-non-EEA D/D/D/D. Initial
+fresh-data Global refusal and physical restricted-age transitions remain unverified
+in this run; age coverage is automated. Focused regression
+BD35 pass/8 flavour skips, Global43 pass. No production fix/configuration deployed.
+
 ## Final physical checkpoint — 13 December 2026 evening
 
 Bangladesh DEV72→74 local debug migration on SM-A505FN retained owner-granted
