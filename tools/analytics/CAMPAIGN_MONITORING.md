@@ -361,5 +361,231 @@ Play values, not independent DER retrieval or verification of new quantum keys.
 Historical errors remain low-priority monitoring with unknown test operator;
 the actual signer of the two historical installations is still unavailable.
 
+## Weekly checkpoint — 24 December 2026
+
+Owner confirmed both 17.40 / 17.40-BD (78) are now PROD. GA4 first observations
+are on 23 December: transition day, first full calendar day is 24 December;
+do not treat the whole 17–23 December week as code 78 exposure. Exact Play
+publication times were not independently established.
+
+Read-only results: [weekly report](CAMPAIGN_ANALYSIS_2026-12-24.md).
+Ads/GA4/logs cover 17–23 December; BQ has daily tables only through 22 December,
+with a final HTTP 404 check for the 23 December table. No intraday table exists.
+
+- Live Ads Global: 9.13 PLN, 191 installation conversions, CPI 0.0478 PLN;
+  15 first_win, six login_success, eight tournament_join_success All conv.
+- Live Ads BD: 7.22 PLN, 77 installations, CPI 0.0938 PLN; no reported own-app
+  first_open/win/login/join conversions. The attachment's zero cost on conversion
+  segments is not zero campaign spend. Account total 16.36 PLN differs from the
+  sum of rounded campaign costs by one grosz.
+- Both campaigns Enabled/Eligible, 1 PLN/day each. Global's Bangladesh exclusion
+  independently rechecked in its location panel; settings closed without saving.
+  Three BD first_open All conv. remain credited to Global: unresolved cross-app
+  attribution anomaly, not proof of geographic targeting leakage.
+- BQ 17–22 December after known owner/reviewer exclusions: Global new cohort
+  63 devices, 55 first completions, 14 first wins, seven successful joiners;
+  BD 40, 27, four and one. These are milestones after first_open, not necessarily
+  one mandatory sequence. Raw/sensitivity views retained; no blanket manual-install
+  or emulator exclusion. Known-owner/reviewer removal affects 494 week events.
+- D1 for 17–21 December cohorts: Global 8/57 (14.0%), BD 2/32 (6.25%). Mature
+  D7 for 10–15 December cohorts: Global 4/67 (6.0%), BD 0/15. Current-week D7
+  is not mature; small, identifiable cohorts do not measure all unconsented users.
+- Newer BD consented first_open identities are now present; correct BD session
+  campaign is seen on three 17.38-BD first_open, one first_win and two join events
+  from one device. This still does not establish imported Ads action attribution.
+- Crashlytics, both packages/all issue states/Crashes, 17–23 December UTC: no issues,
+  crash-free users/sessions displayed 100%. GA4/BQ app_exception also absent.
+  Code 78 adoption is too small/new for a long-term stability conclusion.
+- Backend has three ERROR entries rejecting invalid GET requests to checknickname;
+  other warnings are related HTTP400 and missing X-Secret-Key requests. No new
+  unhandled runtime/match-flow crash or 5xx outage identified in this inspection.
+- Two additional 17.38-BD INVALID_CERT_HASH events on 19 December are from two
+  US/en-us/Android11/manual_install installations with matching 33-event journey
+  compositions. Model is unavailable; operator/test origin is not confirmed.
+  They remain in primary statistics. No confirmed external Google Play case,
+  no certificate modification, no blanket test exclusion.
+- Firestore: 30 invitations, 22 expired/five cancelled/three accepted; 27 involve
+  the owner. Three independent-player invitations are two cancelled/one expired.
+  Two completed running Global fixtures both involve the owner, so no independent
+  accepted-player pair is demonstrated by these records.
+- Current BD Winter Victory Cup: two participants, including reviewer john; only
+  Player98TXYP is outside the known test/reviewer set and has a stored push target.
+  Registration ends 28 December 23:59:59 Bangladesh. Global future cups have ten
+  and six participants (nine and five outside the known owner/reviewer set).
+
+Recommendation: keep low-budget Global acquisition, do not increase BD spend yet;
+prioritize the BD Ads attribution gap, early play/win drop-off and actual match
+coordination. No campaign, backend, production data, deadline or notification changes.
+
 [Recalculated metrics and repair evidence](BD_SUSPECTED_TEST_SENSITIVITY_2026-12-15.md)
 [Aggregate results, both scenarios](BD_SUSPECTED_TEST_SENSITIVITY_2026-12-15.json)
+
+## BD attribution root-cause follow-up — 24 December 2026
+
+Read-only configuration and journey audit:
+[full comparison and evidence](BD_ADS_ATTRIBUTION_INVESTIGATION_2026-12-24.md).
+No campaigns, conversion actions, consent policies, production data or code changed.
+
+- Confirmed correct campaign packages, actual mobile-app associations for all four
+  Firebase conversion actions per app, Firebase PROD app IDs and GA4 streams.
+  Both campaigns explicitly optimize their own Google Play installation action.
+  Quality actions remain Secondary / Every / 90 days; first_open Secondary / One /
+  30 days. All are enabled, created before the observation period. Awaiting
+  conversions is not rejection or absence of import.
+- Auto-tagging is enabled. Property 503154947 is linked to Ads customer 6159481090;
+  all four key events are configured. Formal Ads conversion-tracking customer/MCC
+  ownership and low-level campaign goal resources remain unverified via API.
+- **New confirmed diagnostic difference:** GA4 Global consent stream Excellent;
+  BD Urgent, specifically ad_user_data needs attention, with a zero-consent warning
+  also outside EEA. Both storage signals can be Yes while advertiser-data consent
+  remains denied. Shared code has storage-only NOT_REQUIRED fallback and denied
+  advertiser defaults unless supported explicit UMP choices update them.
+  This is a credible contributor, not proof of each historical user's four states
+  or a complete explanation of the cross-app anomaly. Do not blanket-grant consent.
+- Ads' separate Consent Mode diagnostic is Excellent for EEA and lists both apps
+  as sending consented data; BD EEA row is 100%, dated 23 December. Its regional
+  scope does not resolve the Bangladesh-region warning. GA4 automatic consent
+  labelling is No for both apps; no setting was saved.
+- Another confirmed difference: only Global has a GA4 Google Play product link.
+  Firebase reports 1/2 apps linked; BD shows No matching Google Play app. This
+  purchase/subscription integration is not a proven cause of missing first_open,
+  win, login or join attribution. Investigate matching/permissions separately.
+- Conversion-time account totals for 17–23 December: Global first_open 45,
+  first_win 17, login 7, join 9; BD first_open 4, win/login/join0. Date semantics matter
+  but do not eliminate missing BD quality conversions. These are account totals;
+  the four BD first_opens were not allocated to campaigns on that time basis.
+  Interaction-date reporting still shows three BD first_open under Global.
+- BQ still ends at 22 December. Among consented Play installs outside known
+  owner/reviewer identities, 17–22 December: Global 63 first_opens, 56 exact Global
+  campaign matches; BD 37, three exact BD matches. The prior BD 40 includes three
+  manual installations and remains valid for its broader cohort.
+- One 17 December BD Play journey has exact campaign 24360439893 across first_open,
+  firebase_campaign (click ID present), first_win, anonymous login and two joins.
+  This confirms collection and session campaign attribution, not Ads attribution.
+  Raw click/install/FCM identifiers are not included in the report.
+- No wrong-package Firebase initialization or BD events labelled with Global
+  campaign ID found in the 3–22 December BQ extraction. Cross-app Ads counts remain
+  unresolved; Global still explicitly excludes Bangladesh. Do not infer targeting
+  leakage or intended cross-app behaviour without the credited-interaction trace.
+
+Next investigation: controlled DEV regional four-consent verification and Google
+support trace of action 7806590351 / original Firebase App ID binding, with the
+other action IDs and UTC journey timestamps supplied in the full report. No
+support request sent. Any code/consent correction requires a separate proposal;
+no new Android release is justified solely by the visible import settings.
+
+## Controlled DEV consent checkpoint — 24 December 2026
+
+[Physical SDK evidence, matrix and proposed correction](../../docs/DEV_CONSENT_INVESTIGATION_2026-12-24.md).
+SM-A505FN only; both DEV APKs built, Firebase DEV verified. No production settings,
+consent configuration, Ads actions/budgets, tournaments or releases changed.
+
+- Confirmed AdMob advertising Consent Mode ON, analytics Consent Mode OFF; both
+  packages selected in the same Published message. **Geography is EEA/UK/Switzerland
+  only**, Everywhere available but not selected. No setting saved/published.
+- Actual BD SDK verbose logs: EEA refusal D/D/D/D, acceptance G/G/G/G, withdrawal
+  D/D/D/D, restart persistence. Fresh official non-EEA simulation returns
+  NOT_REQUIRED /3334 and SDK **analytics/ad storage G/G, ad-user-data/personalization
+  D/D**. This confirms the mechanism rather than inferring it from BQ storage fields.
+- Returning refusal remains denied after simulated regional transition. Prior EEA
+  acceptance does not guarantee advertiser grants outside scope: UMP/SDK applied
+  advertiser denials on the observed non-EEA refresh. Do not blanket-regrant them.
+- Separate physical finding: after previous legitimate grant and offline UMP
+  refresh failure, Measurement initialized enabled without the application gate's
+  authorization marker; MobileAds initialized too. This contradicts the stronger
+  documented SDK-wide startup claim, although consent remained legitimately
+  granted and no offline delivery or overridden refusal was established.
+  Exact internal SDK call origin is not stack-traced; cached canRequestAds path
+  is the supported hypothesis. Global network equivalent reproduced26 December.
+- Focused existing regression: BD35 passed/8 Global-only skips; Global43 passed,
+  no failures. Mock tests do not certify SDK-side automatic initialization.
+- Global adult comparison completed26 December after owner confirmed18+: fresh
+  and returning simulated non-EEA G/G/D/D; EEA acceptance G/G/G/G; withdrawal,
+  restart and refusal-to-non-EEA D/D/D/D. Actual SDK logs, not just app calculations.
+  The mechanism is shared across flavours. Different regional traffic mix remains
+  a hypothesis for historical differences, not proof of attribution root cause.
+  Fresh-data Global initial refusal, accepted-to-non-EEA Global transition and new
+  physical restricted-age transitions were not completed in this run. Real
+  Bangladesh-region and production Google Ads attribution remain unverified.
+- Smallest correction candidate: separate BD UMP message with **Everywhere** and
+  actual opt-in/refusal/withdrawal, suitable transparent English/Bengali wording,
+  keeping Global's existing scope. No automatic advertising grant. This may need
+  no Android release; optional-SDK startup gating would be a separate client fix.
+
+**Business objective unchanged:** continue Bangladesh toward a genuinely played
+tournament, eligible winner and completed payout. Consent/attribution repair is
+technical measurement work, not evidence that that business milestone is achieved.
+
+## BD UMP Everywhere preparation — 27 December 2026
+
+[Isolated DEV form, SDK evidence and activation blockers](../../docs/BD_UMP_EVERYWHERE_DEV_2026-12-27.md).
+
+- Created an unlisted **DEV-only** AdMob application and published Everywhere
+  message only for its new App ID. Existing shared PROD/Global message, account
+  consent settings, campaigns, conversion actions and budgets remain unchanged.
+- Temporary local BD DEV Debug fixture uses Firebase DEV and Google's sample ad
+  unit. Merged and packaged manifests verify the isolated AdMob ID; tracked
+  runtime/build source restored after compiling. No Android publication/deployment.
+- Actual current-network form (gdprApplies=1): no Measurement before first choice;
+  granular refusal D/D/D/D, acceptance G/G/G/G, accepted restart, withdrawal and
+  denied restart verified with SDK verbose logs.
+- Non-EEA debug still returned NOT_REQUIRED/3334. Google's SDK team documents
+  that OTHER debug geography suppresses messaging: this does **not** prove actual
+  Everywhere failure or successful real Bangladesh delivery. Reinterpret earlier
+  simulated results as debug-path evidence; historical attribution remains open.
+- Configured first-page Do not consent=On/all regions initially lagged in the
+  retrieved form, then appeared after re-fetch. Actual button tested at20:07:18:
+  all four signals denied, collection=false. Granular refusal/withdrawal passed
+  too. Delayed propagation is consistent; the exact cache layer was not diagnosed.
+- Bengali is not a supported European-message language in the UI/official list.
+  English fallback and a real non-EEA DEV observation require review before any
+  production activation. No automatic advertiser consent grant is proposed.
+
+The Bangladesh tournament/winner/payout objective continues independently of
+consent-measurement work. No campaign performance improvement is claimed here.
+
+## BD-IP VPN consent verification passed — 27 December 2026, 20:45–20:49
+
+[Physical test evidence and limits](../../docs/BD_UMP_EVERYWHERE_DEV_2026-12-27.md).
+
+- Installed free BBVPN6.5.3 from Google Play on the authorized SM-A505FN; no
+  account, paid plan, trial or purchase. Selected Bangladesh/Dhaka; Android tunnel
+  active and independent HTTPS country-only checks returned **BD** before/after.
+- Existing isolated BD DEV UMP App ID/Firebase DEV only; geography0 (no debug
+  country), fresh local DEV data. Actual Everywhere form arrived with Consent,
+  Do not consent and Manage options. No Analytics initialization before choice.
+- Actual Firebase SDK states: first-page refusal D/D/D/D, acceptance G/G/G/G,
+  accepted restart preserved grants, withdrawal D/D/D/D, denied restart preserved
+  refusal. No manual fabrication of consent or advertising conversions.
+- This closes the **VPN-based** delivery test. It is not a physical Bangladesh
+  mobile-network verification or proof of Google's exact country classification;
+  UMP gdprApplies=1 under Everywhere is not a country/jurisdiction determination.
+- VPN disconnected normally and app stopped; network/diagnostics restored. BD DEV
+  final state denied2224/Measurement disabled. VPN remains installed, disconnected.
+- Production/Global consent messages, campaigns, conversion actions and backend
+  unchanged. No release/version changes. Production message activation still
+  requires approval and an English-only/Bengali-language decision. Google Ads
+  attribution remains unverified until genuine post-change acquisition is observed.
+
+## BD PROD UMP Everywhere activated — follow-up verified 28 December 2026
+
+[Activation, Global isolation and refusal-preservation evidence](../../docs/BD_UMP_PROD_ACTIVATION_2026-12-28.md).
+
+- Owner accepted English-only and authorized production activation. Published
+  **Gridline Soccer Bangladesh PROD - Everywhere - English** for production BD
+  App ID6764582760 only; Everywhere and first-page refusal/all regions verified
+  by reopening the saved message. No automatic advertiser grant or consent reset.
+- Removed only BD from the former shared message. **Soccer 2 GDPR Consent** stays
+  Published for Global App ID3266191463, with original content/buttons and
+  EEA/UK/Switzerland scope unchanged. Its modified date reflects BD detachment.
+  The isolated DEV test message remains separate and unchanged.
+- UI last-modified date27 December; exact server publish time not exposed.
+  Follow-up began28 December10:54Z. Keep transition days separate in comparison;
+  do not invent a precise attribution cutoff. AdMob propagation may take an hour.
+- Existing DEV refusal2224 and four denials survived an in-place standard DEV APK
+  replacement using the production BD AdMob App ID and Firebase DEV. Final live
+  no-reset refresh **passed28 December11:56Z** after owner unlocked SM-A505FN:
+  UMP2224/TCF refusal retained, all four effective SDK consents denied, collection
+  disabled, menu shown without asking again. Actual SDK logs, not just stored prefs.
+- No Android/backend deployment, Firebase PROD data, campaign, conversion action
+  or budget changes. Actual production Google Ads attribution remains unverified.
