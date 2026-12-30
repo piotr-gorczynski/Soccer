@@ -44,6 +44,14 @@ public class ConsentUtils {
         return storageAllowed(ctx, 3, 0);
     }
 
+    static boolean hasStoredAnalyticsGrant(Context ctx) {
+        if (GlobalAgePolicy.applies() && GlobalAgePolicy.band(ctx) != GlobalAgePolicy.Band.ADULT) return false;
+        Boolean choice = umpChoice(ctx, 3);
+        if (choice != null) return choice;
+        String purposes = preferences(ctx).getString("IABTCF_PurposeConsents", "");
+        return purposes != null && purposes.startsWith("1");
+    }
+
     static boolean isAdStorageAllowed(Context ctx) {
         return storageAllowed(ctx, 0, 3);
     }
@@ -80,6 +88,7 @@ public class ConsentUtils {
     static void onUmpConsentUpdated(Context ctx) {
         AnalyticsRuntime.consentInfoUpdated();
         updateFirebaseAnalyticsConsent(ctx);
+        PushTelemetry.flushDeferred(ctx);
     }
 
     static Map<FirebaseAnalytics.ConsentType, FirebaseAnalytics.ConsentStatus> consentMap(

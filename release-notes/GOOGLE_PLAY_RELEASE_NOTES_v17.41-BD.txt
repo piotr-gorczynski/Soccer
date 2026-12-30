@@ -1,0 +1,7 @@
+<en-GB>
+🔔 Fixed game invitation reporting when the app is opened from a notification.
+</en-GB>
+
+<bn-BD>
+🔔 বিজ্ঞপ্তি থেকে অ্যাপ খুললে খেলার আমন্ত্রণের তথ্য রেকর্ড করার সমস্যা ঠিক করা হয়েছে।
+</bn-BD>
