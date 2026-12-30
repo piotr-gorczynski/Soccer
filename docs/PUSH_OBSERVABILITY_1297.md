@@ -62,10 +62,11 @@ When a sender has no explicit TTL, validity and that flag remain `null` (unknown
 
 Android uses the existing `AnalyticsRuntime.forEvents()` gate, without granting or
 modifying any of the four consent types. Current UMP resolution and existing age/Play
-Age access restrictions still apply. Unknown/denied/age-restricted states produce no
-receipt/tap acknowledgement or GA4 event. A cold background process with saved prior
-consent but unresolved current policy can therefore legitimately have no observation.
-Events skipped under these conditions are not replayed after a later consent grant.
+Age access restrictions still apply. While consent is unresolved, a cold process
+can hold observations in memory for up to three minutes if it has a stored
+analytics grant. Submission requires current consent, age approval and the
+same authenticated account. A refusal discards the pending observations.
+First-time consent does not replay earlier observations.
 
 The original notification continues to render/navigate whether measurement is allowed
 or not. The new non-exported `PushNotificationEntryActivity` forwards only the existing

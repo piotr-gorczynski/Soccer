@@ -60,6 +60,33 @@ public class PushTelemetryTest {
             auth.verifyNoInteractions();work.verifyNoInteractions();
         }
     }
+    @Test public void coldReceiptAndTapWaitForFreshConsentBeforeEnqueueing() {
+        var sdk = mock(FirebaseAnalytics.class);
+        var auth = mock(FirebaseAuth.class);
+        var manager = mock(WorkManager.class);
+        when(auth.getUid()).thenReturn("u");
+        try (var runtime = mockStatic(AnalyticsRuntime.class);
+             var consent = mockStatic(ConsentUtils.class);
+             var firebase = mockStatic(FirebaseAuth.class);
+             var work = mockStatic(WorkManager.class)) {
+            consent.when(() -> ConsentUtils.hasStoredAnalyticsGrant(context)).thenReturn(true);
+            firebase.when(FirebaseAuth::getInstance).thenReturn(auth);
+            work.when(() -> WorkManager.getInstance(context)).thenReturn(manager);
+            PushTelemetry.received(context, payload, "invite_channel");
+            PushTelemetry.tapped(context, new Intent().putExtra(PushTelemetry.ID, id)
+                    .putExtra(PushTelemetry.KIND, "invite").putExtra(PushTelemetry.EXPECTED_UID, "u"));
+            work.verifyNoInteractions();
+
+            runtime.when(AnalyticsRuntime::hasCurrentConsentInfo).thenReturn(true);
+            runtime.when(() -> AnalyticsRuntime.forEvents(context)).thenReturn(sdk);
+            PushTelemetry.flushDeferred(context);
+            var requests = ArgumentCaptor.forClass(OneTimeWorkRequest.class);
+            verify(manager, times(2)).enqueueUniqueWork(anyString(), any(), requests.capture());
+            assertEquals("received", requests.getAllValues().get(0).getWorkSpec().input.getString("stage"));
+            assertEquals("tapped", requests.getAllValues().get(1).getWorkSpec().input.getString("stage"));
+        }
+    }
+
     @Test public void signedOutDoesNotEnqueue() {
         var sdk=mock(FirebaseAnalytics.class);var auth=mock(FirebaseAuth.class);
         try(var runtime=mockStatic(AnalyticsRuntime.class);var firebase=mockStatic(FirebaseAuth.class);var work=mockStatic(WorkManager.class)) {

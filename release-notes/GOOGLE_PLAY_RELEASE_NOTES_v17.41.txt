@@ -1,0 +1,79 @@
+<en-GB>
+🔔 Fixed game invitation reporting when the app is opened from a notification.
+</en-GB>
+
+<pl-PL>
+🔔 Poprawiliśmy raportowanie zaproszeń do gry przy uruchamianiu aplikacji z powiadomienia.
+</pl-PL>
+
+<de-DE>
+🔔 Die Erfassung von Spieleinladungen beim Öffnen der App über eine Benachrichtigung wurde korrigiert.
+</de-DE>
+
+<fr-FR>
+🔔 Correction du suivi des invitations à jouer lors de l’ouverture de l’application depuis une notification.
+</fr-FR>
+
+<es-ES>
+🔔 Se ha corregido el registro de las invitaciones para jugar al abrir la aplicación desde una notificación.
+</es-ES>
+
+<ur>
+🔔 نوٹیفکیشن سے ایپ کھولنے پر کھیل کے دعوت ناموں کا ریکارڈ درست کیا گیا ہے۔
+</ur>
+
+<bn-BD>
+🔔 বিজ্ঞপ্তি থেকে অ্যাপ খুললে খেলার আমন্ত্রণের তথ্য রেকর্ড করার সমস্যা ঠিক করা হয়েছে।
+</bn-BD>
+
+<ne-NP>
+🔔 सूचनाबाट एप खोल्दा खेलका निमन्त्रणाहरूको रेकर्ड राख्ने समस्या समाधान गरिएको छ।
+</ne-NP>
+
+<hi-IN>
+🔔 सूचना से ऐप खोलने पर खेल के निमंत्रण दर्ज करने की समस्या ठीक की गई है।
+</hi-IN>
+
+<am>
+🔔 መተግበሪያው ከማሳወቂያ ሲከፈት የጨዋታ ግብዣዎችን የመመዝገብ ችግር ተስተካክሏል።
+</am>
+
+<ar>
+🔔 تم إصلاح مشكلة تسجيل دعوات اللعب عند فتح التطبيق من إشعار.
+</ar>
+
+<my-MM>
+🔔 အသိပေးချက်မှ အက်ပ်ကို ဖွင့်သောအခါ ဂိမ်းဖိတ်ခေါ်ချက် မှတ်တမ်းတင်ရာတွင် ဖြစ်သည့် ပြဿနာကို ဖြေရှင်းထားပါသည်။
+</my-MM>
+
+<km-KH>
+🔔 បានកែបញ្ហាកត់ត្រាការអញ្ជើញលេង នៅពេលបើកកម្មវិធីពីការជូនដំណឹង។
+</km-KH>
+
+<lo-LA>
+🔔 ແກ້ໄຂບັນຫາການບັນທຶກຄຳເຊີນຫຼິ້ນເກມ ເມື່ອເປີດແອັບຈາກການແຈ້ງເຕືອນ.
+</lo-LA>
+
+<mn-MN>
+🔔 Мэдэгдлээс аппыг нээхэд тоглох урилгыг бүртгэхэд гардаг алдааг заслаа.
+</mn-MN>
+
+<fa-IR>
+🔔 مشکل ثبت دعوت‌های بازی هنگام باز کردن برنامه از طریق اعلان برطرف شد.
+</fa-IR>
+
+<si-LK>
+🔔 දැනුම්දීමකින් යෙදුම විවෘත කරන විට ක්‍රීඩා ආරාධනා සටහන් කිරීමේ දෝෂය නිවැරදි කළා.
+</si-LK>
+
+<sw>
+🔔 Tumerekebisha tatizo la kurekodi mialiko ya kucheza unapofungua programu kutoka kwenye arifa.
+</sw>
+
+<so>
+🔔 Waxaan hagaajinnay ciladdii diiwaangelinta martiqaadyada ciyaarta marka abka laga furo ogeysiis.
+</so>
+
+<mg>
+🔔 Namboarina ny olana tamin’ny firaketana ny fanasana hilalao rehefa sokafana avy amin’ny fampandrenesana ny rindranasa.
+</mg>
