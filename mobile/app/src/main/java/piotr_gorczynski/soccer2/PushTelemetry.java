@@ -25,6 +25,8 @@ import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.functions.FirebaseFunctions;
 import com.google.firebase.functions.FirebaseFunctionsException;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -33,6 +35,8 @@ public final class PushTelemetry {
     static final String ID = "pushMessageId", KIND = "pushKind", EXPECTED_UID = "pushExpectedUid";
     private static final String PREFS = "push_observations_v1";
     static final long MAX_AGE = TimeUnit.HOURS.toMillis(24);
+    private static final long CONSENT_REFRESH_WINDOW = TimeUnit.MINUTES.toMillis(3);
+    private static final ArrayDeque<Data> waitingForConsentRefresh = new ArrayDeque<>();
 
     static boolean valid(String id, String kind) {
         return id != null && id.matches("p_[a-f0-9]{64}")
@@ -70,23 +74,57 @@ public final class PushTelemetry {
     }
     static void observe(Context context, String id, String kind, String stage, String channel, String expectedUid) {
         try {
-            if (!valid(id, kind) || !("received".equals(stage) || "tapped".equals(stage)) || !allowed(context)) return;
+            if (!valid(id, kind) || !("received".equals(stage) || "tapped".equals(stage))) return;
+            boolean ready = allowed(context);
+            if (!ready && (AnalyticsRuntime.hasCurrentConsentInfo()
+                    || !ConsentUtils.hasStoredAnalyticsGrant(context))) return;
             String uid = FirebaseAuth.getInstance().getUid();
             if (uid == null || (expectedUid != null && !uid.equals(expectedUid))) return;
-            String key = uid + ":" + id + ":" + stage;
             long at = System.currentTimeMillis();
-            if (!claim(context, key, at)) return;
             Data data = new Data.Builder().putString("uid", uid).putString(ID, id).putString(KIND, kind)
                     .putString("stage", stage).putString("permission", permission(context))
                     .putString("channel", channelStatus(context, channel)).putLong("observedAt", at).build();
-            OneTimeWorkRequest request = new OneTimeWorkRequest.Builder(ObservationWorker.class)
-                    .setInputData(data).addTag(PREFS)
-                    .setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-                    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS).build();
-            WorkManager.getInstance(context).enqueueUniqueWork(key, ExistingWorkPolicy.KEEP, request);
+            synchronized (waitingForConsentRefresh) {
+                if (!ready && !AnalyticsRuntime.hasCurrentConsentInfo()) {
+                    if (waitingForConsentRefresh.size() == 32) waitingForConsentRefresh.removeFirst();
+                    waitingForConsentRefresh.addLast(data);
+                    return;
+                }
+            }
+            if (ready || allowed(context)) enqueue(context, data);
         } catch (RuntimeException ignored) {
             // No telemetry failure may suppress a notification or expose its payload in logs.
         }
+    }
+
+    static void flushDeferred(Context context) {
+        ArrayList<Data> deferred;
+        synchronized (waitingForConsentRefresh) {
+            deferred = new ArrayList<>(waitingForConsentRefresh);
+            waitingForConsentRefresh.clear();
+        }
+        try {
+            if (!allowed(context)) return;
+            String uid = FirebaseAuth.getInstance().getUid();
+            long now = System.currentTimeMillis();
+            for (Data data : deferred) {
+                long at = data.getLong("observedAt", 0);
+                if (uid != null && uid.equals(data.getString("uid")) && at > 0
+                        && now >= at && now - at <= CONSENT_REFRESH_WINDOW) enqueue(context, data);
+            }
+        } catch (RuntimeException ignored) {
+            // Optional observations must not interfere with the consent flow.
+        }
+    }
+
+    private static void enqueue(Context context, Data data) {
+        String key = data.getString("uid") + ":" + data.getString(ID) + ":" + data.getString("stage");
+        if (!claim(context, key, System.currentTimeMillis())) return;
+        OneTimeWorkRequest request = new OneTimeWorkRequest.Builder(ObservationWorker.class)
+                .setInputData(data).addTag(PREFS)
+                .setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS).build();
+        WorkManager.getInstance(context).enqueueUniqueWork(key, ExistingWorkPolicy.KEEP, request);
     }
     static String permission(Context context) {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)

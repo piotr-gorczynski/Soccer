@@ -38,7 +38,7 @@ Their filenames use the registration deadline date.
 | `GLOBAL-2026-12-19-midnight-madness-cup.json` | `jyMdy03nLS11qqtahaDM` | running |
 | `GLOBAL-2026-12-24-new-year-gridiron-cup.json` | `global_next_fe870e528dd1af21cb06833ffa9dc531d861cfd3` | registering |
 | `GLOBAL-2026-12-31-january-tactical-snowbowl.json` | `global_rules_20261222_b207ab7d99408ad302f9` | registering |
-| `BD-2026-12-28-winter-victory-cup.json` | `xVwh7kSHAUx8EjMrNXaD` | registering |
+| `BD-2026-12-30-winter-victory-cup.json` | `xVwh7kSHAUx8EjMrNXaD` | registering |
 
 Winter Victory replaces the old `BD-2026-12-23-winter-victory-cup.json` filename.
 The shared `tournament-config*.json` templates also carry current names/deadlines:
