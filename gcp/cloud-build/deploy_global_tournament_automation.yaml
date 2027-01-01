@@ -124,6 +124,16 @@ steps:
         project=$$(cat /workspace/global-project.txt)
         "$$(gcloud info --format='value(basic.python_location)')" /workspace/soccer/gcp/cloud-build/verify_global_tournament_automation.py "$$project" '${_EXPECTED_REVISION}'
 
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    id: 'reconcile-scheduler'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -e
+        if [ '${_ENVIRONMENT}' = prod ]; then exit 0; fi
+        bash /workspace/soccer/gcp/cloud-build/reconcile-scheduler.sh '${_ENVIRONMENT}' "$$(cat /workspace/global-project.txt)" 'createNextGlobalTournament'
+
 options:
   logging: CLOUD_LOGGING_ONLY
 timeout: '1800s'
