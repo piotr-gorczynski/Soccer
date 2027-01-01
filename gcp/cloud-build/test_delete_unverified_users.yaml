@@ -37,15 +37,18 @@ steps:
         scheduler_job_name="firebase-schedule-deleteUnverifiedUsers-us-central1"
         location="us-central1"  # Adjust if your job is in a different region
 
-        echo "Listing Cloud Scheduler jobs in $project_id ($location)..."
-        gcloud scheduler jobs list \
-          --project="$project_id" \
-          --location="$location"
-
-        echo "Invoking scheduled job: $scheduler_job_name"
-        gcloud scheduler jobs run "$scheduler_job_name" \
-          --project="$project_id" \
-          --location="$location"
+        case "${_ENVIRONMENT}:$$project_id" in
+          dev:soccer-dev-1744877837|test:soccer-test-1753740291)
+            gcloud pubsub topics publish "$$scheduler_job_name" --project="$$project_id" --message='{}'
+            ;;
+          prod:soccer-prod-1754048346)
+            gcloud scheduler jobs run "$$scheduler_job_name" --project="$$project_id" --location="$$location"
+            ;;
+          *)
+            echo "Unexpected project for ${_ENVIRONMENT}: $$project_id" >&2
+            exit 1
+            ;;
+        esac
 
         echo "Scheduled function invoked."
 

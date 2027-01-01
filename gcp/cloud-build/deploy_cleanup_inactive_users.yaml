@@ -86,5 +86,15 @@ steps:
           --force
         echo "✅ Function deployed successfully."
 
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    id: 'reconcile-scheduler'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        set -e
+        if [ '${_ENVIRONMENT}' = prod ]; then exit 0; fi
+        bash /workspace/soccer/gcp/cloud-build/reconcile-scheduler.sh '${_ENVIRONMENT}' "$$(cat /workspace/FIREBASE_PROJECT_ID.txt)" 'cleanupInactiveUsers'
+
 options:
   logging: CLOUD_LOGGING_ONLY
